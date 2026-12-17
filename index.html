@@ -5,6 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Polumaraton 2027 — AI Lični Trener</title>
 
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <meta name="theme-color" content="#0b0f19">
+
   <!-- Fonts: Inter & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -86,14 +92,13 @@
     .ai-prose p { margin-bottom: 0.5rem; line-height: 1.55; }
     .ai-prose p:last-child { margin-bottom: 0; }
     .ai-prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .ai-prose ol { list-style-type: decimal; padding-left: 1.25rem; margin-bottom: 0.5rem; }
     .ai-prose li { margin-bottom: 0.25rem; }
     .ai-prose strong { color: #f8fafc; font-weight: 600; }
+    .ai-prose em { color: #cbd5e1; font-style: italic; }
+    .ai-prose h3, .ai-prose h4 { color: #10b981; font-weight: 700; margin-top: 0.65rem; margin-bottom: 0.35rem; font-size: 0.9rem; }
+    .ai-prose code { background: #0b0f14; border: 1px solid #263140; padding: 0.1rem 0.35rem; border-radius: 0.35rem; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; color: #38bdf8; }
   </style>
-  <link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="icon.svg">
-<link rel="apple-touch-icon" href="icon.svg">
-<meta name="theme-color" content="#0b0f19">
-
 </head>
 <body class="min-h-screen flex flex-col md:flex-row">
 
@@ -119,33 +124,59 @@
       <div class="card-elevated p-3 text-xs">
         <div class="flex items-center justify-between mb-1">
           <span class="text-slate-400">Google Sheets Sync</span>
-          <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <div class="flex items-center gap-1.5">
+            <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+            <button onclick="manualRefreshSync()" title="Osveži iz Google Sheets" class="text-slate-400 hover:text-emerald-400 transition">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            </button>
+          </div>
         </div>
-        <p id="sidebar-sync-text" class="text-slate-300 font-medium truncate">Lokalni režim</p>
+        <p id="sidebar-sync-text" class="text-slate-300 font-medium truncate">Lokalno (nije povezano)</p>
       </div>
     </div>
   </aside>
 
   <!-- ==================== MOBILE TOP BAR ==================== -->
-  <header class="md:hidden sticky top-0 z-30 bg-[#0b0f14]/90 backdrop-blur-md border-b border-bg-border px-4 py-3 flex items-center justify-between">
-    <div class="flex items-center gap-2.5">
-      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+  <header class="md:hidden sticky top-0 z-30 bg-[#0b0f14]/90 backdrop-blur-md border-b border-bg-border px-4 py-3 flex items-center justify-between gap-2">
+    <div class="flex items-center gap-2.5 min-w-0">
+      <div class="w-8 h-8 shrink-0 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
         </svg>
       </div>
-      <div>
-        <h1 class="font-bold text-sm text-white leading-none">Polumaraton '27</h1>
-        <p class="text-[11px] text-emerald-400 font-mono-num mt-0.5" id="mobile-countdown-mini">17.04.2027.</p>
+      <div class="min-w-0">
+        <h1 class="font-bold text-sm text-white leading-none truncate">Polumaraton '27</h1>
+        <p class="text-[11px] text-emerald-400 font-mono-num mt-0.5 truncate" id="mobile-countdown-mini">17.04.2027.</p>
       </div>
     </div>
-    <button onclick="switchTab('log')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
-      <span>+ Unos</span>
-    </button>
+    <div class="flex items-center gap-2 shrink-0">
+      <!-- Mobile Live Sync Pill -->
+      <div class="flex items-center gap-1.5 bg-bg-elevated border border-bg-border px-2 py-1 rounded-lg text-[10px]">
+        <span id="mobile-sync-dot" class="w-1.5 h-1.5 rounded-full bg-slate-500"></span>
+        <span id="mobile-sync-text" class="text-slate-300 max-w-[80px] truncate">Lokalno</span>
+        <button onclick="manualRefreshSync()" title="Sinhronizuj" class="text-slate-400 hover:text-emerald-400 ml-0.5">
+          <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+      <button onclick="switchTab('log')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-2.5 py-1.5 rounded-lg flex items-center gap-1 transition">
+        <span>+ Unos</span>
+      </button>
+    </div>
   </header>
 
   <!-- ==================== MAIN CONTENT AREA ==================== -->
   <main class="flex-1 md:ml-64 pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 pt-5 max-w-7xl w-full mx-auto">
+
+    <!-- Desktop Top Sync Status Bar -->
+    <div class="hidden md:flex items-center justify-end mb-4">
+      <div class="inline-flex items-center gap-2 bg-bg-card border border-bg-border px-3 py-1.5 rounded-full text-xs">
+        <span id="desktop-sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+        <span id="desktop-sync-text" class="text-slate-300 font-medium">Lokalno (nije povezano)</span>
+        <button onclick="manualRefreshSync()" title="Osveži podatke iz Google Sheets" class="text-slate-400 hover:text-emerald-400 transition pl-1 border-l border-bg-border">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+        </button>
+      </div>
+    </div>
 
     <!-- ==================== TAB 1: PREGLED (DASHBOARD) ==================== -->
     <section id="tab-dashboard" class="space-y-6">
@@ -673,11 +704,15 @@
             <h3 class="font-bold text-white flex items-center gap-2">📊 Google Sheets Sinhronizacija</h3>
             <span id="sync-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Nije povezano</span>
           </div>
-          <p class="text-xs text-slate-400">Poveži svoj Google Sheet putem besplatnog Apps Script Web App URL-a za trajno čuvanje u oblaku.</p>
+          <p class="text-xs text-slate-400">Poveži svoj Google Sheet putem besplatnog Apps Script Web App URL-a za automatsku dvosmernu sinhronizaciju između telefona i laptopa.</p>
           <div>
             <label class="block text-xs text-slate-300 mb-1">Google Apps Script Web App URL</label>
             <input type="url" id="s-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
           </div>
+          <label class="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer select-none">
+            <input type="checkbox" id="s-auto-sync" checked onchange="toggleAutoSync()" class="w-4 h-4 rounded accent-emerald-500 bg-bg-elevated border-bg-border" />
+            <span>Automatska sinhronizacija sa Google Sheets (Auto-Pull & Auto-Push)</span>
+          </label>
           <div class="flex flex-wrap gap-2.5">
             <button onclick="saveSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">Sačuvaj URL</button>
             <button onclick="syncWithSheets('push')" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">↑ Pošalji u Sheets</button>
@@ -728,13 +763,25 @@
 
         <!-- Backup, API Key & Weekly Report -->
         <div class="card p-5 space-y-4">
-          <h3 class="font-bold text-white">⚙️ Bekap, Izveštaj & API Ključ</h3>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Opcioni Gemini API ključ (samo ako hostuješ van ovog okruženja)</label>
-            <input type="password" id="s-api-key" placeholder="Ostavi prazno u preview okruženju" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2 text-xs text-white font-mono-num" />
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white">⚙️ Bekap, Izveštaj & API Ključ</h3>
+            <span id="api-key-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Nije uneto</span>
           </div>
-          <div class="flex flex-wrap gap-2.5 pt-1">
-            <button onclick="copyWeeklyReport()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Gemini API ključ (AIza... za GitHub Pages / telefon)</label>
+            <div class="relative flex items-center">
+              <input type="password" id="s-api-key" placeholder="AIzaSy..." onblur="saveApiKey(true)" onchange="saveApiKey(true)" class="w-full bg-bg-elevated border border-bg-border rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+              <button type="button" onclick="toggleApiKeyVisibility()" title="Prikaži/Sakrij ključ" class="absolute right-2.5 text-slate-400 hover:text-white p-1">
+                <svg id="eye-icon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="saveApiKey(false)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Sačuvaj ključ</button>
+            <button type="button" id="btn-test-api" onclick="testGeminiApiKey()" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">Testiraj API</button>
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-2 border-t border-bg-border">
+            <button onclick="copyWeeklyReport()" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">
               📋 Kopiraj nedeljni izveštaj za chat
             </button>
             <button onclick="exportBackup()" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-xs text-white px-3.5 py-2 rounded-xl transition">
@@ -1010,7 +1057,8 @@
 
     let state = {
       profile: { maxHr: 190, restHr: 58, planPersonalized: false },
-      settings: { sheetsUrl: '', customApiKey: '' },
+      settings: { sheetsUrl: '', customApiKey: '', autoSync: true },
+      updatedAt: 0,
       plan: createDefaultPlan(),
       logs: [createDemoWorkout()],
       chat: []
@@ -1021,15 +1069,43 @@
     let volumeChart = null;
     let efficiencyChart = null;
     let pendingAiModifications = null;
+    let autoPushTimer = null;
+    let lastHiddenAt = 0;
 
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          state = { ...state, ...parsed };
+          state = {
+            ...state,
+            ...parsed,
+            settings: { sheetsUrl: '', customApiKey: '', autoSync: true, ...(parsed.settings || {}) }
+          };
           if (!state.plan || state.plan.length === 0) state.plan = createDefaultPlan();
         }
+      } catch (e) {
+        console.error('Greška pri učitavanju localStorage:', e);
+      }
+    }
+
+    function saveState(triggerCloudPush = false) {
+      try {
+        if (triggerCloudPush) state.updatedAt = Date.now();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if (triggerCloudPush) scheduleAutoPush();
+      } catch (e) {
+        showToast('Greška pri čuvanju podataka lokalno.', 'error');
+      }
+    }
+
+    function scheduleAutoPush() {
+      if (!state.settings.sheetsUrl || state.settings.autoSync === false) return;
+      clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => {
+        syncWithSheets('push', true);
+      }, 600);
+    }
       } catch (e) {
         console.error('Greška pri učitavanju localStorage:', e);
       }
@@ -1357,14 +1433,14 @@
 
     function clearDemoData() {
       state.logs = state.logs.filter(l => !l.isDemo);
-      saveState();
+      saveState(true);
       renderDashboard();
       showToast('Demo trening je obrisan.', 'info');
     }
 
     function deleteWorkout(id) {
       state.logs = state.logs.filter(l => l.id !== id);
-      saveState();
+      saveState(true);
       renderDashboard();
       showToast('Trening uklonjen iz dnevnika.', 'info');
     }
@@ -1431,7 +1507,12 @@
                 <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${getTypeBadgeClass(item.type)}">${item.type}</span>
                 <span class="text-xs font-mono-num text-slate-400">${formatDateSR(item.date)}</span>
               </div>
-              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${getStatusBadgeClass(item.status)}">${item.status}</span>
+              <select onclick="event.stopPropagation()" onchange="quickChangePlanStatus('${item.id}', this.value)" class="text-[11px] px-2 py-0.5 rounded-full font-medium cursor-pointer focus:outline-none ${getStatusBadgeClass(item.status)}">
+                <option value="Planirano" ${item.status === 'Planirano' ? 'selected' : ''}>Planirano</option>
+                <option value="Urađeno" ${item.status === 'Urađeno' ? 'selected' : ''}>Urađeno</option>
+                <option value="Preskočeno" ${item.status === 'Preskočeno' ? 'selected' : ''}>Preskočeno</option>
+                <option value="Prilagođeno" ${item.status === 'Prilagođeno' ? 'selected' : ''}>Prilagođeno</option>
+              </select>
             </div>
             <div class="flex items-baseline gap-2 mb-1">
               <span class="text-xl font-extrabold text-white font-mono-num">${item.targetDist > 0 ? item.targetDist + ' km' : 'Snaga / Oporavak'}</span>
@@ -1445,6 +1526,15 @@
           </div>
         </div>
       `).join('');
+    }
+
+    function quickChangePlanStatus(id, newStatus) {
+      const item = state.plan.find(p => p.id === id);
+      if (!item) return;
+      item.status = newStatus;
+      saveState(true);
+      renderPlan();
+      showToast(`Status promenjen u "${newStatus}".`, 'success');
     }
 
     function selectPlanWeek(w) {
@@ -1475,7 +1565,7 @@
       item.status = document.getElementById('edit-w-status').value;
       item.targetPace = document.getElementById('edit-w-target').value;
       item.desc = document.getElementById('edit-w-desc').value;
-      saveState();
+      saveState(true);
       closeModal('modal-edit-workout');
       renderPlan();
       showToast('Planirani trening je ažuriran.', 'success');
@@ -1841,8 +1931,7 @@ Polja:
         const p = state.plan.find(item => item.id === workout.planId);
         if (p) p.status = 'Urađeno';
       }
-      saveState();
-      if (state.settings.sheetsUrl) syncWithSheets('push', true);
+      saveState(true);
       form.reset();
       setRpe(5);
       showToast('Trening je sačuvan u dnevnik!', 'success');
@@ -1861,8 +1950,9 @@ Polja:
     // 7. GEMINI API CLIENT (WITH EXPONENTIAL BACKOFF)
     // =========================================================================
     async function callGeminiAPI(payload) {
-      const apiKey = state.settings.customApiKey || '';
-      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const apiKey = (state.settings.customApiKey || '').trim();
+      const model = apiKey ? 'gemini-2.5-flash' : 'gemini-3-flash-preview';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
 
       let delay = 1000;
       for (let attempt = 0; attempt < 4; attempt++) {
@@ -1933,11 +2023,58 @@ PRAVILA TRENERA:
     }
 
     function formatSimpleMarkdown(text) {
-      return text
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
-        .replace(/\n- /g, '\n• ')
-        .replace(/\n/g, '<br>');
+      if (!text) return '';
+      // 1. Safely escape HTML
+      let safe = text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // 2. Inline formatting helper
+      const inlineFmt = (str) => str
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
+        .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+        .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
+
+      // 3. Block-level parsing (headings, bullet lists, numbered lists, paragraphs)
+      const lines = safe.split(/\r?\n/);
+      let html = '';
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) { html += '</ul>'; inUl = false; }
+        if (inOl) { html += '</ol>'; inOl = false; }
+      };
+
+      for (const rawLine of lines) {
+        const line = rawLine.trim();
+        if (!line) {
+          closeLists();
+          continue;
+        }
+        const hMatch = line.match(/^#{2,4}\s+(.*)$/);
+        const ulMatch = line.match(/^[-*•]\s+(.*)$/);
+        const olMatch = line.match(/^\d+\.\s+(.*)$/);
+
+        if (hMatch) {
+          closeLists();
+          html += `<h4>${inlineFmt(hMatch[1])}</h4>`;
+        } else if (ulMatch) {
+          if (inOl) { html += '</ol>'; inOl = false; }
+          if (!inUl) { html += '<ul>'; inUl = true; }
+          html += `<li>${inlineFmt(ulMatch[1])}</li>`;
+        } else if (olMatch) {
+          if (inUl) { html += '</ul>'; inUl = false; }
+          if (!inOl) { html += '<ol>'; inOl = true; }
+          html += `<li>${inlineFmt(olMatch[1])}</li>`;
+        } else {
+          closeLists();
+          html += `<p>${inlineFmt(line)}</p>`;
+        }
+      }
+      closeLists();
+      return html;
     }
 
     async function sendCoachMessage(userText, expectPlanJson = false) {
@@ -2050,7 +2187,7 @@ PRAVILA TRENERA:
           count++;
         }
       });
-      saveState();
+      saveState(true);
       pendingAiModifications = null;
       document.getElementById('ai-plan-proposal').classList.add('hidden');
       showToast(`Primenjeno ${count} izmena na 15-nedeljni plan!`, 'success');
@@ -2065,13 +2202,21 @@ PRAVILA TRENERA:
     // =========================================================================
     // 9. SETTINGS, HUAWEI HISTORY GENERATOR & GOOGLE SHEETS SYNC
     // =========================================================================
-    const APPS_SCRIPT_TEMPLATE = `// Google Apps Script za Polumaraton 2027 (3 taba: Plan, Dnevnik, Metrike)
+    const APPS_SCRIPT_TEMPLATE = `// Google Apps Script za Polumaraton 2027 (Auto-Sync: Plan, Dnevnik, Metrike)
 function doGet(e) {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const metrike = readSheet(ss, 'Metrike');
+  const meta = metrike[0] || {};
   const data = {
+    status: 'ok',
     plan: readSheet(ss, 'Plan'),
     logs: readSheet(ss, 'Dnevnik'),
-    profile: readSheet(ss, 'Metrike')[0] || {}
+    profile: {
+      maxHr: Number(meta.maxHr) || 190,
+      restHr: Number(meta.restHr) || 58,
+      planPersonalized: meta.planPersonalized === true || meta.planPersonalized === 'true'
+    },
+    updatedAt: Number(meta.updatedAt) || 0
   };
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -2081,8 +2226,11 @@ function doPost(e) {
   const body = JSON.parse(e.postData.contents);
   if (body.plan) writeSheet(ss, 'Plan', body.plan);
   if (body.logs) writeSheet(ss, 'Dnevnik', body.logs);
-  if (body.profile) writeSheet(ss, 'Metrike', [body.profile]);
-  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', updated: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+  if (body.profile) {
+    const metaRow = Object.assign({}, body.profile, { updatedAt: body.updatedAt || Date.now() });
+    writeSheet(ss, 'Metrike', [metaRow]);
+  }
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', updatedAt: body.updatedAt || Date.now() })).setMimeType(ContentService.MimeType.JSON);
 }
 
 function readSheet(ss, name) {
@@ -2093,7 +2241,11 @@ function readSheet(ss, name) {
   return rows.slice(1).map(r => {
     const obj = {};
     headers.forEach((h, i) => {
-      try { obj[h] = JSON.parse(r[i]); } catch (_) { obj[h] = r[i]; }
+      const val = r[i];
+      if (typeof val === 'string' && (val.startsWith('{') || val.startsWith('['))) {
+        try { obj[h] = JSON.parse(val); return; } catch (_) {}
+      }
+      obj[h] = val;
     });
     return obj;
   });
@@ -2112,58 +2264,129 @@ function writeSheet(ss, name, arr) {
 
     function renderSettings() {
       document.getElementById('s-sheets-url').value = state.settings.sheetsUrl || '';
+      document.getElementById('s-auto-sync').checked = state.settings.autoSync !== false;
       document.getElementById('s-api-key').value = state.settings.customApiKey || '';
       document.getElementById('s-max-hr').value = state.profile.maxHr;
       document.getElementById('s-rest-hr').value = state.profile.restHr;
       document.getElementById('apps-script-code').textContent = APPS_SCRIPT_TEMPLATE;
 
       updateSyncIndicators();
+      updateApiKeyBadge();
       renderHrZones();
     }
 
-    function renderHrZones() {
-      const max = Number(state.profile.maxHr) || 190;
-      const zones = [
-        { name: 'Z1', min: Math.round(max * 0.5), max: Math.round(max * 0.6), color: 'text-sky-400 border-sky-500/30' },
-        { name: 'Z2', min: Math.round(max * 0.6), max: Math.round(max * 0.7), color: 'text-emerald-400 border-emerald-500/30' },
-        { name: 'Z3', min: Math.round(max * 0.7), max: Math.round(max * 0.8), color: 'text-amber-400 border-amber-500/30' },
-        { name: 'Z4', min: Math.round(max * 0.8), max: Math.round(max * 0.9), color: 'text-orange-400 border-orange-500/30' },
-        { name: 'Z5', min: Math.round(max * 0.9), max: max, color: 'text-red-400 border-red-500/30' }
-      ];
-      document.getElementById('hr-zones-display').innerHTML = zones.map(z => `
-        <div class="bg-bg-base border ${z.color} rounded-lg p-2">
-          <div class="font-bold">${z.name}</div>
-          <div class="text-slate-300 text-[10px]">${z.min}-${z.max}</div>
-        </div>
-      `).join('');
+    function updateApiKeyBadge(testedOk = false) {
+      const badge = document.getElementById('api-key-badge');
+      if (!badge) return;
+      const hasKey = !!(state.settings.customApiKey && state.settings.customApiKey.trim());
+      if (testedOk) {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold';
+        badge.textContent = 'Konekcija OK';
+      } else if (hasKey) {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 font-medium';
+        badge.textContent = 'Sačuvano';
+      } else {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
+        badge.textContent = 'Nije uneto';
+      }
+    }
+
+    function toggleApiKeyVisibility() {
+      const input = document.getElementById('s-api-key');
+      input.type = input.type === 'password' ? 'text' : 'password';
+    }
+
+    function saveApiKey(silent = false) {
+      const val = document.getElementById('s-api-key').value.trim();
+      state.settings.customApiKey = val;
+      saveState(false);
+      updateApiKeyBadge(false);
+      if (!silent) showToast(val ? 'Gemini API ključ je sačuvan!' : 'API ključ je uklonjen.', 'success');
+    }
+
+    async function testGeminiApiKey() {
+      saveApiKey(true);
+      const btn = document.getElementById('btn-test-api');
+      btn.disabled = true;
+      btn.textContent = 'Testiram...';
+      try {
+        await callGeminiAPI({
+          contents: [{ role: 'user', parts: [{ text: 'Odgovori samo sa: OK' }] }]
+        });
+        updateApiKeyBadge(true);
+        showToast('Gemini API konekcija uspešna!', 'success');
+      } catch (err) {
+        updateApiKeyBadge(false);
+        showToast('API test neuspešan: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Testiraj API';
+      }
+    }
+
+    function toggleAutoSync() {
+      state.settings.autoSync = document.getElementById('s-auto-sync').checked;
+      saveState(false);
+      showToast(state.settings.autoSync ? 'Automatska sinhronizacija uključena.' : 'Automatska sinhronizacija isključena.', 'info');
+    }
+    function setSyncPill(status, text) {
+      const dotClasses = {
+        idle: 'bg-slate-500',
+        syncing: 'bg-amber-400 animate-pulse',
+        ok: 'bg-emerald-400',
+        error: 'bg-red-500'
+      };
+      const cls = dotClasses[status] || dotClasses.idle;
+      ['sidebar-sync-dot', 'desktop-sync-dot', 'mobile-sync-dot'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.className = `${id === 'mobile-sync-dot' ? 'w-1.5 h-1.5' : 'w-2 h-2'} rounded-full ${cls}`;
+      });
+      ['sidebar-sync-text', 'desktop-sync-text', 'mobile-sync-text'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = id === 'mobile-sync-text' ? text.replace('Lokalno (nije povezano)', 'Lokalno') : text;
+      });
     }
 
     function updateSyncIndicators() {
       const connected = !!state.settings.sheetsUrl;
-      const dot = document.getElementById('sidebar-sync-dot');
-      const txt = document.getElementById('sidebar-sync-text');
       const badge = document.getElementById('sync-status-badge');
       if (connected) {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        txt.textContent = 'Sheets povezan';
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
-        badge.textContent = 'Povezano';
+        setSyncPill('ok', 'Sheets povezan');
+        if (badge) {
+          badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+          badge.textContent = 'Povezano';
+        }
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
-        txt.textContent = 'Lokalni režim';
-        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
-        badge.textContent = 'Nije povezano';
+        setSyncPill('idle', 'Lokalno (nije povezano)');
+        if (badge) {
+          badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
+          badge.textContent = 'Nije povezano';
+        }
       }
     }
 
     function saveSettings() {
       state.settings.sheetsUrl = document.getElementById('s-sheets-url').value.trim();
+      state.settings.autoSync = document.getElementById('s-auto-sync').checked;
       state.settings.customApiKey = document.getElementById('s-api-key').value.trim();
       state.profile.maxHr = parseInt(document.getElementById('s-max-hr').value) || 190;
       state.profile.restHr = parseInt(document.getElementById('s-rest-hr').value) || 58;
-      saveState();
+      saveState(true);
       renderSettings();
       showToast('Podešavanja su sačuvana!', 'success');
+    }
+
+    function manualRefreshSync() {
+      if (!state.settings.sheetsUrl) {
+        showToast('Prvo poveži Google Sheets URL u Podešavanjima.', 'warning');
+        return;
+      }
+      syncWithSheets('pull', false);
+    }
+
+    function getHHMM() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
     }
 
     async function syncWithSheets(direction, silent = false) {
@@ -2172,26 +2395,56 @@ function writeSheet(ss, name, arr) {
         if (!silent) showToast('Prvo unesi Google Apps Script Web App URL.', 'warning');
         return;
       }
+      setSyncPill('syncing', 'Sinhronizujem...');
       try {
         if (direction === 'push') {
-          await fetch(url, {
+          const payload = {
+            plan: state.plan,
+            logs: state.logs,
+            profile: state.profile,
+            updatedAt: state.updatedAt || Date.now()
+          };
+          const res = await fetch(url, {
             method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ plan: state.plan, logs: state.logs, profile: state.profile })
+            redirect: 'follow',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload)
           });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          setSyncPill('ok', `Sinhronizovano ${getHHMM()}`);
           if (!silent) showToast('Podaci su poslati u Google Sheets!', 'success');
         } else {
-          const res = await fetch(url);
+          const res = await fetch(url, { method: 'GET', redirect: 'follow' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const data = await res.json();
-          if (data.plan && data.plan.length) state.plan = data.plan;
-          if (data.logs && data.logs.length) state.logs = data.logs;
+          const hasRemoteData = (Array.isArray(data.plan) && data.plan.length > 0) || (Array.isArray(data.logs) && data.logs.length > 0);
+
+          if (!hasRemoteData) {
+            setSyncPill('ok', `Sheets prazan (${getHHMM()})`);
+            if (!silent) showToast('Google Sheet je prazan — lokalni podaci su sačuvani.', 'info');
+            return;
+          }
+
+          // Respect updatedAt if silent auto-pull (don't overwrite newer local edits)
+          if (silent && data.updatedAt && state.updatedAt && data.updatedAt < state.updatedAt) {
+            setSyncPill('ok', `Sinhronizovano ${getHHMM()}`);
+            return;
+          }
+
+          if (Array.isArray(data.plan) && data.plan.length > 0) state.plan = data.plan;
+          if (Array.isArray(data.logs)) state.logs = data.logs;
           if (data.profile && data.profile.maxHr) state.profile = { ...state.profile, ...data.profile };
-          saveState();
-          renderDashboard();
-          showToast('Podaci su učitani iz Google Sheets-a!', 'success');
+          if (data.updatedAt) state.updatedAt = Number(data.updatedAt);
+
+          saveState(false);
+          if (activeTab === 'dashboard') renderDashboard();
+          if (activeTab === 'plan') renderPlan();
+          if (activeTab === 'settings') renderSettings();
+          setSyncPill('ok', `Sinhronizovano ${getHHMM()}`);
+          if (!silent) showToast('Podaci su učitani iz Google Sheets-a!', 'success');
         }
       } catch (err) {
+        setSyncPill('error', 'Greška sync-a');
         if (!silent) showToast('Greška pri sinhronizaciji: ' + err.message, 'error');
       }
     }
@@ -2244,7 +2497,7 @@ Vrati JSON niz sa svim ažuriranim treninzima (polja: id, targetDist, targetPace
           }
         });
         state.profile.planPersonalized = true;
-        saveState();
+        saveState(true);
         showToast('Personalizovani 15-nedeljni plan je uspešno generisan!', 'success');
         switchTab('plan');
       } catch (err) {
@@ -2280,7 +2533,7 @@ Vrati JSON niz sa svim ažuriranim treninzima (polja: id, targetDist, targetPace
           const parsed = JSON.parse(e.target.result);
           if (!parsed.plan || !parsed.logs) throw new Error('Neispravan format bekapa.');
           state = { ...state, ...parsed };
-          saveState();
+          saveState(true);
           renderDashboard();
           showToast('Bekap uspešno učitan!', 'success');
         } catch (err) {
@@ -2300,10 +2553,20 @@ Vrati JSON niz sa svim ažuriranim treninzima (polja: id, targetDist, targetPace
       renderDashboard();
       updateSyncIndicators();
 
-      // Workout form submit
-      document.getElementById('workout-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (saveWorkoutInternal()) switchTab('dashboard');
+      // Auto-Pull from Google Sheets on startup if connected & enabled
+      if (state.settings.sheetsUrl && state.settings.autoSync !== false) {
+        syncWithSheets('pull', true);
+      }
+
+      // Auto-Pull when returning to app after >60s away
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden) {
+          lastHiddenAt = Date.now();
+        } else if (lastHiddenAt && (Date.now() - lastHiddenAt > 60000)) {
+          if (state.settings.sheetsUrl && state.settings.autoSync !== false) {
+            syncWithSheets('pull', true);
+          }
+        }
       });
 
       // Chat form submit
