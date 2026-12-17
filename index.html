@@ -1,0 +1,2347 @@
+<!DOCTYPE html>
+<html lang="sr" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Polumaraton 2027 — AI Lični Trener</title>
+
+  <!-- Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            bg: {
+              base: '#0b0f14',
+              card: '#141a22',
+              elevated: '#1c2430',
+              border: '#263140'
+            },
+            brand: {
+              emerald: '#10b981',
+              amber: '#f59e0b',
+              coral: '#ef4444',
+              sky: '#38bdf8'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      background-color: #0b0f14;
+      color: #e2e8f0;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0b0f14; }
+    ::-webkit-scrollbar-thumb { background: #263140; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3b4b61; }
+
+    /* Hide scrollbar for horizontal pill lists */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Subtle glass card */
+    .card {
+      background-color: #141a22;
+      border: 1px solid #222c3a;
+      border-radius: 1rem;
+    }
+    .card-elevated {
+      background-color: #1c2430;
+      border: 1px solid #2b3748;
+      border-radius: 0.875rem;
+    }
+
+    /* Animations */
+    @keyframes pulse-soft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.5; }
+    }
+    .animate-pulse-soft { animation: pulse-soft 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+
+    /* Markdown-like formatting in AI chat */
+    .ai-prose p { margin-bottom: 0.5rem; line-height: 1.55; }
+    .ai-prose p:last-child { margin-bottom: 0; }
+    .ai-prose ul { list-style-type: disc; padding-left: 1.25rem; margin-bottom: 0.5rem; }
+    .ai-prose li { margin-bottom: 0.25rem; }
+    .ai-prose strong { color: #f8fafc; font-weight: 600; }
+  </style>
+  <link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="theme-color" content="#0b0f19">
+
+</head>
+<body class="min-h-screen flex flex-col md:flex-row">
+
+  <!-- ==================== DESKTOP SIDEBAR ==================== -->
+  <aside class="hidden md:flex md:flex-col md:w-64 md:fixed md:inset-y-0 bg-[#0e131a] border-r border-bg-border z-30">
+    <div class="p-5 border-b border-bg-border flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-lg shadow-emerald-500/20">
+        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-white leading-tight tracking-tight">Polumaraton '27</h1>
+        <p class="text-xs text-slate-400">21.1 km • 17. april</p>
+      </div>
+    </div>
+
+    <nav class="flex-1 p-3 space-y-1.5" id="desktop-nav">
+      <!-- Nav items injected by JS -->
+    </nav>
+
+    <div class="p-4 border-t border-bg-border">
+      <div class="card-elevated p-3 text-xs">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-slate-400">Google Sheets Sync</span>
+          <span id="sidebar-sync-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+        </div>
+        <p id="sidebar-sync-text" class="text-slate-300 font-medium truncate">Lokalni režim</p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== MOBILE TOP BAR ==================== -->
+  <header class="md:hidden sticky top-0 z-30 bg-[#0b0f14]/90 backdrop-blur-md border-b border-bg-border px-4 py-3 flex items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 class="font-bold text-sm text-white leading-none">Polumaraton '27</h1>
+        <p class="text-[11px] text-emerald-400 font-mono-num mt-0.5" id="mobile-countdown-mini">17.04.2027.</p>
+      </div>
+    </div>
+    <button onclick="switchTab('log')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold text-xs px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+      <span>+ Unos</span>
+    </button>
+  </header>
+
+  <!-- ==================== MAIN CONTENT AREA ==================== -->
+  <main class="flex-1 md:ml-64 pb-24 md:pb-10 px-4 sm:px-6 lg:px-8 pt-5 max-w-7xl w-full mx-auto">
+
+    <!-- ==================== TAB 1: PREGLED (DASHBOARD) ==================== -->
+    <section id="tab-dashboard" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="card p-5 sm:p-6 relative overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-48 h-48 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+          <div>
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-medium mb-2.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span id="plan-status-badge">Nacrt plana — čeka se Huawei export</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">Prvi Polumaraton (21.1 km)</h2>
+            <p class="text-slate-400 text-sm mt-1">
+              Dan trke: <span class="text-slate-200 font-medium">17. april 2027.</span> • Plan: <span class="text-slate-200 font-medium">15 nedelja (od 1. januara)</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-3">
+            <div class="card-elevated px-4 py-3 text-center min-w-[130px]">
+              <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Do trke</div>
+              <div class="text-xl sm:text-2xl font-bold text-emerald-400 font-mono-num mt-0.5" id="dash-countdown">--</div>
+            </div>
+            <button onclick="switchTab('log')" class="hidden sm:inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-4 py-3.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>Unesi trening</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="card p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Ukupna / Nedeljna km</span>
+            <span class="text-emerald-400 font-semibold" id="kpi-week-label">Ned. 1</span>
+          </div>
+          <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-weekly-km">0.0 / 18.0 km</div>
+          <div class="w-full bg-bg-elevated h-1.5 rounded-full mt-2.5 overflow-hidden">
+            <div id="kpi-weekly-bar" class="bg-emerald-500 h-full rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Najduži trening</span>
+            <span class="text-amber-400 font-semibold">Cilj 21.1</span>
+          </div>
+          <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-longest">0.00 km</div>
+          <div class="text-xs text-slate-400 mt-1.5 font-mono-num" id="kpi-longest-pct">0% distance trke</div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Prosečan tempo</span>
+            <span class="text-sky-400 font-semibold">min/km</span>
+          </div>
+          <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-avg-pace">--:--</div>
+          <div class="text-xs text-slate-400 mt-1.5" id="kpi-total-runs">0 treninga u dnevniku</div>
+        </div>
+
+        <div class="card p-4">
+          <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
+            <span>Prosečan puls & TE</span>
+            <span class="text-red-400 font-semibold">bpm</span>
+          </div>
+          <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-avg-hr">-- bpm</div>
+          <div class="text-xs text-emerald-400 mt-1.5 font-mono-num" id="kpi-avg-te">Aerobni TE: --</div>
+        </div>
+      </div>
+
+      <!-- Charts Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-5">
+        <div class="card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Nedeljni volumen (km)</h3>
+              <p class="text-xs text-slate-400">Planirano vs. Istrčano kroz 15 nedelja</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1 text-slate-400"><span class="w-2.5 h-2.5 rounded-sm bg-slate-600"></span>Plan</span>
+              <span class="flex items-center gap-1 text-emerald-400"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Istrčano</span>
+            </div>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-volume"></canvas>
+          </div>
+        </div>
+
+        <div class="card p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Efikasnost trčanja (Tempo vs. Puls)</h3>
+              <p class="text-xs text-slate-400">Praćenje aerobnog napretka kroz unete treninge</p>
+            </div>
+            <div class="flex items-center gap-3 text-[11px]">
+              <span class="flex items-center gap-1 text-sky-400"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Tempo</span>
+              <span class="flex items-center gap-1 text-red-400"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Puls</span>
+            </div>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="chart-efficiency"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Next Scheduled Workout & Recent Logs -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-5">
+        <!-- Next Workout -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs uppercase tracking-wider font-semibold text-emerald-400">Sledeći zakazani trening</span>
+              <span id="next-workout-week" class="text-xs font-mono-num text-slate-400">Nedelja 1</span>
+            </div>
+            <div id="next-workout-content" class="space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <button id="btn-log-next" class="mt-5 w-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold py-2.5 rounded-xl text-sm transition">
+            Unesi rezultate za ovaj trening →
+          </button>
+        </div>
+
+        <!-- Recent 5 Workouts -->
+        <div class="card p-5 lg:col-span-2">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="font-bold text-white text-sm sm:text-base">Poslednji uneti treninzi</h3>
+              <p class="text-xs text-slate-400">Klikni na trening za detalje ili AI analizu</p>
+            </div>
+            <button id="btn-clear-demo" onclick="clearDemoData()" class="hidden text-xs bg-red-500/15 hover:bg-red-500/25 text-red-400 border border-red-500/30 px-2.5 py-1 rounded-lg transition">
+              Obriši demo trening
+            </button>
+          </div>
+          <div id="recent-workouts-list" class="space-y-2.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: PLAN (15 NEDELJA) ==================== -->
+    <section id="tab-plan" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">15-Nedeljni Plan Priprema</h2>
+          <p class="text-sm text-slate-400">1. januar – 17. april 2027. • Progresivna izgradnja ka 21.1 km</p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs">
+          <span>ℹ️</span>
+          <span>Početni nacrt — rekalibracija nakon Huawei importa</span>
+        </div>
+      </div>
+
+      <!-- Phase Legend -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+        <div class="card-elevated p-3 border-l-4 border-l-emerald-500">
+          <div class="text-xs font-bold text-white">Faza 1 (Ned. 1–4)</div>
+          <div class="text-[11px] text-slate-400">Povratak i aerobna baza</div>
+        </div>
+        <div class="card-elevated p-3 border-l-4 border-l-sky-500">
+          <div class="text-xs font-bold text-white">Faza 2 (Ned. 5–9)</div>
+          <div class="text-[11px] text-slate-400">Izgradnja izdržljivosti</div>
+        </div>
+        <div class="card-elevated p-3 border-l-4 border-l-amber-500">
+          <div class="text-xs font-bold text-white">Faza 3 (Ned. 10–13)</div>
+          <div class="text-[11px] text-slate-400">Specifična snaga / Peak</div>
+        </div>
+        <div class="card-elevated p-3 border-l-4 border-l-red-500">
+          <div class="text-xs font-bold text-white">Faza 4 (Ned. 14–15)</div>
+          <div class="text-[11px] text-slate-400">Taper i Dan trke (17.4.)</div>
+        </div>
+      </div>
+
+      <!-- Week Selector Pills -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="week-selector">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Selected Week Summary Header -->
+      <div class="card p-4 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 class="text-lg font-bold text-white" id="selected-week-title">Nedelja 1</h3>
+            <span id="selected-week-phase" class="text-xs px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-medium">Faza 1</span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5" id="selected-week-dates">01.01.2027 – 07.01.2027</p>
+        </div>
+        <div class="flex items-center gap-4">
+          <div class="text-right">
+            <div class="text-[11px] text-slate-400">Planirano / Urađeno</div>
+            <div class="font-mono-num font-bold text-emerald-400" id="selected-week-km">0 / 18 km</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workouts Grid for Selected Week -->
+      <div id="week-workouts-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: UNOS & HUAWEI SKENER ==================== -->
+    <section id="tab-log" class="hidden space-y-5">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Unos Treninga & AI Skener</h2>
+        <p class="text-sm text-slate-400">Ubaci Huawei Health skrinšot (ili .GPX fajl) za automatsko popunjavanje, pa dodaj subjektivni osećaj.</p>
+      </div>
+
+      <!-- Upload & Scanner Card -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Huawei Screenshot Scanner -->
+        <div class="card p-5 lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-bold text-white flex items-center gap-2">
+              <span class="text-emerald-400">📷</span> AI Skener Huawei Health Skrinšotova
+            </h3>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-medium">Auto-Tiling za duge slike</span>
+          </div>
+
+          <div id="drop-zone" class="border-2 border-dashed border-bg-border hover:border-emerald-500/60 rounded-xl p-6 text-center cursor-pointer transition bg-bg-base/50">
+            <input type="file" id="screenshot-input" accept="image/*" multiple class="hidden" />
+            <svg class="w-10 h-10 text-slate-500 mx-auto mb-2" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5"/>
+            </svg>
+            <p class="text-sm text-slate-200 font-medium">Prevuci 1–4 slike ili 1 dugački scrolling skrinšot</p>
+            <p class="text-xs text-slate-400 mt-1">Ako je slika dugačka, aplikacija je automatski seče na delove visoke rezolucije radi preciznog čitanja.</p>
+          </div>
+
+          <!-- Scanner Feedback & Preview -->
+          <div id="scanner-status" class="hidden mt-3 p-3 rounded-xl bg-bg-elevated border border-bg-border text-xs flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <div id="scanner-spinner" class="w-4 h-4 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin hidden"></div>
+              <span id="scanner-msg" class="text-slate-200">Spremno za analizu...</span>
+            </div>
+            <span id="scanner-tiles-badge" class="font-mono-num text-emerald-400 font-semibold"></span>
+          </div>
+          <div id="tile-preview-strip" class="hidden mt-3 flex gap-2 overflow-x-auto pb-1"></div>
+        </div>
+
+        <!-- GPX Parser -->
+        <div class="card p-5 flex flex-col justify-between">
+          <div>
+            <h3 class="font-bold text-white flex items-center gap-2 mb-2">
+              <span class="text-sky-400">🗺️</span> Import .GPX fajla
+            </h3>
+            <p class="text-xs text-slate-400 mb-4">Lokalni parser koji odmah izvlači distancu, vreme, elevaciju i prosečan puls direktno iz GPX rute.</p>
+          </div>
+          <div>
+            <input type="file" id="gpx-input" accept=".gpx,application/gpx+xml,text/xml" class="hidden" />
+            <button type="button" onclick="document.getElementById('gpx-input').click()" class="w-full py-3 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-sm transition">
+              Izaberi .GPX fajl
+            </button>
+            <p id="gpx-status" class="text-xs text-slate-400 mt-2 text-center"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workout Entry Form -->
+      <form id="workout-form" class="card p-5 sm:p-6 space-y-6">
+        <!-- Link to Plan -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pb-5 border-b border-bg-border">
+          <div class="md:col-span-2">
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Poveži sa treningom iz plana</label>
+            <select id="f-plan-link" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500">
+              <option value="">— Slobodan trening (van plana) —</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-400 mb-1.5">Datum treninga *</label>
+            <input type="date" id="f-date" required class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-sm text-white font-mono-num focus:outline-none focus:border-emerald-500" />
+          </div>
+        </div>
+
+        <!-- Basic Metrics -->
+        <div>
+          <h4 class="text-xs uppercase tracking-wider font-bold text-emerald-400 mb-3">1. Osnovni podaci</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Distanca (km) *</label>
+              <input type="number" step="0.01" id="f-distance" required placeholder="5.04" oninput="autoCalcPace()" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Trajanje (mm:ss) *</label>
+              <input type="text" id="f-duration" required placeholder="31:47" oninput="autoCalcPace()" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Prosečan pace</label>
+              <input type="text" id="f-pace" placeholder="6:18" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-emerald-400 font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Tip treninga</label>
+              <select id="f-type" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white focus:border-emerald-500 focus:outline-none">
+                <option value="Easy">Easy</option>
+                <option value="Tempo">Tempo</option>
+                <option value="Intervali">Intervali</option>
+                <option value="Long Run">Long Run</option>
+                <option value="Snaga/Oporavak">Snaga/Oporavak</option>
+                <option value="Trka">Trka</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Kalorije (kcal)</label>
+              <input type="number" id="f-calories" placeholder="380" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Elevacija (m)</label>
+              <input type="number" id="f-elevation" placeholder="18" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Heart & Load -->
+        <div>
+          <h4 class="text-xs uppercase tracking-wider font-bold text-red-400 mb-3">2. Srce, Zone i Opterećenje (Huawei)</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Prosečan puls</label>
+              <input type="number" id="f-avg-hr" placeholder="155" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-red-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Max puls</label>
+              <input type="number" id="f-max-hr" placeholder="169" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-red-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Oporavak (HRR)</label>
+              <input type="number" id="f-hrr" placeholder="34" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-red-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Aerobni TE</label>
+              <input type="number" step="0.1" min="0" max="5" id="f-aerobic-te" placeholder="3.2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-emerald-400 font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Anaerobni TE</label>
+              <input type="number" step="0.1" min="0" max="5" id="f-anaerobic-te" placeholder="0.4" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-amber-400 font-mono-num focus:border-amber-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Oporavak (h)</label>
+              <input type="number" id="f-recovery" placeholder="18" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">RAI indeks</label>
+              <input type="number" step="0.1" id="f-rai" placeholder="39.5" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+            </div>
+          </div>
+
+          <!-- HR Zones in Minutes -->
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-bg-base/60 p-3 rounded-xl border border-bg-border">
+            <div>
+              <label class="block text-[10px] text-sky-400 font-semibold mb-1">Z1 Warm-up (min)</label>
+              <input type="number" step="0.5" id="f-z1" placeholder="2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-emerald-400 font-semibold mb-1">Z2 Fat-burn (min)</label>
+              <input type="number" step="0.5" id="f-z2" placeholder="8" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-amber-400 font-semibold mb-1">Z3 Aerobic (min)</label>
+              <input type="number" step="0.5" id="f-z3" placeholder="16" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-orange-400 font-semibold mb-1">Z4 Anaerobic (min)</label>
+              <input type="number" step="0.5" id="f-z4" placeholder="5" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" />
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[10px] text-red-400 font-semibold mb-1">Z5 Extreme (min)</label>
+              <input type="number" step="0.5" id="f-z5" placeholder="0" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Biomechanics (Collapsible/Clean) -->
+        <div>
+          <h4 class="text-xs uppercase tracking-wider font-bold text-amber-400 mb-3">3. Biomehanika & Prolazna vremena</h4>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Kadenca (spm)</label>
+              <input type="number" id="f-cadence" placeholder="168" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Dužina koraka (cm)</label>
+              <input type="number" id="f-stride" placeholder="95" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Snaga / Power (W)</label>
+              <input type="number" id="f-power" placeholder="245" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">Kontakt podloga (ms)</label>
+              <input type="number" id="f-gct" placeholder="258" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Prolazna vremena po km (Splits)</label>
+            <input type="text" id="f-splits" placeholder="1km: 6:25, 2km: 6:20, 3km: 6:18, 4km: 6:15, 5km: 6:10" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-slate-200 font-mono-num" />
+          </div>
+        </div>
+
+        <!-- Subjective Feel (Mandatory) -->
+        <div class="pt-4 border-t border-bg-border">
+          <h4 class="text-xs uppercase tracking-wider font-bold text-sky-400 mb-3">4. Subjektivni osećaj (ono što sat ne vidi) *</h4>
+          <div class="space-y-4">
+            <!-- RPE 1-10 -->
+            <div>
+              <div class="flex justify-between text-xs mb-1.5">
+                <span class="text-slate-300 font-medium">RPE — Subjektivni napor (1–10)</span>
+                <span id="rpe-label" class="font-mono-num font-bold text-emerald-400">5 — Umereno</span>
+              </div>
+              <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5" id="rpe-buttons">
+                <!-- Injected by JS -->
+              </div>
+              <input type="hidden" id="f-rpe" value="5" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- Legs Feel 1-5 -->
+              <div>
+                <label class="block text-xs text-slate-300 font-medium mb-1.5">Osećaj nogu / zamor (1–5)</label>
+                <select id="f-legs" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3 py-2.5 text-sm text-white">
+                  <option value="1">1 — Potpuno sveže</option>
+                  <option value="2" selected>2 — Dobro, blagi umor</option>
+                  <option value="3">3 — Umereno teške noge</option>
+                  <option value="4">4 — Zatezanje / jak zamor</option>
+                  <option value="5">5 — Bol / rizik od povrede</option>
+                </select>
+              </div>
+              <!-- Sleep Quality 1-5 -->
+              <div>
+                <label class="block text-xs text-slate-300 font-medium mb-1.5">Kvalitet sna pre treninga (1–5)</label>
+                <select id="f-sleep" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3 py-2.5 text-sm text-white">
+                  <option value="5">5 — Odličan (8h+)</option>
+                  <option value="4" selected>4 — Dobar</option>
+                  <option value="3">3 — Prosečan</option>
+                  <option value="2">2 — Slab / isprekidan</option>
+                  <option value="1">1 — Veoma loš</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-slate-300 font-medium mb-1.5">Napomena (vreme, vetar, patike, utisak)</label>
+              <textarea id="f-notes" rows="2" placeholder="Npr. Vetrovito na keju, trčao lagano, bez bolova u kolenu..." class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Submit Buttons -->
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button type="submit" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 px-5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+            Sačuvaj trening
+          </button>
+          <button type="button" onclick="saveAndAnalyze()" class="flex-1 bg-bg-elevated hover:bg-slate-800 border border-emerald-500/40 text-emerald-400 font-semibold py-3 px-5 rounded-xl transition">
+            Sačuvaj & Zatraži AI analizu ⚡
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== TAB 4: AI TRENER ==================== -->
+    <section id="tab-coach" class="hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-extrabold text-white">AI Lični Trener</h2>
+          <p class="text-sm text-slate-400">Analizira tvoj puls, RPE, biomehaniku i dinamički prilagođava 15-nedeljni plan.</p>
+        </div>
+        <button onclick="clearChat()" class="text-xs text-slate-400 hover:text-white bg-bg-elevated px-3 py-1.5 rounded-lg border border-bg-border self-start">
+          Očisti razgovor
+        </button>
+      </div>
+
+      <!-- Quick Action Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <button onclick="coachQuickAction('last')" class="card-elevated hover:border-emerald-500/50 p-3.5 text-left transition group">
+          <div class="text-emerald-400 font-bold text-sm group-hover:translate-x-0.5 transition">🔍 Analiziraj poslednji trening</div>
+          <p class="text-xs text-slate-400 mt-1">Provera pulsa, zona, kadence, RPE i intenziteta.</p>
+        </button>
+        <button onclick="coachQuickAction('weekly')" class="card-elevated hover:border-amber-500/50 p-3.5 text-left transition group">
+          <div class="text-amber-400 font-bold text-sm group-hover:translate-x-0.5 transition">📅 Nedeljna revizija & prilagođavanje</div>
+          <p class="text-xs text-slate-400 mt-1">Generiše konkretne izmene za sledeću nedelju plana.</p>
+        </button>
+        <button onclick="coachQuickAction('fatigue')" class="card-elevated hover:border-red-500/50 p-3.5 text-left transition group">
+          <div class="text-red-400 font-bold text-sm group-hover:translate-x-0.5 transition">🛡️ Proveri rizik od pretreniranosti</div>
+          <p class="text-xs text-slate-400 mt-1">Procena skoka volumena, zamora nogu i sna.</p>
+        </button>
+      </div>
+
+      <!-- Pending Plan Adjustments Banner (Appears when AI suggests JSON edits) -->
+      <div id="ai-plan-proposal" class="hidden card p-4 border-amber-500/50 bg-amber-500/10 space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="font-bold text-amber-400 text-sm">⚡ AI Trener predlaže izmene u planu</h4>
+          <button onclick="document.getElementById('ai-plan-proposal').classList.add('hidden')" class="text-xs text-slate-400 hover:text-white">Zatvori</button>
+        </div>
+        <div id="ai-proposal-list" class="space-y-1.5 text-xs text-slate-200"></div>
+        <button onclick="applyAiProposal()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-lg transition">
+          Primeni predložene izmene na plan
+        </button>
+      </div>
+
+      <!-- Chat Window -->
+      <div class="card flex flex-col h-[480px] sm:h-[520px]">
+        <div id="chat-messages" class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
+          <!-- Initial greeting injected by JS -->
+        </div>
+        <form id="chat-form" class="p-3 border-t border-bg-border flex gap-2 bg-bg-base/40 rounded-b-2xl">
+          <input type="text" id="chat-input" placeholder="Pitaj trenera (npr. Mogu li da pomerim Long Run za nedelju?)" class="flex-1 bg-bg-elevated border border-bg-border rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-emerald-500" />
+          <button type="submit" id="chat-send-btn" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl text-sm transition">
+            Pošalji
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: PODEŠAVANJA & SYNC ==================== -->
+    <section id="tab-settings" class="hidden space-y-5">
+      <div>
+        <h2 class="text-2xl font-extrabold text-white">Podešavanja, Huawei Import & Sync</h2>
+        <p class="text-sm text-slate-400">Poveži Google Sheets bazu, podesi zone pulsa i ubaci istorijski Huawei export.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Google Sheets Sync -->
+        <div class="card p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-bold text-white flex items-center gap-2">📊 Google Sheets Sinhronizacija</h3>
+            <span id="sync-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Nije povezano</span>
+          </div>
+          <p class="text-xs text-slate-400">Poveži svoj Google Sheet putem besplatnog Apps Script Web App URL-a za trajno čuvanje u oblaku.</p>
+          <div>
+            <label class="block text-xs text-slate-300 mb-1">Google Apps Script Web App URL</label>
+            <input type="url" id="s-sheets-url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+          </div>
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="saveSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">Sačuvaj URL</button>
+            <button onclick="syncWithSheets('push')" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">↑ Pošalji u Sheets</button>
+            <button onclick="syncWithSheets('pull')" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-4 py-2.5 rounded-xl transition">↓ Učitaj iz Sheets</button>
+            <button onclick="openModal('modal-apps-script')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-xs px-4 py-2.5 rounded-xl transition">
+              Prikaži & kopiraj Apps Script kod
+            </button>
+          </div>
+        </div>
+
+        <!-- Historical Huawei Export -->
+        <div class="card p-5 space-y-4">
+          <h3 class="font-bold text-white flex items-center gap-2">⌚ Istorijski Huawei Export (Rekalibracija)</h3>
+          <p class="text-xs text-slate-400">Kada stigne Huawei Privacy arhiva (JSON/CSV) ili želiš da nalepiš sažetak ranijih 5k/10k trka, ubaci ovde da AI izgeneriše personalizovan 15-nedeljni plan.</p>
+          <div class="flex gap-2">
+            <input type="file" id="huawei-history-file" accept=".json,.csv,.txt" class="hidden" />
+            <button onclick="document.getElementById('huawei-history-file').click()" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-xs text-slate-200 px-3 py-2 rounded-lg transition">
+              Učitaj JSON/CSV fajl
+            </button>
+            <span id="huawei-file-name" class="text-xs text-slate-400 self-center truncate"></span>
+          </div>
+          <textarea id="huawei-history-text" rows="3" placeholder="Ili nalepi sažetak (npr. Najboljih 10km: 56:20, prosečan puls 166, nisam trčao 4 meseca, cilj je da završim polumaraton ispod 2h15m...)" class="w-full bg-bg-elevated border border-bg-border rounded-xl p-3 text-xs text-white focus:border-emerald-500 focus:outline-none"></textarea>
+          <button id="btn-gen-plan" onclick="generatePersonalizedPlan()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">
+            ⚡ Analiziraj istoriju i generiši personalizovani 15-nedeljni plan
+          </button>
+        </div>
+
+        <!-- Profile & HR Zones -->
+        <div class="card p-5 space-y-4">
+          <h3 class="font-bold text-white">❤️ Profil & Zone Pulsa</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Max puls (bpm)</label>
+              <input type="number" id="s-max-hr" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Puls u mirovanju (bpm)</label>
+              <input type="number" id="s-rest-hr" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
+            </div>
+          </div>
+          <div id="hr-zones-display" class="grid grid-cols-5 gap-1.5 text-center text-[11px] font-mono-num">
+            <!-- Populated by JS -->
+          </div>
+          <button onclick="saveSettings()" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold text-xs px-4 py-2 rounded-xl transition">
+            Ažuriraj profil i zone
+          </button>
+        </div>
+
+        <!-- Backup, API Key & Weekly Report -->
+        <div class="card p-5 space-y-4">
+          <h3 class="font-bold text-white">⚙️ Bekap, Izveštaj & API Ključ</h3>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Opcioni Gemini API ključ (samo ako hostuješ van ovog okruženja)</label>
+            <input type="password" id="s-api-key" placeholder="Ostavi prazno u preview okruženju" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2 text-xs text-white font-mono-num" />
+          </div>
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="copyWeeklyReport()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">
+              📋 Kopiraj nedeljni izveštaj za chat
+            </button>
+            <button onclick="exportBackup()" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-xs text-white px-3.5 py-2 rounded-xl transition">
+              ↓ Eksportuj JSON bekap
+            </button>
+            <input type="file" id="import-backup-file" accept=".json" class="hidden" onchange="importBackup(event)" />
+            <button onclick="document.getElementById('import-backup-file').click()" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-xs text-white px-3.5 py-2 rounded-xl transition">
+              ↑ Importuj JSON
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION ==================== -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-[#0e131a]/95 backdrop-blur-md border-t border-bg-border z-40 px-2 py-1.5 flex justify-around" id="mobile-nav">
+    <!-- Injected by JS -->
+  </nav>
+
+  <!-- ==================== MODAL: EDIT PLAN WORKOUT ==================== -->
+  <div id="modal-edit-workout" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-white text-lg">Izmeni planirani trening</h3>
+        <button onclick="closeModal('modal-edit-workout')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <input type="hidden" id="edit-w-id" />
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Datum</label>
+          <input type="date" id="edit-w-date" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white font-mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Tip</label>
+          <select id="edit-w-type" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white">
+            <option value="Easy">Easy</option>
+            <option value="Tempo">Tempo</option>
+            <option value="Intervali">Intervali</option>
+            <option value="Long Run">Long Run</option>
+            <option value="Snaga/Oporavak">Snaga/Oporavak</option>
+            <option value="Trka">Trka</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Ciljana distanca (km)</label>
+          <input type="number" step="0.1" id="edit-w-dist" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white font-mono-num" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-400 mb-1">Status</label>
+          <select id="edit-w-status" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white">
+            <option value="Planirano">Planirano</option>
+            <option value="Urađeno">Urađeno</option>
+            <option value="Preskočeno">Preskočeno</option>
+            <option value="Prilagođeno">Prilagođeno</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Ciljani pace / Zona pulsa</label>
+        <input type="text" id="edit-w-target" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white" />
+      </div>
+      <div>
+        <label class="block text-xs text-slate-400 mb-1">Opis treninga</label>
+        <textarea id="edit-w-desc" rows="2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white"></textarea>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button onclick="saveEditedPlanWorkout()" class="flex-1 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2.5 rounded-xl">Sačuvaj izmene</button>
+        <button onclick="logFromEditModal()" class="flex-1 bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-400 font-semibold text-xs py-2.5 rounded-xl">Unesi rezultat →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: APPS SCRIPT CODE ==================== -->
+  <div id="modal-apps-script" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="card w-full max-w-2xl max-h-[85vh] flex flex-col p-5">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-bold text-white text-lg">Google Apps Script Kod (3 taba)</h3>
+        <button onclick="closeModal('modal-apps-script')" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <ol class="text-xs text-slate-300 list-decimal pl-5 space-y-1 mb-3">
+        <li>Otvori novi Google Sheet i idi na <strong>Extensions → Apps Script</strong>.</li>
+        <li>Obriši postojeći kod i nalepi kod ispod, pa klikni <strong>Save</strong>.</li>
+        <li>Klikni <strong>Deploy → New deployment → Web app</strong> (Execute as: <em>Me</em>, Who has access: <em>Anyone</em>).</li>
+        <li>Kopiraj dobijeni <strong>Web App URL</strong> i nalepi ga u Podešavanja ove aplikacije.</li>
+      </ol>
+      <pre id="apps-script-code" class="flex-1 overflow-auto bg-bg-base border border-bg-border rounded-xl p-3 text-[11px] font-mono-num text-emerald-300 select-all"></pre>
+      <div class="flex justify-end gap-2 mt-3">
+        <button onclick="copyAppsScript()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl">Kopiraj kod</button>
+        <button onclick="closeModal('modal-apps-script')" class="bg-bg-elevated text-slate-300 text-xs px-4 py-2 rounded-xl">Zatvori</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- ==================== JAVASCRIPT APPLICATION ==================== -->
+  <script>
+    // =========================================================================
+    // 1. STATE & CONSTANTS
+    // =========================================================================
+    const STORAGE_KEY = 'polumaraton_2027_state_v1';
+    const RACE_DATE = new Date('2027-04-17T09:00:00');
+    const PLAN_START = new Date('2027-01-01T00:00:00');
+
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Pregled', icon: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6' },
+      { id: 'plan', label: 'Plan (15n)', icon: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z' },
+      { id: 'log', label: 'Unos & Skener', icon: 'M12 4v16m8-8H4' },
+      { id: 'coach', label: 'AI Trener', icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z' },
+      { id: 'settings', label: 'Podešavanja', icon: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z' }
+    ];
+
+    const RPE_DESCRIPTIONS = {
+      1: 'Veoma lagano', 2: 'Lagano', 3: 'Udobno', 4: 'Blago zahtevno', 5: 'Umereno',
+      6: 'Teže', 7: 'Veoma teško', 8: 'Intenzivno', 9: 'Skoro maksimum', 10: 'Maksimum'
+    };
+
+    // Generate default 15-week draft plan (Jan 1 - Apr 17, 2027)
+    function createDefaultPlan() {
+      const weeks = [
+        // Faza 1: Povratak i aerobna baza (Ned 1-4)
+        { w: 1, phase: 1, workouts: [
+          { offset: 1, type: 'Easy', dist: 4, target: 'Zona 2 (135–148 bpm)', desc: 'Lagano rastrčavanje za povratak u ritam.' },
+          { offset: 3, type: 'Easy', dist: 5, target: 'Zona 2 (135–148 bpm)', desc: 'Fokus na opušten korak i kadencu ~170 spm.' },
+          { offset: 5, type: 'Snaga/Oporavak', dist: 0, target: '30 min core + noge', desc: 'Čučnjevi, iskoraci, plank i mobilnost kukova.' },
+          { offset: 6, type: 'Long Run', dist: 7, target: 'Zona 2 (veoma lagano)', desc: 'Prvo duže trčanje — pričaj u punim rečenicama.' }
+        ]},
+        { w: 2, phase: 1, workouts: [
+          { offset: 1, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagani aerobni kilometri.' },
+          { offset: 3, type: 'Easy', dist: 5, target: 'Zona 2 + 4x100m ubrzanja', desc: 'Na kraju dodaj 4 kratka, brza ali opuštena ubrzanja.' },
+          { offset: 5, type: 'Snaga/Oporavak', dist: 0, target: '30 min snaga', desc: 'Jačanje listova, gluteusa i trupa.' },
+          { offset: 6, type: 'Long Run', dist: 8, target: 'Zona 2', desc: 'Stabilan tempo bez jurenja brzine.' }
+        ]},
+        { w: 3, phase: 1, workouts: [
+          { offset: 1, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano trčanje za oporavak.' },
+          { offset: 3, type: 'Tempo', dist: 6, target: '2km Easy + 2km Z3 + 2km Easy', desc: 'Prvi blagi kontakt sa aerobnim tempom.' },
+          { offset: 5, type: 'Easy', dist: 4, target: 'Zona 1–2', desc: 'Kratko rastrčavanje.' },
+          { offset: 6, type: 'Long Run', dist: 9, target: 'Zona 2', desc: 'Postepeno podizanje izdržljivosti.' }
+        ]},
+        { w: 4, phase: 1, workouts: [ // Deload week
+          { offset: 1, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Deload nedelja — smanjen volumen za oporavak.' },
+          { offset: 3, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagan, opušten ritam.' },
+          { offset: 6, type: 'Long Run', dist: 7, target: 'Zona 2', desc: 'Kraći Long Run za svežinu pred Fazu 2.' }
+        ]},
+        // Faza 2: Izgradnja izdržljivosti (Ned 5-9)
+        { w: 5, phase: 2, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Aerobna baza.' },
+          { offset: 3, type: 'Intervali', dist: 6, target: '5x400m u Z4 (200m hod/jog)', desc: 'Zagrevanje 2km, intervali za ekonomičnost koraka.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano rastrčavanje.' },
+          { offset: 6, type: 'Long Run', dist: 10, target: 'Zona 2', desc: 'Povratak na distancu od 10 km!' }
+        ]},
+        { w: 6, phase: 2, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Lagano trčanje.' },
+          { offset: 3, type: 'Tempo', dist: 7, target: '2km Z2 + 3km Z3 + 2km Z2', desc: 'Kontrolisani tempo blok.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Oporavak nogu.' },
+          { offset: 6, type: 'Long Run', dist: 11, target: 'Zona 2', desc: 'Prvi put preko 10 km — fokus na hidrataciju.' }
+        ]},
+        { w: 7, phase: 2, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Lagani kilometri.' },
+          { offset: 3, type: 'Intervali', dist: 7, target: '6x500m u Z4 (90s pauza)', desc: 'Razvoj VO2 max i brzinske izdržljivosti.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano rastrčavanje.' },
+          { offset: 6, type: 'Long Run', dist: 12, target: 'Zona 2', desc: 'Testiraj gel ili vodu na polovini treninga.' }
+        ]},
+        { w: 8, phase: 2, workouts: [ // Deload
+          { offset: 1, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Deload nedelja — regeneracija.' },
+          { offset: 3, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Opušteno trčanje.' },
+          { offset: 6, type: 'Long Run', dist: 9, target: 'Zona 2', desc: 'Osvežavajući kraći Long Run.' }
+        ]},
+        { w: 9, phase: 2, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Povratak u volumen.' },
+          { offset: 3, type: 'Tempo', dist: 8, target: '2km Z2 + 4km Z3 + 2km Z2', desc: 'Gradimo ritam za polumaraton.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano.' },
+          { offset: 6, type: 'Long Run', dist: 14, target: 'Zona 2', desc: 'Ozbiljna distanca — ponesi vodu i 1 gel.' }
+        ]},
+        // Faza 3: Specifična snaga / Peak (Ned 10-13)
+        { w: 10, phase: 3, workouts: [
+          { offset: 1, type: 'Easy', dist: 7, target: 'Zona 2', desc: 'Aerobno održavanje.' },
+          { offset: 3, type: 'Intervali', dist: 8, target: '4x1km u Z4 (2 min jog)', desc: 'Ključni trening za podizanje praga.' },
+          { offset: 5, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Oporavak.' },
+          { offset: 6, type: 'Long Run', dist: 15, target: 'Zona 2 (zadnja 2km Z3)', desc: 'Učenje trčanja na umorne noge.' }
+        ]},
+        { w: 11, phase: 3, workouts: [
+          { offset: 1, type: 'Easy', dist: 7, target: 'Zona 2', desc: 'Lagano.' },
+          { offset: 3, type: 'Tempo', dist: 9, target: '2km Z2 + 5km cilj. HM pace + 2km Z2', desc: 'Specifičan tempo polumaratona.' },
+          { offset: 5, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Oporavak.' },
+          { offset: 6, type: 'Long Run', dist: 16, target: 'Zona 2', desc: 'Proba opreme i patika za trku.' }
+        ]},
+        { w: 12, phase: 3, workouts: [ // Peak week
+          { offset: 1, type: 'Easy', dist: 7, target: 'Zona 2', desc: 'Peak nedelja — najviše kilometara.' },
+          { offset: 3, type: 'Tempo', dist: 9, target: '2km Z2 + 6km Z3 + 1km Z2', desc: 'Snažan kontinuirani tempo.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano rastrčavanje.' },
+          { offset: 6, type: 'Long Run', dist: 18, target: 'Zona 2', desc: 'Najduži trening u pripremama! Nakon ovoga si spreman za 21.1 km.' }
+        ]},
+        { w: 13, phase: 3, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Početak blagog spuštanja volumena.' },
+          { offset: 3, type: 'Intervali', dist: 7, target: '5x800m u Z4', desc: 'Održavanje brzine bez prevelikog zamora.' },
+          { offset: 5, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano.' },
+          { offset: 6, type: 'Long Run', dist: 14, target: 'Zona 2', desc: 'Poslednji duži trening pred Taper.' }
+        ]},
+        // Faza 4: Taper i Dan trke (Ned 14-15)
+        { w: 14, phase: 4, workouts: [
+          { offset: 1, type: 'Easy', dist: 6, target: 'Zona 2', desc: 'Taper počinje — čuvamo svežinu.' },
+          { offset: 3, type: 'Tempo', dist: 6, target: '2km Z2 + 3km HM pace + 1km Z2', desc: 'Podsećanje nogu na ritam trke.' },
+          { offset: 6, type: 'Long Run', dist: 10, target: 'Zona 2', desc: 'Lagana desetka, bez naprezanja.' }
+        ]},
+        { w: 15, phase: 4, workouts: [
+          { offset: 1, type: 'Easy', dist: 5, target: 'Zona 2', desc: 'Lagano rastrčavanje u nedelji trke.' },
+          { offset: 3, type: 'Easy', dist: 4, target: 'Zona 2 + 3x100m ubrzanja', desc: 'Aktivacija mišića, puno sna i ugljenih hidrata.' },
+          { offset: 5, type: 'Trka', dist: 21.1, target: 'DAN TRKE — 17. APRIL 2027.', desc: 'Prvi polumaraton! Kreni kontrolisano prvih 10 km, uživaj u atmosferi i finiširaj jako!' }
+        ]}
+      ];
+
+      const flat = [];
+      let idCounter = 1;
+      weeks.forEach(wk => {
+        const weekStart = new Date(PLAN_START);
+        weekStart.setDate(PLAN_START.getDate() + (wk.w - 1) * 7);
+        wk.workouts.forEach(item => {
+          const d = new Date(weekStart);
+          d.setDate(weekStart.getDate() + item.offset);
+          // Ensure final race is exactly 2027-04-17
+          const dateStr = item.type === 'Trka' ? '2027-04-17' : d.toISOString().split('T')[0];
+          flat.push({
+            id: `p_${idCounter++}`,
+            week: wk.w,
+            phase: wk.phase,
+            date: dateStr,
+            type: item.type,
+            targetDist: item.dist,
+            targetPace: item.target,
+            desc: item.desc,
+            status: 'Planirano'
+          });
+        });
+      });
+      return flat;
+    }
+
+    function createDemoWorkout() {
+      return {
+        id: 'demo_1',
+        isDemo: true,
+        planId: '',
+        date: '2026-12-17',
+        type: 'Easy',
+        distance: 5.04,
+        duration: '31:47',
+        pace: '6:18',
+        calories: 382,
+        elevation: 16,
+        avgHr: 155,
+        maxHr: 169,
+        hrr: 34,
+        aerobicTe: 3.2,
+        anaerobicTe: 0.4,
+        recoveryHours: 18,
+        rai: 39.2,
+        zones: { z1: 1.5, z2: 7.0, z3: 17.5, z4: 5.5, z5: 0 },
+        cadence: 168,
+        stride: 95,
+        power: 248,
+        gct: 256,
+        splits: '1km: 6:24, 2km: 6:21, 3km: 6:19, 4km: 6:15, 5km: 6:11',
+        rpe: 5,
+        legs: 2,
+        sleep: 4,
+        notes: 'Demo primer treninga (5.04 km) po uzoru na Huawei Health export. Možeš ga obrisati jednim klikom.'
+      };
+    }
+
+    let state = {
+      profile: { maxHr: 190, restHr: 58, planPersonalized: false },
+      settings: { sheetsUrl: '', customApiKey: '' },
+      plan: createDefaultPlan(),
+      logs: [createDemoWorkout()],
+      chat: []
+    };
+
+    let activeTab = 'dashboard';
+    let selectedPlanWeek = 1;
+    let volumeChart = null;
+    let efficiencyChart = null;
+    let pendingAiModifications = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+          if (!state.plan || state.plan.length === 0) state.plan = createDefaultPlan();
+        }
+      } catch (e) {
+        console.error('Greška pri učitavanju localStorage:', e);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Greška pri čuvanju podataka lokalno.', 'error');
+      }
+    }
+
+    // =========================================================================
+    // 2. UTILITIES (TIME, PACE, TOAST, MODALS, CLIPBOARD)
+    // =========================================================================
+    function durationToMinutes(str) {
+      if (!str) return 0;
+      const parts = str.trim().split(':').map(Number);
+      if (parts.some(isNaN)) return 0;
+      if (parts.length === 3) return parts[0] * 60 + parts[1] + parts[2] / 60;
+      if (parts.length === 2) return parts[0] + parts[1] / 60;
+      return parts[0];
+    }
+
+    function minutesToPaceStr(minPerKm) {
+      if (!minPerKm || !isFinite(minPerKm) || minPerKm <= 0) return '--:--';
+      const m = Math.floor(minPerKm);
+      const s = Math.round((minPerKm - m) * 60);
+      if (s === 60) return `${m + 1}:00`;
+      return `${m}:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function autoCalcPace() {
+      const dist = parseFloat(document.getElementById('f-distance').value);
+      const dur = durationToMinutes(document.getElementById('f-duration').value);
+      if (dist > 0 && dur > 0) {
+        document.getElementById('f-pace').value = minutesToPaceStr(dur / dist);
+      }
+    }
+
+    function formatDateSR(iso) {
+      if (!iso) return '';
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}.`;
+    }
+
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300',
+        error: 'bg-red-500/20 border-red-500/50 text-red-300',
+        info: 'bg-sky-500/20 border-sky-500/50 text-sky-300',
+        warning: 'bg-amber-500/20 border-amber-500/50 text-amber-300'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border backdrop-blur-md text-xs font-medium shadow-xl transition-all ${colors[type] || colors.info}`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3500);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+    function copyTextToClipboard(text, successMsg = 'Kopirano u clipboard!') {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (e) {
+        showToast('Kopiranje nije uspelo. Označi tekst ručno.', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 3. NAVIGATION & RENDERING
+    // =========================================================================
+    function renderNav() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => `
+        <button onclick="switchTab('${item.id}')" class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ${activeTab === item.id ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'text-slate-400 hover:text-white hover:bg-bg-elevated'}">
+          <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+          <span>${item.label}</span>
+        </button>
+      `).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.map(item => `
+        <button onclick="switchTab('${item.id}')" class="flex flex-col items-center justify-center py-1 px-2 rounded-lg transition ${activeTab === item.id ? 'text-emerald-400' : 'text-slate-500'}">
+          <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="${item.icon}"/></svg>
+          <span class="text-[10px] font-medium">${item.label.split(' ')[0]}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      NAV_ITEMS.forEach(item => {
+        document.getElementById(`tab-${item.id}`).classList.toggle('hidden', item.id !== tabId);
+      });
+      renderNav();
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'plan') renderPlan();
+      if (tabId === 'log') populatePlanDropdown();
+      if (tabId === 'coach') renderChat();
+      if (tabId === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 4. DASHBOARD & CHARTS
+    // =========================================================================
+    function renderDashboard() {
+      // Countdown
+      const now = new Date();
+      const diffDays = Math.max(0, Math.ceil((RACE_DATE - now) / (1000 * 60 * 60 * 24)));
+      const weeksLeft = Math.floor(diffDays / 7);
+      const remDays = diffDays % 7;
+      document.getElementById('dash-countdown').textContent = `${weeksLeft}n ${remDays}d`;
+      document.getElementById('mobile-countdown-mini').textContent = `Još ${weeksLeft}n ${remDays}d do 17.04.`;
+
+      // Plan status badge
+      document.getElementById('plan-status-badge').textContent = state.profile.planPersonalized
+        ? 'Personalizovani plan aktivan'
+        : 'Nacrt plana — čeka se Huawei export';
+
+      // KPIs
+      const logs = state.logs;
+      const currentWeek = getCurrentPlanWeek();
+      const weekPlanKm = state.plan.filter(p => p.week === currentWeek).reduce((s, p) => s + (Number(p.targetDist) || 0), 0);
+      const totalLoggedKm = logs.reduce((s, l) => s + (Number(l.distance) || 0), 0);
+      const weekLoggedKm = logs.filter(l => getWeekForDate(l.date) === currentWeek).reduce((s, l) => s + (Number(l.distance) || 0), 0);
+
+      document.getElementById('kpi-week-label').textContent = `Ned. ${currentWeek}`;
+      document.getElementById('kpi-weekly-km').textContent = `${weekLoggedKm.toFixed(1)} / ${weekPlanKm.toFixed(1)} km`;
+      const pct = weekPlanKm > 0 ? Math.min(100, (weekLoggedKm / weekPlanKm) * 100) : 0;
+      document.getElementById('kpi-weekly-bar').style.width = `${pct}%`;
+
+      const longest = logs.reduce((max, l) => Math.max(max, Number(l.distance) || 0), 0);
+      document.getElementById('kpi-longest').textContent = `${longest.toFixed(2)} km`;
+      document.getElementById('kpi-longest-pct').textContent = `${Math.round((longest / 21.1) * 100)}% polumaratona`;
+
+      // Avg Pace & HR
+      let totalMin = 0, totalDist = 0, hrSum = 0, hrCount = 0, teSum = 0, teCount = 0;
+      logs.forEach(l => {
+        const m = durationToMinutes(l.duration);
+        if (m > 0 && l.distance > 0) { totalMin += m; totalDist += Number(l.distance); }
+        if (l.avgHr > 0) { hrSum += Number(l.avgHr); hrCount++; }
+        if (l.aerobicTe > 0) { teSum += Number(l.aerobicTe); teCount++; }
+      });
+      document.getElementById('kpi-avg-pace').textContent = totalDist > 0 ? minutesToPaceStr(totalMin / totalDist) : '--:--';
+      document.getElementById('kpi-total-runs').textContent = `${logs.length} treninga (${totalLoggedKm.toFixed(1)} km ukupno)`;
+      document.getElementById('kpi-avg-hr').textContent = hrCount > 0 ? `${Math.round(hrSum / hrCount)} bpm` : '-- bpm';
+      document.getElementById('kpi-avg-te').textContent = teCount > 0 ? `Aerobni TE: ${(teSum / teCount).toFixed(1)}` : 'Aerobni TE: --';
+
+      // Next scheduled workout
+      const nextW = state.plan.find(p => p.status === 'Planirano' || p.status === 'Prilagođeno') || state.plan[state.plan.length - 1];
+      const nextContainer = document.getElementById('next-workout-content');
+      if (nextW) {
+        document.getElementById('next-workout-week').textContent = `Nedelja ${nextW.week} • ${formatDateSR(nextW.date)}`;
+        nextContainer.innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${getTypeBadgeClass(nextW.type)}">${nextW.type}</span>
+            <span class="font-mono-num font-bold text-white text-lg">${nextW.targetDist > 0 ? nextW.targetDist + ' km' : 'Snaga'}</span>
+          </div>
+          <p class="text-xs text-emerald-400 font-medium">${nextW.targetPace}</p>
+          <p class="text-xs text-slate-400 leading-relaxed">${nextW.desc}</p>
+        `;
+        document.getElementById('btn-log-next').onclick = () => openLogForPlanWorkout(nextW.id);
+      }
+
+      // Recent 5 workouts
+      const hasDemo = logs.some(l => l.isDemo);
+      document.getElementById('btn-clear-demo').classList.toggle('hidden', !hasDemo);
+      const recentList = document.getElementById('recent-workouts-list');
+      if (logs.length === 0) {
+        recentList.innerHTML = `<div class="text-center py-8 text-xs text-slate-500">Još nema unetih treninga. Klikni na "+ Unesi trening" da počneš!</div>`;
+      } else {
+        const sorted = [...logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+        recentList.innerHTML = sorted.map(l => `
+          <div class="card-elevated p-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-bg-base border border-bg-border flex flex-col items-center justify-center font-mono-num">
+                <span class="text-xs font-bold text-white">${Number(l.distance).toFixed(1)}</span>
+                <span class="text-[9px] text-slate-400">km</span>
+              </div>
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-white">${l.type}</span>
+                  ${l.isDemo ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400">DEMO</span>' : ''}
+                  <span class="text-[11px] text-slate-400 font-mono-num">${formatDateSR(l.date)}</span>
+                </div>
+                <div class="text-xs text-slate-400 font-mono-num mt-0.5">
+                  ${l.pace || '--:--'}/km • ${l.avgHr ? l.avgHr + ' bpm' : '-- bpm'} • RPE ${l.rpe}/10
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button onclick="analyzeSpecificWorkout('${l.id}')" class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-400 px-2.5 py-1.5 rounded-lg font-medium transition">AI Analiza</button>
+              <button onclick="deleteWorkout('${l.id}')" class="text-[11px] text-slate-500 hover:text-red-400 px-1.5 py-1 transition" title="Obriši">✕</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderCharts();
+    }
+
+    function getCurrentPlanWeek() {
+      const now = new Date();
+      if (now < PLAN_START) return 1;
+      const diff = Math.floor((now - PLAN_START) / (1000 * 60 * 60 * 24 * 7)) + 1;
+      return Math.min(15, Math.max(1, diff));
+    }
+
+    function getWeekForDate(isoDate) {
+      if (!isoDate) return 0;
+      const d = new Date(isoDate + 'T12:00:00');
+      if (d < PLAN_START) return 1; // Group pre-Jan demos into Week 1 for chart visibility
+      const diff = Math.floor((d - PLAN_START) / (1000 * 60 * 60 * 24 * 7)) + 1;
+      return Math.min(15, Math.max(1, diff));
+    }
+
+    function renderCharts() {
+      // 1. Weekly Volume Bar Chart
+      const labels = Array.from({ length: 15 }, (_, i) => `N${i + 1}`);
+      const plannedData = labels.map((_, idx) => {
+        const w = idx + 1;
+        return Number(state.plan.filter(p => p.week === w).reduce((s, p) => s + (Number(p.targetDist) || 0), 0).toFixed(1));
+      });
+      const actualData = labels.map((_, idx) => {
+        const w = idx + 1;
+        return Number(state.logs.filter(l => getWeekForDate(l.date) === w).reduce((s, l) => s + (Number(l.distance) || 0), 0).toFixed(1));
+      });
+
+      const ctxVol = document.getElementById('chart-volume').getContext('2d');
+      if (volumeChart) volumeChart.destroy();
+      volumeChart = new Chart(ctxVol, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Planirano (km)', data: plannedData, backgroundColor: '#334155', borderRadius: 4 },
+            { label: 'Istrčano (km)', data: actualData, backgroundColor: '#10b981', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+            y: { grid: { color: '#1e293b' }, ticks: { color: '#94a3b8', font: { size: 10 } } }
+          }
+        }
+      });
+
+      // 2. Efficiency Dual-Axis Line Chart (Pace vs HR)
+      const sortedLogs = [...state.logs].sort((a, b) => a.date.localeCompare(b.date)).slice(-12);
+      const effLabels = sortedLogs.map(l => l.date.slice(5));
+      const paceData = sortedLogs.map(l => {
+        const m = durationToMinutes(l.duration);
+        return (m > 0 && l.distance > 0) ? Number((m / l.distance).toFixed(2)) : null;
+      });
+      const hrData = sortedLogs.map(l => l.avgHr ? Number(l.avgHr) : null);
+
+      const ctxEff = document.getElementById('chart-efficiency').getContext('2d');
+      if (efficiencyChart) efficiencyChart.destroy();
+      efficiencyChart = new Chart(ctxEff, {
+        type: 'line',
+        data: {
+          labels: effLabels.length ? effLabels : ['Nema podataka'],
+          datasets: [
+            {
+              label: 'Tempo (min/km)',
+              data: paceData.length ? paceData : [null],
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.15)',
+              yAxisID: 'y',
+              tension: 0.35,
+              pointRadius: 4
+            },
+            {
+              label: 'Prosečan puls (bpm)',
+              data: hrData.length ? hrData : [null],
+              borderColor: '#ef4444',
+              backgroundColor: 'rgba(239, 68, 68, 0.15)',
+              yAxisID: 'y1',
+              tension: 0.35,
+              pointRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { display: false }, ticks: { color: '#94a3b8', font: { size: 10 } } },
+            y: {
+              type: 'linear', position: 'left', reverse: true,
+              grid: { color: '#1e293b' },
+              ticks: { color: '#38bdf8', font: { size: 10 }, callback: v => minutesToPaceStr(v) }
+            },
+            y1: {
+              type: 'linear', position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#ef4444', font: { size: 10 } }
+            }
+          }
+        }
+      });
+    }
+
+    function clearDemoData() {
+      state.logs = state.logs.filter(l => !l.isDemo);
+      saveState();
+      renderDashboard();
+      showToast('Demo trening je obrisan.', 'info');
+    }
+
+    function deleteWorkout(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState();
+      renderDashboard();
+      showToast('Trening uklonjen iz dnevnika.', 'info');
+    }
+
+    // =========================================================================
+    // 5. PLAN (15 WEEKS)
+    // =========================================================================
+    function getTypeBadgeClass(type) {
+      switch (type) {
+        case 'Easy': return 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30';
+        case 'Tempo': return 'bg-amber-500/15 text-amber-400 border border-amber-500/30';
+        case 'Intervali': return 'bg-red-500/15 text-red-400 border border-red-500/30';
+        case 'Long Run': return 'bg-sky-500/15 text-sky-400 border border-sky-500/30';
+        case 'Trka': return 'bg-gradient-to-r from-amber-500 to-red-500 text-white';
+        default: return 'bg-slate-700 text-slate-300';
+      }
+    }
+
+    function getStatusBadgeClass(status) {
+      switch (status) {
+        case 'Urađeno': return 'bg-emerald-500/20 text-emerald-400';
+        case 'Preskočeno': return 'bg-red-500/20 text-red-400';
+        case 'Prilagođeno': return 'bg-amber-500/20 text-amber-400';
+        default: return 'bg-slate-800 text-slate-400';
+      }
+    }
+
+    function renderPlan() {
+      const selector = document.getElementById('week-selector');
+      selector.innerHTML = Array.from({ length: 15 }, (_, i) => {
+        const w = i + 1;
+        const active = w === selectedPlanWeek;
+        return `
+          <button onclick="selectPlanWeek(${w})" class="shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold font-mono-num transition ${active ? 'bg-emerald-500 text-slate-950 shadow-lg shadow-emerald-500/20' : 'bg-bg-card border border-bg-border text-slate-400 hover:text-white'}">
+            N${w}
+          </button>
+        `;
+      }).join('');
+
+      const weekItems = state.plan.filter(p => p.week === selectedPlanWeek);
+      const phaseNames = {
+        1: 'Faza 1: Povratak i aerobna baza',
+        2: 'Faza 2: Izgradnja izdržljivosti',
+        3: 'Faza 3: Specifična snaga / Peak',
+        4: 'Faza 4: Taper i Dan trke'
+      };
+      const phaseNum = weekItems[0]?.phase || 1;
+      const plannedKm = weekItems.reduce((s, p) => s + (Number(p.targetDist) || 0), 0);
+      const doneKm = state.logs.filter(l => getWeekForDate(l.date) === selectedPlanWeek).reduce((s, l) => s + (Number(l.distance) || 0), 0);
+
+      document.getElementById('selected-week-title').textContent = `Nedelja ${selectedPlanWeek}`;
+      document.getElementById('selected-week-phase').textContent = phaseNames[phaseNum];
+      if (weekItems.length) {
+        document.getElementById('selected-week-dates').textContent = `${formatDateSR(weekItems[0].date)} — ${formatDateSR(weekItems[weekItems.length - 1].date)}`;
+      }
+      document.getElementById('selected-week-km').textContent = `${doneKm.toFixed(1)} / ${plannedKm.toFixed(1)} km`;
+
+      const grid = document.getElementById('week-workouts-grid');
+      grid.innerHTML = weekItems.map(item => `
+        <div class="card p-4 hover:border-emerald-500/40 transition cursor-pointer flex flex-col justify-between" onclick="openEditPlanModal('${item.id}')">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-md text-xs font-bold ${getTypeBadgeClass(item.type)}">${item.type}</span>
+                <span class="text-xs font-mono-num text-slate-400">${formatDateSR(item.date)}</span>
+              </div>
+              <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${getStatusBadgeClass(item.status)}">${item.status}</span>
+            </div>
+            <div class="flex items-baseline gap-2 mb-1">
+              <span class="text-xl font-extrabold text-white font-mono-num">${item.targetDist > 0 ? item.targetDist + ' km' : 'Snaga / Oporavak'}</span>
+            </div>
+            <p class="text-xs text-emerald-400 font-medium mb-1.5">${item.targetPace}</p>
+            <p class="text-xs text-slate-400 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-bg-border flex items-center justify-between text-[11px] text-slate-400">
+            <span>Klikni za izmenu ili unos</span>
+            <span class="text-emerald-400 font-semibold">Uredi →</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function selectPlanWeek(w) {
+      selectedPlanWeek = w;
+      renderPlan();
+    }
+
+    function openEditPlanModal(id) {
+      const item = state.plan.find(p => p.id === id);
+      if (!item) return;
+      document.getElementById('edit-w-id').value = item.id;
+      document.getElementById('edit-w-date').value = item.date;
+      document.getElementById('edit-w-type').value = item.type;
+      document.getElementById('edit-w-dist').value = item.targetDist;
+      document.getElementById('edit-w-status').value = item.status;
+      document.getElementById('edit-w-target').value = item.targetPace;
+      document.getElementById('edit-w-desc').value = item.desc;
+      openModal('modal-edit-workout');
+    }
+
+    function saveEditedPlanWorkout() {
+      const id = document.getElementById('edit-w-id').value;
+      const item = state.plan.find(p => p.id === id);
+      if (!item) return;
+      item.date = document.getElementById('edit-w-date').value;
+      item.type = document.getElementById('edit-w-type').value;
+      item.targetDist = parseFloat(document.getElementById('edit-w-dist').value) || 0;
+      item.status = document.getElementById('edit-w-status').value;
+      item.targetPace = document.getElementById('edit-w-target').value;
+      item.desc = document.getElementById('edit-w-desc').value;
+      saveState();
+      closeModal('modal-edit-workout');
+      renderPlan();
+      showToast('Planirani trening je ažuriran.', 'success');
+    }
+
+    function logFromEditModal() {
+      const id = document.getElementById('edit-w-id').value;
+      closeModal('modal-edit-workout');
+      openLogForPlanWorkout(id);
+    }
+
+    function openLogForPlanWorkout(planId) {
+      switchTab('log');
+      const item = state.plan.find(p => p.id === planId);
+      if (item) {
+        document.getElementById('f-plan-link').value = item.id;
+        document.getElementById('f-date').value = item.date;
+        document.getElementById('f-type').value = item.type;
+        if (item.targetDist > 0) document.getElementById('f-distance').value = item.targetDist;
+      }
+    }
+
+    // =========================================================================
+    // 6. WORKOUT LOGGING, GPX PARSER & HUAWEI SCREENSHOT AUTO-TILING SCANNER
+    // =========================================================================
+    function initRpeButtons() {
+      const container = document.getElementById('rpe-buttons');
+      container.innerHTML = Array.from({ length: 10 }, (_, i) => {
+        const val = i + 1;
+        return `<button type="button" onclick="setRpe(${val})" data-rpe="${val}" class="rpe-btn py-2 rounded-lg text-xs font-mono-num font-bold border transition ${val === 5 ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-bg-elevated text-slate-300 border-bg-border hover:border-slate-500'}">${val}</button>`;
+      }).join('');
+    }
+
+    function setRpe(val) {
+      document.getElementById('f-rpe').value = val;
+      document.getElementById('rpe-label').textContent = `${val} — ${RPE_DESCRIPTIONS[val]}`;
+      document.querySelectorAll('.rpe-btn').forEach(btn => {
+        const v = Number(btn.dataset.rpe);
+        if (v === val) {
+          const color = v <= 4 ? 'bg-emerald-500 border-emerald-400 text-slate-950' : v <= 7 ? 'bg-amber-500 border-amber-400 text-slate-950' : 'bg-red-500 border-red-400 text-white';
+          btn.className = `rpe-btn py-2 rounded-lg text-xs font-mono-num font-bold border transition ${color}`;
+        } else {
+          btn.className = 'rpe-btn py-2 rounded-lg text-xs font-mono-num font-bold border transition bg-bg-elevated text-slate-300 border-bg-border hover:border-slate-500';
+        }
+      });
+    }
+
+    function populatePlanDropdown() {
+      const sel = document.getElementById('f-plan-link');
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="">— Slobodan trening (van plana) —</option>' +
+        state.plan.map(p => `<option value="${p.id}">Nedelja ${p.week} • ${formatDateSR(p.date)} — ${p.type} (${p.targetDist} km) [${p.status}]</option>`).join('');
+      if (currentVal) sel.value = currentVal;
+      if (!document.getElementById('f-date').value) {
+        document.getElementById('f-date').value = new Date().toISOString().split('T')[0];
+      }
+    }
+
+    // --- Canvas Auto-Tiling for Tall Scrolling Huawei Screenshots ---
+    async function processImageFileToTiles(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const w = img.width;
+            const h = img.height;
+            const ratio = h / w;
+            const tiles = [];
+
+            // If tall scrolling screenshot (height > 2.2x width), slice into 3-5 overlapping vertical tiles
+            if (ratio > 2.2) {
+              const numTiles = Math.min(5, Math.max(3, Math.ceil(ratio / 1.45)));
+              const overlap = Math.round(h * 0.04); // 4% overlap so no numbers get cut in half
+              const baseSliceH = Math.ceil(h / numTiles);
+              const targetW = Math.min(w, 1080); // Keep high resolution for small digits
+              const scale = targetW / w;
+
+              for (let i = 0; i < numTiles; i++) {
+                const sy = Math.max(0, i * baseSliceH - (i > 0 ? overlap : 0));
+                const sh = Math.min(h - sy, baseSliceH + (i > 0 ? overlap : 0) + (i < numTiles - 1 ? overlap : 0));
+                const canvas = document.createElement('canvas');
+                canvas.width = Math.round(w * scale);
+                canvas.height = Math.round(sh * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, sy, w, sh, 0, 0, canvas.width, canvas.height);
+                const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+                tiles.push({ base64: dataUrl.split(',')[1], dataUrl, mimeType: 'image/jpeg' });
+              }
+            } else {
+              // Standard screenshot: resize if huge, keep crisp
+              const maxDim = 1400;
+              const scale = Math.min(1, maxDim / Math.max(w, h));
+              const canvas = document.createElement('canvas');
+              canvas.width = Math.round(w * scale);
+              canvas.height = Math.round(h * scale);
+              canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+              const dataUrl = canvas.toDataURL('image/jpeg', 0.88);
+              tiles.push({ base64: dataUrl.split(',')[1], dataUrl, mimeType: 'image/jpeg' });
+            }
+            resolve(tiles);
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleScreenshotsUpload(files) {
+      if (!files || files.length === 0) return;
+      const statusBox = document.getElementById('scanner-status');
+      const spinner = document.getElementById('scanner-spinner');
+      const msg = document.getElementById('scanner-msg');
+      const badge = document.getElementById('scanner-tiles-badge');
+      const strip = document.getElementById('tile-preview-strip');
+
+      statusBox.classList.remove('hidden');
+      spinner.classList.remove('hidden');
+      msg.textContent = 'Pripremam slike i proveravam rezoluciju...';
+      strip.innerHTML = '';
+      strip.classList.add('hidden');
+
+      try {
+        let allTiles = [];
+        const fileArr = Array.from(files).slice(0, 4);
+        for (const f of fileArr) {
+          const tiles = await processImageFileToTiles(f);
+          allTiles = allTiles.concat(tiles);
+        }
+
+        badge.textContent = `${allTiles.length} ${allTiles.length === 1 ? 'slika' : 'delova'}`;
+        msg.textContent = `Analiziram ${allTiles.length} ${allTiles.length === 1 ? 'sliku' : 'isečena dela visoke rezolucije'} putem Gemini Vision API-ja...`;
+
+        // Show visual tile preview
+        strip.classList.remove('hidden');
+        strip.innerHTML = allTiles.map((t, idx) => `
+          <div class="relative shrink-0">
+            <img src="${t.dataUrl}" class="h-16 w-auto rounded-lg border border-bg-border object-cover" />
+            <span class="absolute bottom-1 right-1 bg-black/75 text-[9px] font-mono-num text-emerald-400 px-1 rounded">#${idx + 1}</span>
+          </div>
+        `).join('');
+
+        // Call Gemini Vision API with structured JSON output
+        const parts = [
+          {
+            text: `Analiziraj ove Huawei Health skrinšotove trčanja i izvuci SVE dostupne brojeve u čist JSON format. Ako neki podatak nije vidljiv na slikama, stavi null.
+Polja:
+- date (YYYY-MM-DD ili null)
+- distance (broj u km, npr 5.04)
+- duration (string mm:ss ili hh:mm:ss, npr "31:47")
+- pace (string m:ss, npr "6:18")
+- calories (broj kcal)
+- elevation (broj metara uspona)
+- avgHr (broj bpm)
+- maxHr (broj bpm)
+- hrr (Heart Rate Recovery broj bpm)
+- aerobicTe (broj 1.0-5.0)
+- anaerobicTe (broj 1.0-5.0)
+- recoveryHours (broj sati)
+- rai (Running Ability Index broj)
+- z1 (Warm-up minuti broj), z2 (Fat-burning minuti), z3 (Aerobic minuti), z4 (Anaerobic minuti), z5 (Extreme minuti)
+- cadence (spm broj)
+- stride (cm broj)
+- power (Running Power W broj)
+- gct (Ground Contact Time ms broj)
+- splits (kratak tekst prolaznih vremena po km, npr "1km: 6:20, 2km: 6:15...")`
+          },
+          ...allTiles.map(t => ({
+            inlineData: { mimeType: t.mimeType, data: t.base64 }
+          }))
+        ];
+
+        const jsonSchema = {
+          type: 'OBJECT',
+          properties: {
+            date: { type: 'STRING', nullable: true },
+            distance: { type: 'NUMBER', nullable: true },
+            duration: { type: 'STRING', nullable: true },
+            pace: { type: 'STRING', nullable: true },
+            calories: { type: 'NUMBER', nullable: true },
+            elevation: { type: 'NUMBER', nullable: true },
+            avgHr: { type: 'NUMBER', nullable: true },
+            maxHr: { type: 'NUMBER', nullable: true },
+            hrr: { type: 'NUMBER', nullable: true },
+            aerobicTe: { type: 'NUMBER', nullable: true },
+            anaerobicTe: { type: 'NUMBER', nullable: true },
+            recoveryHours: { type: 'NUMBER', nullable: true },
+            rai: { type: 'NUMBER', nullable: true },
+            z1: { type: 'NUMBER', nullable: true },
+            z2: { type: 'NUMBER', nullable: true },
+            z3: { type: 'NUMBER', nullable: true },
+            z4: { type: 'NUMBER', nullable: true },
+            z5: { type: 'NUMBER', nullable: true },
+            cadence: { type: 'NUMBER', nullable: true },
+            stride: { type: 'NUMBER', nullable: true },
+            power: { type: 'NUMBER', nullable: true },
+            gct: { type: 'NUMBER', nullable: true },
+            splits: { type: 'STRING', nullable: true }
+          }
+        };
+
+        const rawJson = await callGeminiAPI({
+          contents: [{ role: 'user', parts }],
+          generationConfig: { responseMimeType: 'application/json', responseSchema: jsonSchema }
+        });
+
+        const data = JSON.parse(rawJson);
+        fillWorkoutForm(data);
+        spinner.classList.add('hidden');
+        msg.textContent = `Uspešno očitano iz ${allTiles.length} ${allTiles.length === 1 ? 'slike' : 'delova'}! Proveri polja i dodaj RPE.`;
+        showToast('Podaci sa Huawei skrinšota su automatski popunjeni!', 'success');
+      } catch (err) {
+        spinner.classList.add('hidden');
+        msg.textContent = 'Greška pri skeniranju slike. Pokušaj ponovo ili unesi ručno.';
+        showToast('AI Skener greška: ' + err.message, 'error');
+      }
+    }
+
+    function fillWorkoutForm(d) {
+      const set = (id, val) => { if (val !== null && val !== undefined && val !== '') document.getElementById(id).value = val; };
+      set('f-date', d.date);
+      set('f-distance', d.distance);
+      set('f-duration', d.duration);
+      set('f-pace', d.pace);
+      set('f-calories', d.calories);
+      set('f-elevation', d.elevation);
+      set('f-avg-hr', d.avgHr);
+      set('f-max-hr', d.maxHr);
+      set('f-hrr', d.hrr);
+      set('f-aerobic-te', d.aerobicTe);
+      set('f-anaerobic-te', d.anaerobicTe);
+      set('f-recovery', d.recoveryHours);
+      set('f-rai', d.rai);
+      set('f-z1', d.z1);
+      set('f-z2', d.z2);
+      set('f-z3', d.z3);
+      set('f-z4', d.z4);
+      set('f-z5', d.z5);
+      set('f-cadence', d.cadence);
+      set('f-stride', d.stride);
+      set('f-power', d.power);
+      set('f-gct', d.gct);
+      set('f-splits', d.splits);
+      if (!d.pace) autoCalcPace();
+    }
+
+    // --- Local GPX XML Parser ---
+    function handleGpxUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parser = new DOMParser();
+          const xml = parser.parseFromString(e.target.result, 'text/xml');
+          const pts = Array.from(xml.querySelectorAll('trkpt'));
+          if (pts.length < 2) throw new Error('GPX fajl nema dovoljno tačaka.');
+
+          let totalDistKm = 0;
+          let elevGain = 0;
+          let hrSum = 0, hrCount = 0;
+          let prevLat = null, prevLon = null, prevEle = null;
+
+          const toRad = x => x * Math.PI / 180;
+          pts.forEach(pt => {
+            const lat = parseFloat(pt.getAttribute('lat'));
+            const lon = parseFloat(pt.getAttribute('lon'));
+            const eleEl = pt.querySelector('ele');
+            const ele = eleEl ? parseFloat(eleEl.textContent) : null;
+
+            if (prevLat !== null) {
+              const R = 6371;
+              const dLat = toRad(lat - prevLat);
+              const dLon = toRad(lon - prevLon);
+              const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(prevLat)) * Math.cos(toRad(lat)) * Math.sin(dLon / 2) ** 2;
+              totalDistKm += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+            if (prevEle !== null && ele !== null && ele > prevEle) elevGain += (ele - prevEle);
+
+            // Check HR extensions
+            const hrNode = pt.getElementsByTagNameNS('*', 'hr')[0] || pt.querySelector('hr');
+            if (hrNode && !isNaN(parseInt(hrNode.textContent))) {
+              hrSum += parseInt(hrNode.textContent);
+              hrCount++;
+            }
+            prevLat = lat; prevLon = lon; prevEle = ele;
+          });
+
+          const firstTime = pts[0].querySelector('time')?.textContent;
+          const lastTime = pts[pts.length - 1].querySelector('time')?.textContent;
+          let durStr = '';
+          let dateStr = '';
+          if (firstTime && lastTime) {
+            const t1 = new Date(firstTime);
+            const t2 = new Date(lastTime);
+            dateStr = t1.toISOString().split('T')[0];
+            const sec = Math.max(0, Math.round((t2 - t1) / 1000));
+            const mm = Math.floor(sec / 60);
+            const ss = sec % 60;
+            durStr = `${mm}:${ss < 10 ? '0' : ''}${ss}`;
+          }
+
+          fillWorkoutForm({
+            date: dateStr,
+            distance: Number(totalDistKm.toFixed(2)),
+            duration: durStr,
+            elevation: Math.round(elevGain),
+            avgHr: hrCount > 0 ? Math.round(hrSum / hrCount) : null
+          });
+          document.getElementById('gpx-status').textContent = `Učitano: ${totalDistKm.toFixed(2)} km (${file.name})`;
+          showToast('GPX fajl uspešno učitan!', 'success');
+        } catch (err) {
+          showToast('Greška pri čitanju GPX fajla: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function collectWorkoutForm() {
+      const num = id => { const v = parseFloat(document.getElementById(id).value); return isNaN(v) ? null : v; };
+      const str = id => document.getElementById(id).value.trim();
+
+      return {
+        id: 'w_' + Date.now(),
+        isDemo: false,
+        planId: str('f-plan-link'),
+        date: str('f-date'),
+        type: str('f-type'),
+        distance: num('f-distance') || 0,
+        duration: str('f-duration'),
+        pace: str('f-pace'),
+        calories: num('f-calories'),
+        elevation: num('f-elevation'),
+        avgHr: num('f-avg-hr'),
+        maxHr: num('f-max-hr'),
+        hrr: num('f-hrr'),
+        aerobicTe: num('f-aerobic-te'),
+        anaerobicTe: num('f-anaerobic-te'),
+        recoveryHours: num('f-recovery'),
+        rai: num('f-rai'),
+        zones: { z1: num('f-z1') || 0, z2: num('f-z2') || 0, z3: num('f-z3') || 0, z4: num('f-z4') || 0, z5: num('f-z5') || 0 },
+        cadence: num('f-cadence'),
+        stride: num('f-stride'),
+        power: num('f-power'),
+        gct: num('f-gct'),
+        splits: str('f-splits'),
+        rpe: parseInt(document.getElementById('f-rpe').value) || 5,
+        legs: parseInt(document.getElementById('f-legs').value) || 2,
+        sleep: parseInt(document.getElementById('f-sleep').value) || 4,
+        notes: str('f-notes')
+      };
+    }
+
+    function saveWorkoutInternal() {
+      const form = document.getElementById('workout-form');
+      if (!form.reportValidity()) return null;
+      const workout = collectWorkoutForm();
+      state.logs.push(workout);
+
+      // Mark linked planned workout as completed
+      if (workout.planId) {
+        const p = state.plan.find(item => item.id === workout.planId);
+        if (p) p.status = 'Urađeno';
+      }
+      saveState();
+      if (state.settings.sheetsUrl) syncWithSheets('push', true);
+      form.reset();
+      setRpe(5);
+      showToast('Trening je sačuvan u dnevnik!', 'success');
+      return workout;
+    }
+
+    function saveAndAnalyze() {
+      const w = saveWorkoutInternal();
+      if (w) {
+        switchTab('coach');
+        coachQuickAction('last');
+      }
+    }
+
+    // =========================================================================
+    // 7. GEMINI API CLIENT (WITH EXPONENTIAL BACKOFF)
+    // =========================================================================
+    async function callGeminiAPI(payload) {
+      const apiKey = state.settings.customApiKey || '';
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+      let delay = 1000;
+      for (let attempt = 0; attempt < 4; attempt++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!response.ok) {
+            if (response.status === 429 || response.status >= 500) {
+              throw new Error(`HTTP ${response.status}`);
+            }
+            const errBody = await response.text();
+            throw new Error(`API greška (${response.status}): ${errBody.slice(0, 120)}`);
+          }
+          const result = await response.json();
+          const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('Prazan odgovor od Gemini API-ja.');
+          return text;
+        } catch (err) {
+          if (attempt === 3) throw err;
+          await new Promise(r => setTimeout(r, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // =========================================================================
+    // 8. AI PERSONAL COACH & DYNAMIC PLAN ADAPTATION
+    // =========================================================================
+    function buildCoachSystemPrompt() {
+      const recentLogs = [...state.logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8);
+      const currWeek = getCurrentPlanWeek();
+      const upcomingPlan = state.plan.filter(p => p.week >= currWeek && p.week <= currWeek + 2);
+
+      return `Ti si iskusan, stručan i empatičan lični trener trčanja koji govori srpski jezik (latinica).
+Tvoj trkač se sprema za svoj PRVI POLUMARATON (21.1 km) zakazan za 17. april 2027. Do sada je najviše trčao 10 km, imao je pauzu od nekoliko meseci i vraća se kroz 15-nedeljni plan (od 1. januara 2027).
+
+PROFIL TRKAČA:
+- Max HR: ${state.profile.maxHr} bpm, Puls u mirovanju: ${state.profile.restHr} bpm.
+- Poslednji treninzi: ${JSON.stringify(recentLogs)}
+- Trenutna i naredne 2 nedelje plana: ${JSON.stringify(upcomingPlan)}
+
+PRAVILA TRENERA:
+1. Uvek proveravaj da li su Easy treninzi bili prebrzi (visok puls ili RPE > 5).
+2. Prioritet je prevencija povreda i bezbedno podizanje volumena (ne nadoknađuj propuštene kilometre naglim skokovima).
+3. Koristi konkretne brojeve iz dnevnika (puls, pace, kadenca, RPE, osećaj nogu).
+4. Budi jasan, koncizan, motivišući i strukturiraj odgovor kratkim pasusima i tačkama.`;
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      if (state.chat.length === 0) {
+        state.chat.push({
+          role: 'model',
+          text: 'Zdravo! Ja sam tvoj AI trener za polumaraton 17. aprila 2027. Vidim tvoj 15-nedeljni plan i dnevnik trčanja. Klikni na neku od brzih akcija iznad ili me pitaj bilo šta oko tempa, pulsa, oporavka ili pomeranja treninga!'
+        });
+      }
+      box.innerHTML = state.chat.map(m => `
+        <div class="flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}">
+          <div class="max-w-[85%] rounded-2xl px-4 py-3 text-xs sm:text-sm ${m.role === 'user' ? 'bg-emerald-500 text-slate-950 font-medium rounded-br-sm' : 'bg-bg-elevated border border-bg-border text-slate-200 rounded-bl-sm ai-prose'}">
+            ${formatSimpleMarkdown(m.text)}
+          </div>
+        </div>
+      `).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function formatSimpleMarkdown(text) {
+      return text
+        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\n- /g, '\n• ')
+        .replace(/\n/g, '<br>');
+    }
+
+    async function sendCoachMessage(userText, expectPlanJson = false) {
+      state.chat.push({ role: 'user', text: userText });
+      renderChat();
+
+      const box = document.getElementById('chat-messages');
+      const loadingEl = document.createElement('div');
+      loadingEl.id = 'chat-loading';
+      loadingEl.className = 'flex justify-start';
+      loadingEl.innerHTML = `<div class="bg-bg-elevated border border-bg-border rounded-2xl px-4 py-3 text-xs text-emerald-400 animate-pulse-soft">Trener analizira tvoje podatke...</div>`;
+      box.appendChild(loadingEl);
+      box.scrollTop = box.scrollHeight;
+
+      try {
+        if (expectPlanJson) {
+          const schema = {
+            type: 'OBJECT',
+            properties: {
+              advice: { type: 'STRING' },
+              modifications: {
+                type: 'ARRAY',
+                items: {
+                  type: 'OBJECT',
+                  properties: {
+                    id: { type: 'STRING' },
+                    targetDist: { type: 'NUMBER' },
+                    targetPace: { type: 'STRING' },
+                    desc: { type: 'STRING' },
+                    reason: { type: 'STRING' }
+                  },
+                  required: ['id', 'targetDist', 'targetPace', 'desc', 'reason']
+                }
+              }
+            },
+            required: ['advice', 'modifications']
+          };
+
+          const raw = await callGeminiAPI({
+            systemInstruction: { parts: [{ text: buildCoachSystemPrompt() }] },
+            contents: [{ role: 'user', parts: [{ text: userText + '\nVrati savet u polju "advice" i konkretne predloge izmena postojećih ID-jeva treninga iz plana u polju "modifications" (ako izmene nisu potrebne, vrati prazan niz).' }] }],
+            generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+          });
+
+          const parsed = JSON.parse(raw);
+          state.chat.push({ role: 'model', text: parsed.advice });
+          if (parsed.modifications && parsed.modifications.length > 0) {
+            showAiPlanProposal(parsed.modifications);
+          }
+        } else {
+          const history = state.chat.slice(-8).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
+          const reply = await callGeminiAPI({
+            systemInstruction: { parts: [{ text: buildCoachSystemPrompt() }] },
+            contents: history
+          });
+          state.chat.push({ role: 'model', text: reply });
+        }
+        saveState();
+      } catch (err) {
+        state.chat.push({ role: 'model', text: '⚠️ Greška pri komunikaciji sa AI trenerom: ' + err.message });
+      } finally {
+        loadingEl.remove();
+        renderChat();
+      }
+    }
+
+    function coachQuickAction(type) {
+      if (type === 'last') {
+        sendCoachMessage('Analiziraj moj poslednji uneti trening (puls, zone, pace, kadencu, RPE i osećaj nogu). Da li je intenzitet bio odgovarajući i šta treba da korigujem na sledećem trčanju?');
+      } else if (type === 'weekly') {
+        sendCoachMessage('Uradi nedeljnu reviziju mog napretka i predloži konkretna prilagođavanja za narednu nedelju plana na osnovu mog umora, pulsa i istrčanih kilometara.', true);
+      } else if (type === 'fatigue') {
+        sendCoachMessage('Proveri moj rizik od pretreniranosti i povrede na osnovu skoka volumena, RPE ocena, osećaja nogu i kvaliteta sna.');
+      }
+    }
+
+    function analyzeSpecificWorkout(id) {
+      const w = state.logs.find(l => l.id === id);
+      if (!w) return;
+      switchTab('coach');
+      sendCoachMessage(`Analiziraj konkretno moj trening od ${formatDateSR(w.date)}: ${w.distance} km za ${w.duration} (pace ${w.pace}, puls ${w.avgHr || '?'} bpm, RPE ${w.rpe}/10, noge ${w.legs}/5).`);
+    }
+
+    function showAiPlanProposal(mods) {
+      pendingAiModifications = mods;
+      const box = document.getElementById('ai-plan-proposal');
+      const list = document.getElementById('ai-proposal-list');
+      list.innerHTML = mods.map(m => {
+        const orig = state.plan.find(p => p.id === m.id);
+        return `
+          <div class="p-2 rounded-lg bg-bg-base/70 border border-amber-500/20">
+            <div class="font-semibold text-white">${orig ? `Nedelja ${orig.week} (${formatDateSR(orig.date)} — ${orig.type})` : m.id}: <span class="text-amber-400 font-mono-num">${m.targetDist} km</span> • ${m.targetPace}</div>
+            <div class="text-slate-400">${m.reason}</div>
+          </div>
+        `;
+      }).join('');
+      box.classList.remove('hidden');
+    }
+
+    function applyAiProposal() {
+      if (!pendingAiModifications) return;
+      let count = 0;
+      pendingAiModifications.forEach(m => {
+        const p = state.plan.find(item => item.id === m.id);
+        if (p) {
+          p.targetDist = m.targetDist;
+          p.targetPace = m.targetPace;
+          p.desc = m.desc;
+          p.status = 'Prilagođeno';
+          count++;
+        }
+      });
+      saveState();
+      pendingAiModifications = null;
+      document.getElementById('ai-plan-proposal').classList.add('hidden');
+      showToast(`Primenjeno ${count} izmena na 15-nedeljni plan!`, 'success');
+    }
+
+    function clearChat() {
+      state.chat = [];
+      saveState();
+      renderChat();
+    }
+
+    // =========================================================================
+    // 9. SETTINGS, HUAWEI HISTORY GENERATOR & GOOGLE SHEETS SYNC
+    // =========================================================================
+    const APPS_SCRIPT_TEMPLATE = `// Google Apps Script za Polumaraton 2027 (3 taba: Plan, Dnevnik, Metrike)
+function doGet(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const data = {
+    plan: readSheet(ss, 'Plan'),
+    logs: readSheet(ss, 'Dnevnik'),
+    profile: readSheet(ss, 'Metrike')[0] || {}
+  };
+  return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const body = JSON.parse(e.postData.contents);
+  if (body.plan) writeSheet(ss, 'Plan', body.plan);
+  if (body.logs) writeSheet(ss, 'Dnevnik', body.logs);
+  if (body.profile) writeSheet(ss, 'Metrike', [body.profile]);
+  return ContentService.createTextOutput(JSON.stringify({ status: 'ok', updated: new Date().toISOString() })).setMimeType(ContentService.MimeType.JSON);
+}
+
+function readSheet(ss, name) {
+  const sh = ss.getSheetByName(name);
+  if (!sh || sh.getLastRow() < 2) return [];
+  const rows = sh.getDataRange().getValues();
+  const headers = rows[0];
+  return rows.slice(1).map(r => {
+    const obj = {};
+    headers.forEach((h, i) => {
+      try { obj[h] = JSON.parse(r[i]); } catch (_) { obj[h] = r[i]; }
+    });
+    return obj;
+  });
+}
+
+function writeSheet(ss, name, arr) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) sh = ss.insertSheet(name);
+  sh.clearContents();
+  if (!arr || arr.length === 0) return;
+  const headers = Object.keys(arr[0]);
+  sh.appendRow(headers);
+  const rows = arr.map(item => headers.map(h => typeof item[h] === 'object' && item[h] !== null ? JSON.stringify(item[h]) : (item[h] ?? '')));
+  sh.getRange(2, 1, rows.length, headers.length).setValues(rows);
+}`;
+
+    function renderSettings() {
+      document.getElementById('s-sheets-url').value = state.settings.sheetsUrl || '';
+      document.getElementById('s-api-key').value = state.settings.customApiKey || '';
+      document.getElementById('s-max-hr').value = state.profile.maxHr;
+      document.getElementById('s-rest-hr').value = state.profile.restHr;
+      document.getElementById('apps-script-code').textContent = APPS_SCRIPT_TEMPLATE;
+
+      updateSyncIndicators();
+      renderHrZones();
+    }
+
+    function renderHrZones() {
+      const max = Number(state.profile.maxHr) || 190;
+      const zones = [
+        { name: 'Z1', min: Math.round(max * 0.5), max: Math.round(max * 0.6), color: 'text-sky-400 border-sky-500/30' },
+        { name: 'Z2', min: Math.round(max * 0.6), max: Math.round(max * 0.7), color: 'text-emerald-400 border-emerald-500/30' },
+        { name: 'Z3', min: Math.round(max * 0.7), max: Math.round(max * 0.8), color: 'text-amber-400 border-amber-500/30' },
+        { name: 'Z4', min: Math.round(max * 0.8), max: Math.round(max * 0.9), color: 'text-orange-400 border-orange-500/30' },
+        { name: 'Z5', min: Math.round(max * 0.9), max: max, color: 'text-red-400 border-red-500/30' }
+      ];
+      document.getElementById('hr-zones-display').innerHTML = zones.map(z => `
+        <div class="bg-bg-base border ${z.color} rounded-lg p-2">
+          <div class="font-bold">${z.name}</div>
+          <div class="text-slate-300 text-[10px]">${z.min}-${z.max}</div>
+        </div>
+      `).join('');
+    }
+
+    function updateSyncIndicators() {
+      const connected = !!state.settings.sheetsUrl;
+      const dot = document.getElementById('sidebar-sync-dot');
+      const txt = document.getElementById('sidebar-sync-text');
+      const badge = document.getElementById('sync-status-badge');
+      if (connected) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+        txt.textContent = 'Sheets povezan';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400';
+        badge.textContent = 'Povezano';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+        txt.textContent = 'Lokalni režim';
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
+        badge.textContent = 'Nije povezano';
+      }
+    }
+
+    function saveSettings() {
+      state.settings.sheetsUrl = document.getElementById('s-sheets-url').value.trim();
+      state.settings.customApiKey = document.getElementById('s-api-key').value.trim();
+      state.profile.maxHr = parseInt(document.getElementById('s-max-hr').value) || 190;
+      state.profile.restHr = parseInt(document.getElementById('s-rest-hr').value) || 58;
+      saveState();
+      renderSettings();
+      showToast('Podešavanja su sačuvana!', 'success');
+    }
+
+    async function syncWithSheets(direction, silent = false) {
+      const url = state.settings.sheetsUrl;
+      if (!url) {
+        if (!silent) showToast('Prvo unesi Google Apps Script Web App URL.', 'warning');
+        return;
+      }
+      try {
+        if (direction === 'push') {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ plan: state.plan, logs: state.logs, profile: state.profile })
+          });
+          if (!silent) showToast('Podaci su poslati u Google Sheets!', 'success');
+        } else {
+          const res = await fetch(url);
+          const data = await res.json();
+          if (data.plan && data.plan.length) state.plan = data.plan;
+          if (data.logs && data.logs.length) state.logs = data.logs;
+          if (data.profile && data.profile.maxHr) state.profile = { ...state.profile, ...data.profile };
+          saveState();
+          renderDashboard();
+          showToast('Podaci su učitani iz Google Sheets-a!', 'success');
+        }
+      } catch (err) {
+        if (!silent) showToast('Greška pri sinhronizaciji: ' + err.message, 'error');
+      }
+    }
+
+    function copyAppsScript() {
+      copyTextToClipboard(APPS_SCRIPT_TEMPLATE, 'Apps Script kod je kopiran!');
+    }
+
+    async function generatePersonalizedPlan() {
+      const text = document.getElementById('huawei-history-text').value.trim();
+      if (!text) {
+        showToast('Ubaci fajl ili nalepi sažetak ranijih treninga.', 'warning');
+        return;
+      }
+      const btn = document.getElementById('btn-gen-plan');
+      btn.disabled = true;
+      btn.textContent = 'Analiziram istoriju i generišem 15-nedeljni plan...';
+
+      try {
+        const prompt = `Na osnovu ove istorije trčanja iz Huawei Health-a, prilagodi ciljane distance i pace/puls zone u postojećem 15-nedeljnom planu za prvi polumaraton 17. aprila 2027.
+Istorija trkača: ${text.slice(0, 6000)}
+Trenutni nacrt plana (zadrži iste id, week, phase, date): ${JSON.stringify(state.plan.map(p => ({ id: p.id, week: p.week, date: p.date, type: p.type, targetDist: p.targetDist })))}
+Vrati JSON niz sa svim ažuriranim treninzima (polja: id, targetDist, targetPace, desc).`;
+
+        const schema = {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              id: { type: 'STRING' },
+              targetDist: { type: 'NUMBER' },
+              targetPace: { type: 'STRING' },
+              desc: { type: 'STRING' }
+            },
+            required: ['id', 'targetDist', 'targetPace', 'desc']
+          }
+        };
+
+        const raw = await callGeminiAPI({
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+        });
+        const updates = JSON.parse(raw);
+        updates.forEach(u => {
+          const item = state.plan.find(p => p.id === u.id);
+          if (item) {
+            item.targetDist = u.targetDist;
+            item.targetPace = u.targetPace;
+            item.desc = u.desc;
+          }
+        });
+        state.profile.planPersonalized = true;
+        saveState();
+        showToast('Personalizovani 15-nedeljni plan je uspešno generisan!', 'success');
+        switchTab('plan');
+      } catch (err) {
+        showToast('Greška pri generisanju plana: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Analiziraj istoriju i generiši personalizovani 15-nedeljni plan';
+      }
+    }
+
+    function copyWeeklyReport() {
+      const recent = [...state.logs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
+      const report = `## Nedeljni izveštaj — Polumaraton 17.04.2027.\nProfil: Max HR ${state.profile.maxHr}, Rest HR ${state.profile.restHr}\nPoslednji treninzi:\n` +
+        recent.map(l => `- ${l.date} | ${l.type} | ${l.distance} km | ${l.duration} (${l.pace}/km) | HR: ${l.avgHr || '?'} bpm | RPE: ${l.rpe}/10 | Noge: ${l.legs}/5 | ${l.notes || ''}`).join('\n');
+      copyTextToClipboard(report, 'Nedeljni izveštaj kopiran! Nalepi ga u chat.');
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `polumaraton-2027-bekap-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      showToast('JSON bekap je preuzet.', 'success');
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.plan || !parsed.logs) throw new Error('Neispravan format bekapa.');
+          state = { ...state, ...parsed };
+          saveState();
+          renderDashboard();
+          showToast('Bekap uspešno učitan!', 'success');
+        } catch (err) {
+          showToast('Greška pri importu: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INIT
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      initRpeButtons();
+      renderNav();
+      renderDashboard();
+      updateSyncIndicators();
+
+      // Workout form submit
+      document.getElementById('workout-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (saveWorkoutInternal()) switchTab('dashboard');
+      });
+
+      // Chat form submit
+      document.getElementById('chat-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('chat-input');
+        const txt = input.value.trim();
+        if (!txt) return;
+        input.value = '';
+        sendCoachMessage(txt);
+      });
+
+      // Drop zone for Huawei screenshots
+      const dropZone = document.getElementById('drop-zone');
+      const fileInput = document.getElementById('screenshot-input');
+      dropZone.addEventListener('click', () => fileInput.click());
+      dropZone.addEventListener('dragover', (e) => { e.preventDefault(); dropZone.classList.add('border-emerald-500'); });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-emerald-500'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('border-emerald-500');
+        handleScreenshotsUpload(e.dataTransfer.files);
+      });
+      fileInput.addEventListener('change', (e) => handleScreenshotsUpload(e.target.files));
+
+      // GPX input
+      document.getElementById('gpx-input').addEventListener('change', (e) => handleGpxUpload(e.target.files[0]));
+
+      // Huawei history file input
+      document.getElementById('huawei-history-file').addEventListener('change', (e) => {
+        const f = e.target.files[0];
+        if (!f) return;
+        document.getElementById('huawei-file-name').textContent = f.name;
+        const r = new FileReader();
+        r.onload = (ev) => { document.getElementById('huawei-history-text').value = ev.target.result.slice(0, 15000); };
+        r.readAsText(f);
+      });
+    });
+  </script>
+</body>
+</html>
