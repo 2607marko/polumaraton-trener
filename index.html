@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Polumaraton 2027 — AI Lični Trener</title>
+  <title>Polumaraton 2027 — AI Trener</title>
 
   <!-- PWA Manifest & Icons -->
   <link rel="manifest" href="manifest.json">
@@ -52,14 +52,12 @@
       overflow-x: hidden;
     }
     .font-mono-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: #0b0f19; }
     ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #334155; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
     .card {
       background-color: #111827;
       border: 1px solid #1e293b;
@@ -70,11 +68,7 @@
       border: 1px solid #2a3750;
       border-radius: 0.875rem;
     }
-
-    @keyframes pulse-soft {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.5; }
-    }
+    @keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
     .animate-pulse-soft { animation: pulse-soft 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
 
     /* Clean Markdown in AI Coach */
@@ -112,23 +106,23 @@
       </button>
       <button type="button" data-tab="plan" onclick="switchTab('plan')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-white hover:bg-bg-elevated">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-        <span>Plan (15 ned.)</span>
+        <span>Plan</span>
       </button>
       <button type="button" data-tab="calendar" onclick="switchTab('calendar')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-white hover:bg-bg-elevated">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span>Kalendar & Smene</span>
+        <span>Kalendar</span>
       </button>
       <button type="button" data-tab="log" onclick="switchTab('log')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-white hover:bg-bg-elevated">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-        <span>Unos & Skener</span>
+        <span>Unos</span>
       </button>
       <button type="button" data-tab="coach" onclick="switchTab('coach')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-white hover:bg-bg-elevated">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-        <span>AI Trener</span>
+        <span>Trener</span>
       </button>
       <button type="button" data-tab="settings" onclick="switchTab('settings')" class="nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition text-slate-400 hover:text-white hover:bg-bg-elevated">
         <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/></svg>
-        <span>Podešavanja</span>
+        <span>Podeš.</span>
       </button>
     </nav>
 
@@ -219,7 +213,7 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
-            <span>Nedeljna / Ukupna km</span>
+            <span>Ukupna / Nedeljna km</span>
             <span class="text-emerald-400 font-semibold" id="kpi-week-label">Ned. 1</span>
           </div>
           <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-weekly-km">0.0 / 16.0 km</div>
@@ -240,7 +234,7 @@
         <div class="card p-4">
           <div class="flex items-center justify-between text-xs text-slate-400 mb-2">
             <span>Prosečan tempo</span>
-            <span class="text-sky-400 font-semibold">min/km</span>
+            <span class="text-blue-400 font-semibold">min/km</span>
           </div>
           <div class="text-xl sm:text-2xl font-bold text-white font-mono-num" id="kpi-avg-pace">--:--</div>
           <div class="text-xs text-slate-400 mt-1.5" id="kpi-total-runs">0 treninga u dnevniku</div>
@@ -281,7 +275,7 @@
               <p class="text-xs text-slate-400">Praćenje aerobnog napretka kroz unete treninge</p>
             </div>
             <div class="flex items-center gap-3 text-[11px]">
-              <span class="flex items-center gap-1 text-sky-400"><span class="w-2.5 h-2.5 rounded-full bg-sky-400"></span>Tempo</span>
+              <span class="flex items-center gap-1 text-blue-400"><span class="w-2.5 h-2.5 rounded-full bg-blue-400"></span>Tempo</span>
               <span class="flex items-center gap-1 text-red-400"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Puls</span>
             </div>
           </div>
@@ -331,7 +325,7 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 class="text-2xl font-extrabold text-white">15-Nedeljni Plan Priprema</h2>
-          <p class="text-sm text-slate-400">1. januar – 17. april 2027. • Direktan upis termina u Google Kalendar</p>
+          <p class="text-sm text-slate-400">1. januar – 17. april 2027. • 3 trčanja nedeljno + opcionalna snaga</p>
         </div>
         <button type="button" onclick="aiScheduleNextWeek()" class="inline-flex items-center gap-2 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/40 text-blue-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition self-start">
           <span>✨ AI Rasporedi sledeću nedelju po smenama</span>
@@ -342,15 +336,15 @@
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
         <button type="button" onclick="selectPlanWeek(1)" class="card-elevated p-3 border-l-4 border-l-emerald-500 text-left hover:border-emerald-400 transition">
           <div class="text-xs font-bold text-white">Faza 1 (Ned. 1–4)</div>
-          <div class="text-[11px] text-slate-400">Povratak u ritam</div>
+          <div class="text-[11px] text-slate-400">Baza & Povratak</div>
         </button>
-        <button type="button" onclick="selectPlanWeek(5)" class="card-elevated p-3 border-l-4 border-l-sky-500 text-left hover:border-sky-400 transition">
+        <button type="button" onclick="selectPlanWeek(5)" class="card-elevated p-3 border-l-4 border-l-blue-500 text-left hover:border-blue-400 transition">
           <div class="text-xs font-bold text-white">Faza 2 (Ned. 5–9)</div>
-          <div class="text-[11px] text-slate-400">Izgradnja baze</div>
+          <div class="text-[11px] text-slate-400">Izgradnja volumena</div>
         </button>
         <button type="button" onclick="selectPlanWeek(10)" class="card-elevated p-3 border-l-4 border-l-amber-500 text-left hover:border-amber-400 transition">
           <div class="text-xs font-bold text-white">Faza 3 (Ned. 10–13)</div>
-          <div class="text-[11px] text-slate-400">Specifična priprema</div>
+          <div class="text-[11px] text-slate-400">Specifična izdržljivost</div>
         </button>
         <button type="button" onclick="selectPlanWeek(14)" class="card-elevated p-3 border-l-4 border-l-red-500 text-left hover:border-red-400 transition">
           <div class="text-xs font-bold text-white">Faza 4 (Ned. 14–15)</div>
@@ -384,17 +378,29 @@
     <section id="tab-calendar" class="hidden space-y-5">
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-extrabold text-white">Google Kalendar, Smene & Slobodni Termini</h2>
-          <p class="text-sm text-slate-400">Automatsko čitanje smena iz <span class="text-blue-400 font-semibold" id="cal-shift-name-label">"♥️"</span>, 60 min lufta i početak najkasnije u <span class="text-emerald-400 font-mono-num font-semibold" id="cal-latest-label">19:30</span>.</p>
+          <h2 class="text-2xl font-extrabold text-white">Kalendar, Smene & Slobodni Termini</h2>
+          <p class="text-sm text-slate-400">Čitanje smena iz <span class="text-blue-400 font-semibold" id="cal-shift-name-label">"♥️"</span>, luft <span class="font-mono-num text-slate-200" id="cal-buffer-label">60</span> min i početak najkasnije u <span class="text-emerald-400 font-mono-num font-semibold" id="cal-latest-label">19:30</span>.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button type="button" onclick="refreshCalendarOnly()" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-3.5 py-2.5 rounded-xl transition">
             🔄 Osveži Kalendar
           </button>
-          <button type="button" onclick="aiScheduleNextWeek()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
+          <button type="button" id="btn-ai-schedule-week" onclick="aiScheduleNextWeek()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition shadow-lg shadow-emerald-500/20">
             ✨ AI Rasporedi sledeću nedelju po smenama
           </button>
         </div>
+      </div>
+
+      <!-- AI Proposal Preview Box (hidden until generated) -->
+      <div id="ai-schedule-preview" class="hidden card p-4 border-emerald-500/40 bg-emerald-500/5 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-bold text-emerald-400 text-sm">✨ AI Predlog termina za narednu nedelju</h3>
+          <button type="button" onclick="document.getElementById('ai-schedule-preview').classList.add('hidden')" class="text-slate-400 hover:text-white text-lg">&times;</button>
+        </div>
+        <div id="ai-schedule-preview-list" class="space-y-2 text-xs"></div>
+        <button type="button" onclick="applyPendingAiSchedule()" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl transition">
+          ✅ Primeni u planu i Google Kalendaru
+        </button>
       </div>
 
       <!-- Summary Pills -->
@@ -402,12 +408,12 @@
         <div class="flex flex-wrap items-center gap-2 text-xs" id="calendar-summary-pills">
           <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 font-medium">💼 Smene: 0</span>
           <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-medium">📌 Ostale obaveze: 0</span>
-          <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/25 text-teal-300 font-medium">🚫 Ignorisano smena supruge (10-18/9-17/tirkizne): 0</span>
+          <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/25 text-teal-300 font-medium">🚫 Ignorisano smena supruge: 0</span>
         </div>
         <div class="flex items-center gap-2">
           <span id="cal-last-sync-text" class="text-[11px] text-slate-400 font-mono-num">Nije sinhronizovano</span>
           <button type="button" onclick="loadDemoCalendarShifts()" class="text-[11px] bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-300 px-2.5 py-1 rounded-lg transition">
-            Učitaj demo smene
+            Demo smene
           </button>
         </div>
       </div>
@@ -419,8 +425,8 @@
     <!-- ==================== TAB 4: UNOS & HUAWEI SKENER ==================== -->
     <section id="tab-log" class="hidden space-y-5">
       <div>
-        <h2 class="text-2xl font-extrabold text-white">Unos Treninga & AI Skener</h2>
-        <p class="text-sm text-slate-400">Ubaci Huawei Health skrinšot (ili .GPX fajl) za automatsko popunjavanje, pa dodaj subjektivni osećaj.</p>
+        <h2 class="text-2xl font-extrabold text-white">Unos Treninga & Huawei Skener</h2>
+        <p class="text-sm text-slate-400">Ubaci 1–4 Huawei Health skrinšota (ili .GPX fajl) za automatsko popunjavanje, pa dodaj subjektivni osećaj.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
@@ -454,13 +460,13 @@
         <div class="card p-5 flex flex-col justify-between">
           <div>
             <h3 class="font-bold text-white flex items-center gap-2 mb-2">
-              <span class="text-sky-400">🗺️</span> Import .GPX fajla
+              <span class="text-blue-400">🗺️</span> Import .GPX fajla
             </h3>
-            <p class="text-xs text-slate-400 mb-4">Lokalni parser koji odmah izvlači distancu, vreme, elevaciju i prosečan/max puls direktno iz GPX rute.</p>
+            <p class="text-xs text-slate-400 mb-4">Lokalni XML parser koji izvlači distancu, vreme, pace, elevaciju i puls direktno iz GPX rute.</p>
           </div>
           <div>
             <input type="file" id="gpx-input" accept=".gpx,application/gpx+xml,text/xml" class="hidden" />
-            <button type="button" onclick="document.getElementById('gpx-input').click()" class="w-full py-3 px-4 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-sm transition">
+            <button type="button" onclick="document.getElementById('gpx-input').click()" class="w-full py-3 px-4 rounded-xl bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-400 font-semibold text-sm transition">
               Izaberi .GPX fajl
             </button>
             <p id="gpx-status" class="text-xs text-slate-400 mt-2 text-center"></p>
@@ -504,7 +510,6 @@
                 <option value="Tempo">Tempo</option>
                 <option value="Intervali">Intervali</option>
                 <option value="Long Run">Long Run</option>
-                <option value="Snaga">Snaga</option>
                 <option value="Trka">Trka</option>
               </select>
             </div>
@@ -521,70 +526,30 @@
 
         <div>
           <h4 class="text-xs uppercase tracking-wider font-bold text-red-400 mb-3">2. Srce, Zone i Opterećenje (Huawei)</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-3">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Prosečan puls</label>
-              <input type="number" id="f-avg-hr" placeholder="155" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Max puls</label>
-              <input type="number" id="f-max-hr" placeholder="169" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Oporavak (HRR)</label>
-              <input type="number" id="f-hrr" placeholder="34" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Aerobni TE</label>
-              <input type="number" step="0.1" min="0" max="5" id="f-aerobic-te" placeholder="3.2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-emerald-400 font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Anaerobni TE</label>
-              <input type="number" step="0.1" min="0" max="5" id="f-anaerobic-te" placeholder="0.4" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-amber-400 font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">Oporavak (h)</label>
-              <input type="number" id="f-recovery" placeholder="18" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
-            </div>
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">RAI indeks</label>
-              <input type="number" step="0.1" id="f-rai" placeholder="39.5" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 bg-bg-base/60 p-3 rounded-xl border border-bg-border">
-            <div><label class="block text-[10px] text-sky-400 font-semibold mb-1">Z1 Warm-up (min)</label><input type="number" step="0.5" id="f-z1" placeholder="2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" /></div>
-            <div><label class="block text-[10px] text-emerald-400 font-semibold mb-1">Z2 Fat-burn (min)</label><input type="number" step="0.5" id="f-z2" placeholder="8" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" /></div>
-            <div><label class="block text-[10px] text-amber-400 font-semibold mb-1">Z3 Aerobic (min)</label><input type="number" step="0.5" id="f-z3" placeholder="16" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" /></div>
-            <div><label class="block text-[10px] text-orange-400 font-semibold mb-1">Z4 Anaerobic (min)</label><input type="number" step="0.5" id="f-z4" placeholder="5" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" /></div>
-            <div class="col-span-2 sm:col-span-1"><label class="block text-[10px] text-red-400 font-semibold mb-1">Z5 Extreme (min)</label><input type="number" step="0.5" id="f-z5" placeholder="0" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-2.5 py-1.5 text-xs text-white font-mono-num" /></div>
-          </div>
-        </div>
-
-        <div>
-          <h4 class="text-xs uppercase tracking-wider font-bold text-amber-400 mb-3">3. Biomehanika & Splits</h4>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-3">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 mb-3">
+            <div><label class="block text-[11px] text-slate-400 mb-1">Prosečan puls</label><input type="number" id="f-avg-hr" placeholder="155" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Max puls</label><input type="number" id="f-max-hr" placeholder="169" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Aerobni TE</label><input type="number" step="0.1" min="0" max="5" id="f-aerobic-te" placeholder="3.2" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-emerald-400 font-mono-num" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Anaerobni TE</label><input type="number" step="0.1" min="0" max="5" id="f-anaerobic-te" placeholder="0.4" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-amber-400 font-mono-num" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">RAI indeks</label><input type="number" step="0.1" id="f-rai" placeholder="39.5" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
             <div><label class="block text-[11px] text-slate-400 mb-1">Kadenca (spm)</label><input type="number" id="f-cadence" placeholder="168" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
-            <div><label class="block text-[11px] text-slate-400 mb-1">Dužina koraka (cm)</label><input type="number" id="f-stride" placeholder="95" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
-            <div><label class="block text-[11px] text-slate-400 mb-1">Snaga / Power (W)</label><input type="number" id="f-power" placeholder="245" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
-            <div><label class="block text-[11px] text-slate-400 mb-1">Kontakt podloga (ms)</label><input type="number" id="f-gct" placeholder="258" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-sm text-white font-mono-num" /></div>
           </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">Prolazna vremena po km (Splits)</label>
-            <input type="text" id="f-splits" placeholder="1km: 6:25, 2km: 6:20, 3km: 6:18..." class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-slate-200 font-mono-num" />
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div><label class="block text-[11px] text-slate-400 mb-1">Dužina koraka (cm)</label><input type="number" id="f-stride" placeholder="95" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white font-mono-num" /></div>
+            <div><label class="block text-[11px] text-slate-400 mb-1">Snaga / Power (W)</label><input type="number" id="f-power" placeholder="245" class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-white font-mono-num" /></div>
+            <div class="col-span-2 sm:col-span-1"><label class="block text-[11px] text-slate-400 mb-1">Splits po km</label><input type="text" id="f-splits" placeholder="1km: 6:25, 2km: 6:18..." class="w-full bg-bg-elevated border border-bg-border rounded-lg px-3 py-2 text-xs text-slate-200 font-mono-num" /></div>
           </div>
         </div>
 
         <div class="pt-4 border-t border-bg-border">
-          <h4 class="text-xs uppercase tracking-wider font-bold text-sky-400 mb-3">4. Subjektivni osećaj *</h4>
+          <h4 class="text-xs uppercase tracking-wider font-bold text-blue-400 mb-3">3. Subjektivni osećaj *</h4>
           <div class="space-y-4">
             <div>
               <div class="flex justify-between text-xs mb-1.5">
                 <span class="text-slate-300 font-medium">RPE — Subjektivni napor (1–10)</span>
                 <span id="rpe-label" class="font-mono-num font-bold text-emerald-400">5 — Umereno</span>
               </div>
-              <div class="grid grid-cols-5 sm:grid-cols-10 gap-1.5" id="rpe-buttons"></div>
-              <input type="hidden" id="f-rpe" value="5" />
+              <input type="range" id="f-rpe" min="1" max="10" value="5" oninput="updateRpeLabel(this.value)" class="w-full accent-emerald-500 cursor-pointer" />
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -598,19 +563,9 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs text-slate-300 font-medium mb-1.5">Kvalitet sna pre treninga (1–5)</label>
-                <select id="f-sleep" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3 py-2.5 text-sm text-white">
-                  <option value="5">5 — Odličan (8h+)</option>
-                  <option value="4" selected>4 — Dobar</option>
-                  <option value="3">3 — Prosečan</option>
-                  <option value="2">2 — Slab / isprekidan</option>
-                  <option value="1">1 — Veoma loš</option>
-                </select>
+                <label class="block text-xs text-slate-300 font-medium mb-1.5">Napomena</label>
+                <input type="text" id="f-notes" placeholder="Vreme, vetar, patike, osećaj..." class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none" />
               </div>
-            </div>
-            <div>
-              <label class="block text-xs text-slate-300 font-medium mb-1.5">Napomena</label>
-              <textarea id="f-notes" rows="2" placeholder="Vreme, vetar, patike, osećaj..." class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-sm text-white focus:border-emerald-500 focus:outline-none"></textarea>
             </div>
           </div>
         </div>
@@ -626,8 +581,8 @@
     <section id="tab-coach" class="hidden space-y-5">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h2 class="text-2xl font-extrabold text-white">AI Lični Trener & Kalendar Asistent</h2>
-          <p class="text-sm text-slate-400">Vidi tvoje smene, slobodne termine i dnevnik — može direktno da zakazuje i pomera treninge u Google Kalendaru.</p>
+          <h2 class="text-2xl font-extrabold text-white">AI Lični Trener</h2>
+          <p class="text-sm text-slate-400">Vidi tvoj profil, 15-nedeljni plan, dnevnik i smene iz Google Kalendara — može direktno da zakazuje i pomera treninge.</p>
         </div>
         <button type="button" onclick="clearChat()" class="text-xs text-slate-400 hover:text-white bg-bg-elevated px-3 py-1.5 rounded-lg border border-bg-border self-start">
           Očisti razgovor
@@ -636,13 +591,9 @@
 
       <!-- 4 Quick Actions -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-        <button type="button" onclick="coachQuickAction('schedule')" class="card-elevated hover:border-blue-500/50 p-3 text-left transition">
-          <div class="text-blue-400 font-bold text-xs sm:text-sm">📅 Rasporedi treninge prema smenama</div>
-          <p class="text-[11px] text-slate-400 mt-1">Ubacuje treninge u slobodne rupe (luft 1h, do 19:30).</p>
-        </button>
         <button type="button" onclick="coachQuickAction('last')" class="card-elevated hover:border-emerald-500/50 p-3 text-left transition">
           <div class="text-emerald-400 font-bold text-xs sm:text-sm">🏃 Analiziraj poslednji trening</div>
-          <p class="text-[11px] text-slate-400 mt-1">Provera pulsa, zona, kadence i RPE intenziteta.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Provera pulsa, tempa, kadence i RPE intenziteta.</p>
         </button>
         <button type="button" onclick="coachQuickAction('weekly')" class="card-elevated hover:border-amber-500/50 p-3 text-left transition">
           <div class="text-amber-400 font-bold text-xs sm:text-sm">📊 Nedeljna revizija & prilagođavanje</div>
@@ -650,7 +601,11 @@
         </button>
         <button type="button" onclick="coachQuickAction('fatigue')" class="card-elevated hover:border-red-500/50 p-3 text-left transition">
           <div class="text-red-400 font-bold text-xs sm:text-sm">🛡️ Proveri rizik od pretreniranosti</div>
-          <p class="text-[11px] text-slate-400 mt-1">Procena volumena, umora nogu, smena i sna.</p>
+          <p class="text-[11px] text-slate-400 mt-1">Procena volumena, umora nogu i smena.</p>
+        </button>
+        <button type="button" onclick="coachQuickAction('schedule')" class="card-elevated hover:border-blue-500/50 p-3 text-left transition">
+          <div class="text-blue-400 font-bold text-xs sm:text-sm">📅 Pomeri trening po kalendaru</div>
+          <p class="text-[11px] text-slate-400 mt-1">Rasporedi u slobodne termine (luft 1h, do 19:30).</p>
         </button>
       </div>
 
@@ -669,15 +624,15 @@
     <!-- ==================== TAB 6: PODEŠAVANJA ==================== -->
     <section id="tab-settings" class="hidden space-y-5">
       <div>
-        <h2 class="text-2xl font-extrabold text-white">Podešavanja, Kalendar, Sync & Bezbednost</h2>
+        <h2 class="text-2xl font-extrabold text-white">Podešavanja, Sync & Bezbednost</h2>
         <p class="text-sm text-slate-400">Poveži Google Sheets i Kalendar, podesi tajni PIN, pravila za smene i Gemini API ključ.</p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <!-- Card 1: Sheets & Calendar Sync + PIN -->
+        <!-- Card 1: Google Sheets & Kalendar Sinhronizacija -->
         <div class="card p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white flex items-center gap-2">📊 Google Sheets & Kalendar Sync</h3>
+            <h3 class="font-bold text-white flex items-center gap-2">📊 Google Sheets & Kalendar Sinhronizacija</h3>
             <span id="sync-status-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Nije povezano</span>
           </div>
           <div>
@@ -688,7 +643,7 @@
             <label class="block text-xs text-slate-300 mb-1">🔒 Tajni PIN (isti kao SECRET_PIN u Apps Script-u)</label>
             <div class="relative flex items-center gap-2">
               <div class="relative flex-1">
-                <input type="password" id="s-secret-pin" placeholder="Npr. 2027 (opciono ali preporučeno)" class="w-full bg-bg-elevated border border-bg-border rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
+                <input type="password" id="s-secret-pin" placeholder="Npr. 2027" class="w-full bg-bg-elevated border border-bg-border rounded-xl pl-3.5 pr-10 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none" />
                 <button type="button" onclick="toggleInputVisibility('s-secret-pin')" title="Prikaži/Sakrij PIN" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white p-1">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
                 </button>
@@ -698,18 +653,17 @@
           </div>
           <label class="flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer select-none">
             <input type="checkbox" id="s-auto-sync" checked onchange="toggleAutoSync()" class="w-4 h-4 rounded accent-emerald-500" />
-            <span>Automatska sinhronizacija (Auto-Pull pri otvaranju & Auto-Push pri izmenama)</span>
+            <span>Automatska sinhronizacija (Auto-Pull & Auto-Push)</span>
           </label>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="saveSettings()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Sačuvaj URL</button>
             <button type="button" onclick="syncWithSheets('push', false)" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition">↑ Pošalji u Sheets</button>
             <button type="button" onclick="syncWithSheets('pull', false)" class="bg-bg-elevated hover:bg-slate-800 border border-bg-border text-white font-semibold text-xs px-3.5 py-2 rounded-xl transition">↓ Učitaj Sheets & Kalendar</button>
-            <button type="button" onclick="refreshCalendarOnly()" class="bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-blue-300 font-semibold text-xs px-3.5 py-2 rounded-xl transition">📅 Samo osveži Kalendar</button>
-            <button type="button" onclick="openModal('modal-apps-script')" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">📋 Prikaži & kopiraj Apps Script kod</button>
+            <button type="button" onclick="openModal('modal-apps-script')" class="bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">📋 Prikaži & kopiraj Apps Script kod</button>
           </div>
         </div>
 
-        <!-- Card 2: Calendar & Shift Rules -->
+        <!-- Card 2: Pravila za Google Kalendar & Smene -->
         <div class="card p-5 space-y-4">
           <h3 class="font-bold text-white flex items-center gap-2">📅 Pravila za Google Kalendar & Smene</h3>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -747,10 +701,10 @@
           </button>
         </div>
 
-        <!-- Card 3: Gemini API Key & Backup -->
+        <!-- Card 3: Gemini API Ključ & Bekap -->
         <div class="card p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h3 class="font-bold text-white">🤖 Gemini API Ključ, Model & Bekap</h3>
+            <h3 class="font-bold text-white">🤖 Gemini API Ključ & Bekap</h3>
             <span id="api-key-badge" class="text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300">Nije uneto</span>
           </div>
           <div>
@@ -761,21 +715,11 @@
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
               </button>
             </div>
-          </div>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Aktuelni Gemini model</label>
-            <select id="s-gemini-model" onchange="saveGeminiModelSelection()" class="w-full bg-bg-elevated border border-bg-border rounded-xl px-3.5 py-2.5 text-xs text-white font-mono-num focus:border-emerald-500 focus:outline-none">
-              <option value="gemini-3.8-flash">gemini-3.8-flash (preporučeno)</option>
-              <option value="gemini-3.6-flash">gemini-3.6-flash</option>
-              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
-              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite</option>
-            </select>
-            <p id="active-model-info" class="text-[11px] text-slate-400 mt-1 font-mono-num">Aktivan model: gemini-3.8-flash</p>
+            <p id="active-model-info" class="text-[11px] text-emerald-400/90 mt-1.5 font-mono-num">Aktivni model: gemini-2.5-flash</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="saveApiKey(false)" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl transition">Sačuvaj ključ</button>
-            <button type="button" id="btn-test-api" onclick="testGeminiApiKey()" class="bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-sky-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">Testiraj API</button>
+            <button type="button" id="btn-test-api" onclick="testGeminiApiKey()" class="bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/30 text-blue-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">Testiraj API</button>
           </div>
           <div class="flex flex-wrap gap-2 pt-2 border-t border-bg-border">
             <button type="button" onclick="copyWeeklyReport()" class="bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-400 font-semibold text-xs px-3.5 py-2 rounded-xl transition">📋 Kopiraj nedeljni izveštaj</button>
@@ -785,7 +729,7 @@
           </div>
         </div>
 
-        <!-- Card 4: Profile, HR Zones & Huawei Historical Export -->
+        <!-- Card 4: Profil, Zone Pulsa & Huawei Export -->
         <div class="card p-5 space-y-4">
           <h3 class="font-bold text-white">❤️ Profil, Zone Pulsa & Huawei Export</h3>
           <div class="grid grid-cols-2 gap-3">
@@ -810,7 +754,7 @@
             <span id="huawei-file-name" class="block text-[11px] text-slate-400 truncate"></span>
             <textarea id="huawei-history-text" rows="2" placeholder="Ili nalepi sažetak ranijih 5k/10k trka za rekalibraciju 15-nedeljnog plana..." class="w-full bg-bg-elevated border border-bg-border rounded-xl p-2.5 text-xs text-white focus:border-emerald-500 focus:outline-none"></textarea>
             <button type="button" id="btn-gen-plan" onclick="generatePersonalizedPlan()" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-xl transition">
-              ⚡ Rekalibriši 15-nedeljni plan iz istorije
+              ✨ Analiziraj istoriju i generiši personalizovani 15-nedeljni plan
             </button>
           </div>
         </div>
@@ -907,7 +851,7 @@
           <button type="button" onclick="saveEditedPlanWorkout(true)" class="flex-1 bg-blue-500 hover:bg-blue-400 text-slate-950 font-bold text-xs py-2.5 rounded-xl">📅 Sačuvaj & Upiši u Kalendar</button>
         </div>
         <div class="flex gap-2">
-          <button type="button" onclick="logFromEditModal()" class="flex-1 bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/35 text-sky-400 font-semibold text-xs py-2 rounded-xl">Unesi rezultat →</button>
+          <button type="button" onclick="logFromEditModal()" class="flex-1 bg-blue-500/15 hover:bg-blue-500/25 border border-blue-500/35 text-blue-400 font-semibold text-xs py-2 rounded-xl">Unesi rezultat →</button>
           <button type="button" id="btn-delete-cal-event" onclick="deleteCalEventFromModal()" class="hidden flex-1 bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-400 font-semibold text-xs py-2 rounded-xl">Obriši iz Kalendara</button>
         </div>
       </div>
@@ -925,7 +869,7 @@
         <li>Otvori Google Sheet → <strong>Extensions → Apps Script</strong>, obriši stari kod i nalepi ovaj.</li>
         <li>Na samom vrhu koda upiši svoj <strong>SECRET_PIN</strong> (npr. <code>'2027'</code>) i sačuvaj.</li>
         <li>Idi na <strong>Deploy → Manage deployments → Olovka → Version: New version → Deploy</strong> i odobri dozvolu za Google Kalendar.</li>
-        <li>U aplikaciji pod <strong>Podešavanja</strong> unesi isti tajni PIN i klikni <strong>↓ Učitaj Sheets & Kalendar</strong>.</li>
+        <li>U aplikaciji pod <strong>Podeš.</strong> unesi isti tajni PIN i klikni <strong>↓ Učitaj Sheets & Kalendar</strong>.</li>
       </ol>
       <pre id="apps-script-code" class="flex-1 overflow-auto bg-bg-base border border-bg-border rounded-xl p-3 text-[11px] font-mono-num text-emerald-300 select-all"></pre>
       <div class="flex justify-end gap-2 mt-3">
@@ -935,10 +879,9 @@
     </div>
   </div>
 
-  <!-- ==================== HIDDEN SAFE APPS SCRIPT SOURCE ==================== -->
-  <textarea id="appsScriptSource" style="display:none">// Google Apps Script za Polumaraton 2027 (Sheets + Google Kalendar + Smene + Tajni PIN)
-// 1) Upiši svoj tajni PIN ispod (npr. '2027') i unesi isti PIN u Podešavanjima aplikacije:
-const SECRET_PIN = '';
+  <!-- ==================== HIDDEN SAFE APPS SCRIPT TEMPLATE ==================== -->
+  <textarea id="appsScriptTemplate" hidden>// Google Apps Script za Polumaraton 2027 (Sheets + Google Kalendar + Smene + Tajni PIN)
+const SECRET_PIN = ''; // Upiši svoj PIN npr. '2027'
 
 function jsonResponse(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
@@ -994,25 +937,13 @@ function doPost(e) {
     };
     writeSheet(ss, 'Metrike', [metaRow]);
   }
-  const resp = {
-    status: 'ok',
-    updatedAt: body.updatedAt || Date.now(),
-    calendarResults: calendarResults
-  };
-  if (body.returnCalendar) {
-    resp.calendar = readCalendarAgenda(ss, calConfig);
-  }
+  const resp = { status: 'ok', updatedAt: body.updatedAt || Date.now(), calendarResults: calendarResults };
+  if (body.returnCalendar) resp.calendar = readCalendarAgenda(ss, calConfig);
   return jsonResponse(resp);
 }
 
-// ==================== GOOGLE KALENDAR: ČITANJE SMENA I OBAVEZA ====================
-function normalizeCalName(str) {
-  return String(str || '').replace(/\uFE0F/g, '').trim().toLowerCase();
-}
-
-function pad2(n) {
-  return n < 10 ? '0' + n : '' + n;
-}
+function normalizeCalName(str) { return String(str || '').replace(/\uFE0F/g, '').trim().toLowerCase(); }
+function pad2(n) { return n < 10 ? '0' + n : '' + n; }
 
 function readCalendarAgenda(ss, cfg) {
   const tz = ss.getSpreadsheetTimeZone() || 'Europe/Belgrade';
@@ -1020,9 +951,7 @@ function readCalendarAgenda(ss, cfg) {
   const trainCalName = (cfg && cfg.trainingCalendarName) ? cfg.trainingCalendarName : 'Polumaraton 2027';
   const ignoreTurquoise = (cfg && cfg.ignoreTurquoise !== undefined) ? !!cfg.ignoreTurquoise : true;
   const ignoredList = String((cfg && cfg.ignoredShifts) ? cfg.ignoredShifts : '10-18, 9-17')
-    .split(',')
-    .map(function(s) { return s.replace(/\s+/g, '').toLowerCase(); })
-    .filter(Boolean);
+    .split(',').map(function(s) { return s.replace(/\s+/g, '').toLowerCase(); }).filter(Boolean);
 
   const now = new Date();
   const startRange = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1, 0, 0, 0);
@@ -1033,141 +962,64 @@ function readCalendarAgenda(ss, cfg) {
   const targetShiftNorm = normalizeCalName(shiftCalName);
   const targetTrainNorm = normalizeCalName(trainCalName);
 
-  let shiftCal = null;
-  let trainCal = null;
+  let shiftCal = null, trainCal = null;
   allCals.forEach(function(c) {
     const n = normalizeCalName(c.getName());
     if (!shiftCal && (n === targetShiftNorm || n.indexOf(targetShiftNorm) !== -1)) shiftCal = c;
     if (!trainCal && n === targetTrainNorm) trainCal = c;
   });
 
-  const busyBlocks = [];
-  const trainingEvents = [];
+  const busyBlocks = [], trainingEvents = [];
   let ignoredWifeShifts = 0;
 
-  function addTimedEvents(cal, calLabel, isShiftCal) {
+  function addEvents(cal, calLabel, isShiftCal) {
     if (!cal) return;
-    const events = cal.getEvents(startRange, endRange);
-    events.forEach(function(ev) {
+    cal.getEvents(startRange, endRange).forEach(function(ev) {
       const title = String(ev.getTitle() || '').trim();
       const color = String(ev.getColor() || '');
       if (ev.isAllDayEvent()) {
         if (!isShiftCal) return;
-        const compactTitle = title.replace(/\s+/g, '').replace(/–/g, '-').toLowerCase();
-        const isShiftPattern = /^\d{1,2}(:\d{2})?-\d{1,2}(:\d{2})?$/.test(compactTitle) || /(\d{1,2})\s*[-–]\s*(\d{1,2})/.test(title);
-        const matchesIgnoredName = ignoredList.some(function(ig) { return compactTitle.indexOf(ig) !== -1; });
-        const isPeacockTurquoise = (color === '7');
-
-        if (matchesIgnoredName || (ignoreTurquoise && isPeacockTurquoise && isShiftPattern)) {
+        const compact = title.replace(/\s+/g, '').replace(/–/g, '-').toLowerCase();
+        const isShiftPattern = /(\d{1,2})\s*[-–]\s*(\d{1,2})/.test(title);
+        const matchesIgnored = ignoredList.some(function(ig) { return compact.indexOf(ig) !== -1; });
+        if (matchesIgnored || (ignoreTurquoise && color === '7' && isShiftPattern)) {
           ignoredWifeShifts++;
           return;
         }
-
         const m = title.match(/(\d{1,2})(?::(\d{2}))?\s*[-–]\s*(\d{1,2})(?::(\d{2}))?/);
         if (m) {
-          const sh = Number(m[1]);
-          const sm = Number(m[2] || 0);
-          const eh = Number(m[3]);
-          const em = Number(m[4] || 0);
+          const sh = Number(m[1]), sm = Number(m[2] || 0), eh = Number(m[3]), em = Number(m[4] || 0);
           const startDateObj = ev.getAllDayStartDate();
           const dateStr = Utilities.formatDate(startDateObj, tz, 'yyyy-MM-dd');
-
           if (eh > sh || (eh === sh && em > sm)) {
-            // Dnevna smena (npr. 8-16)
-            busyBlocks.push({
-              date: dateStr,
-              start: pad2(sh) + ':' + pad2(sm),
-              end: pad2(eh) + ':' + pad2(em),
-              title: 'Smena ' + title,
-              calendar: calLabel,
-              isShift: true,
-              isNightShift: false,
-              isNightRecovery: false
-            });
+            busyBlocks.push({ date: dateStr, start: pad2(sh) + ':' + pad2(sm), end: pad2(eh) + ':' + pad2(em), title: 'Smena ' + title, calendar: calLabel, isShift: true, isNightShift: false, isNightRecovery: false });
           } else {
-            // Noćna smena (npr. 22-6)
-            busyBlocks.push({
-              date: dateStr,
-              start: pad2(sh) + ':' + pad2(sm),
-              end: '23:59',
-              title: 'Noćna smena ' + title,
-              calendar: calLabel,
-              isShift: true,
-              isNightShift: true,
-              isNightRecovery: false
-            });
-            const nextDay = new Date(startDateObj.getTime() + 24 * 60 * 60 * 1000);
+            busyBlocks.push({ date: dateStr, start: pad2(sh) + ':' + pad2(sm), end: '23:59', title: 'Noćna smena ' + title, calendar: calLabel, isShift: true, isNightShift: true, isNightRecovery: false });
+            const nextDay = new Date(startDateObj.getTime() + 86400000);
             const nextDateStr = Utilities.formatDate(nextDay, tz, 'yyyy-MM-dd');
-            busyBlocks.push({
-              date: nextDateStr,
-              start: '00:00',
-              end: pad2(eh) + ':' + pad2(em),
-              title: 'Noćna smena ' + title + ' (završetak)',
-              calendar: calLabel,
-              isShift: true,
-              isNightShift: true,
-              isNightRecovery: false
-            });
-            busyBlocks.push({
-              date: nextDateStr,
-              start: pad2(eh) + ':' + pad2(em),
-              end: '14:30',
-              title: 'Odmor posle noćne smene (' + title + ')',
-              calendar: calLabel,
-              isShift: false,
-              isNightShift: false,
-              isNightRecovery: true
-            });
+            busyBlocks.push({ date: nextDateStr, start: '00:00', end: pad2(eh) + ':' + pad2(em), title: 'Noćna smena ' + title + ' (kraj)', calendar: calLabel, isShift: true, isNightShift: true, isNightRecovery: false });
+            busyBlocks.push({ date: nextDateStr, start: pad2(eh) + ':' + pad2(em), end: '14:30', title: 'Odmor posle noćne (' + title + ')', calendar: calLabel, isShift: false, isNightShift: false, isNightRecovery: true });
           }
         }
         return;
       }
-
-      // Standardni event sa vremenom
-      const st = ev.getStartTime();
-      const en = ev.getEndTime();
-      busyBlocks.push({
-        date: Utilities.formatDate(st, tz, 'yyyy-MM-dd'),
-        start: Utilities.formatDate(st, tz, 'HH:mm'),
-        end: Utilities.formatDate(en, tz, 'HH:mm'),
-        title: title || 'Obaveza',
-        calendar: calLabel,
-        isShift: false,
-        isNightShift: false,
-        isNightRecovery: false
-      });
+      const st = ev.getStartTime(), en = ev.getEndTime();
+      busyBlocks.push({ date: Utilities.formatDate(st, tz, 'yyyy-MM-dd'), start: Utilities.formatDate(st, tz, 'HH:mm'), end: Utilities.formatDate(en, tz, 'HH:mm'), title: title || 'Obaveza', calendar: calLabel, isShift: false, isNightShift: false, isNightRecovery: false });
     });
   }
 
-  addTimedEvents(defaultCal, 'Glavni', defaultCal && shiftCal && defaultCal.getId() === shiftCal.getId());
-  if (shiftCal && (!defaultCal || shiftCal.getId() !== defaultCal.getId())) {
-    addTimedEvents(shiftCal, shiftCal.getName(), true);
-  }
+  addEvents(defaultCal, 'Glavni', defaultCal && shiftCal && defaultCal.getId() === shiftCal.getId());
+  if (shiftCal && (!defaultCal || shiftCal.getId() !== defaultCal.getId())) addEvents(shiftCal, shiftCal.getName(), true);
 
   if (trainCal) {
     trainCal.getEvents(startRange, endRange).forEach(function(ev) {
       if (ev.isAllDayEvent()) return;
-      trainingEvents.push({
-        id: ev.getId(),
-        date: Utilities.formatDate(ev.getStartTime(), tz, 'yyyy-MM-dd'),
-        start: Utilities.formatDate(ev.getStartTime(), tz, 'HH:mm'),
-        end: Utilities.formatDate(ev.getEndTime(), tz, 'HH:mm'),
-        title: ev.getTitle()
-      });
+      trainingEvents.push({ id: ev.getId(), date: Utilities.formatDate(ev.getStartTime(), tz, 'yyyy-MM-dd'), start: Utilities.formatDate(ev.getStartTime(), tz, 'HH:mm'), end: Utilities.formatDate(ev.getEndTime(), tz, 'HH:mm'), title: ev.getTitle() });
     });
   }
-
-  return {
-    syncedAt: Date.now(),
-    shiftCalendarFound: !!shiftCal,
-    trainingCalendarFound: !!trainCal,
-    ignoredWifeShifts: ignoredWifeShifts,
-    busyBlocks: busyBlocks,
-    trainingEvents: trainingEvents
-  };
+  return { syncedAt: Date.now(), shiftCalendarFound: !!shiftCal, trainingCalendarFound: !!trainCal, ignoredWifeShifts: ignoredWifeShifts, busyBlocks: busyBlocks, trainingEvents: trainingEvents };
 }
 
-// ==================== GOOGLE KALENDAR: UPIS / POMERANJE / BRISANJE ====================
 function buildLocalDate(dateStr, timeStr, tz) {
   const dp = String(dateStr).split('-').map(Number);
   const tp = String(timeStr || '17:30').split(':').map(Number);
@@ -1192,7 +1044,6 @@ function processCalendarActions(ss, actions, cfg) {
   const tz = ss.getSpreadsheetTimeZone() || 'Europe/Belgrade';
   const trainCal = getOrCreateTrainingCalendar(cfg && cfg.trainingCalendarName);
   const results = [];
-
   actions.forEach(function(act) {
     try {
       if (act.action === 'delete') {
@@ -1208,22 +1059,9 @@ function processCalendarActions(ss, actions, cfg) {
         const title = act.title || '🏃 Trening — Polumaraton 2027';
         const desc = act.description || '';
         let ev = act.calendarEventId ? trainCal.getEventById(act.calendarEventId) : null;
-        if (ev) {
-          ev.setTitle(title);
-          ev.setDescription(desc);
-          ev.setTime(startDt, endDt);
-        } else {
-          ev = trainCal.createEvent(title, startDt, endDt, { description: desc });
-        }
-        results.push({
-          planId: act.planId,
-          action: 'upsert',
-          calendarEventId: ev.getId(),
-          date: act.date,
-          startTime: act.startTime,
-          durationMin: dur,
-          ok: true
-        });
+        if (ev) { ev.setTitle(title); ev.setDescription(desc); ev.setTime(startDt, endDt); }
+        else { ev = trainCal.createEvent(title, startDt, endDt, { description: desc }); }
+        results.push({ planId: act.planId, action: 'upsert', calendarEventId: ev.getId(), date: act.date, startTime: act.startTime, durationMin: dur, ok: true });
       }
     } catch (err) {
       results.push({ planId: act.planId, action: act.action, ok: false, error: String(err) });
@@ -1232,15 +1070,11 @@ function processCalendarActions(ss, actions, cfg) {
   return results;
 }
 
-// ==================== SHEETS HELPERS (DATE/TIME PROTECTION) ====================
 function normalizeFromSheet(val, tz) {
   const timeZone = tz || 'Europe/Belgrade';
   let d = null;
-  if (val instanceof Date) {
-    d = val;
-  } else if (typeof val === 'string' && (/^1899-12-3[01]T/.test(val) || /^\d{4}-\d{2}-\d{2}T(2[23]|00):00:00\.000Z$/.test(val))) {
-    d = new Date(val);
-  }
+  if (val instanceof Date) d = val;
+  else if (typeof val === 'string' && (/^1899-12-3[01]T/.test(val) || /^\d{4}-\d{2}-\d{2}T(2[23]|00):00:00\.000Z$/.test(val))) d = new Date(val);
   if (d && !isNaN(d.getTime())) {
     const year = Number(Utilities.formatDate(d, timeZone, 'yyyy'));
     if (year <= 1900) {
@@ -1253,9 +1087,7 @@ function normalizeFromSheet(val, tz) {
 }
 
 function protectTextForSheet(val) {
-  if (typeof val === 'string' && (/^\d{4}-\d{2}-\d{2}$/.test(val) || /^\d{1,2}:\d{2}(:\d{2})?$/.test(val))) {
-    return "'" + val;
-  }
+  if (typeof val === 'string' && (/^\d{4}-\d{2}-\d{2}$/.test(val) || /^\d{1,2}:\d{2}(:\d{2})?$/.test(val))) return "'" + val;
   return val;
 }
 
@@ -1271,9 +1103,7 @@ function readSheet(ss, name) {
       const clean = normalizeFromSheet(r[i], tz);
       if (typeof clean === 'string' && (clean.charAt(0) === '{' || clean.charAt(0) === '[')) {
         try { obj[h] = JSON.parse(clean); } catch (_) { obj[h] = clean; }
-      } else {
-        obj[h] = clean;
-      }
+      } else { obj[h] = clean; }
     });
     return obj;
   });
@@ -1297,149 +1127,493 @@ function writeSheet(ss, name, arr) {
 }</textarea>
 
   <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none"></div>
+  <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2 pointer-events-none max-w-sm"></div>
 
   <!-- ==================== MAIN JAVASCRIPT ==================== -->
   <script>
     // =========================================================================
-    // 9. GEMINI API CLIENT (WITH FALLBACK & DYNAMIC LISTMODELS RESOLUTION)
+    // 1. CONSTANTS, STORAGE KEYS & DEFAULT DATA
     // =========================================================================
-    let cachedDiscoveredFlashModels = null;
+    const RACE_DATE_ISO = '2027-04-17';
+    const DAY_NAMES_SR = ['Ned', 'Pon', 'Uto', 'Sre', 'Čet', 'Pet', 'Sub'];
+    const LS_KEYS = {
+      state: 'hm2027_state',
+      url: 'hm2027_script_url',
+      apiKey: 'hm2027_api_key',
+      pin: 'hm2027_pin',
+      model: 'hm2027_model',
+      legacyState: 'polumaraton_2027_state_v1'
+    };
 
-    function getPreferredGeminiModel() {
-      const configured = (state && state.settings && state.settings.geminiModel) ? String(state.settings.geminiModel).trim() : '';
-      if (configured && !configured.includes('2.0-flash')) return configured;
-      return 'gemini-3.8-flash';
+    let activeTab = 'dashboard';
+    let selectedPlanWeek = 1;
+    let volumeChart = null;
+    let efficiencyChart = null;
+    let autoPushTimer = null;
+    let lastHiddenAt = 0;
+    let pendingAiSchedule = null;
+
+    function defaultCalendarConfig() {
+      return {
+        shiftCalendarName: '♥️',
+        trainingCalendarName: 'Polumaraton 2027',
+        earliestStart: '07:00',
+        latestStart: '19:30',
+        bufferMin: 60,
+        ignoredShifts: '10-18, 9-17',
+        ignoreTurquoise: true
+      };
     }
 
-    function updateActiveModelLabel(modelId) {
-      const lbl = document.getElementById('active-model-info');
-      const sel = document.getElementById('s-gemini-model');
-      const activeId = modelId || getPreferredGeminiModel();
-      if (lbl) lbl.textContent = 'Aktivan model: ' + activeId;
-      if (sel && Array.from(sel.options).some(o => o.value === activeId)) {
-        sel.value = activeId;
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function toIsoDate(d) {
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
+
+    function addDaysIso(isoStr, days) {
+      const p = cleanDateIso(isoStr).split('-').map(Number);
+      const d = new Date(p[0], p[1] - 1, p[2] + days);
+      return toIsoDate(d);
+    }
+
+    // Defensive formatter for dates coming from Google Sheets or ISO timestamps
+    function cleanDateIso(val) {
+      if (!val) return '';
+      const s = String(val).trim();
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) return toIsoDate(d);
       }
+      return s.slice(0, 10);
     }
 
-    function isModelNotFoundError(status, messageText) {
-      if (status === 404) return true;
-      const msg = String(messageText || '').toLowerCase();
-      return msg.includes('not found') || msg.includes('no longer available') || msg.includes('not supported for generatecontent');
+    function formatDateSR(val) {
+      const iso = cleanDateIso(val);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return val || '--';
+      const p = iso.split('-');
+      return p[2] + '.' + p[1] + '.' + p[0] + '.';
     }
 
-    async function discoverAvailableModels(apiKey) {
-      if (Array.isArray(cachedDiscoveredFlashModels) && cachedDiscoveredFlashModels.length > 0) {
-        return cachedDiscoveredFlashModels;
+    // Defensive formatter for pace/duration coming from Google Sheets (1899-12-30T...)
+    function cleanTimeStr(val) {
+      if (val === undefined || val === null || val === '') return '';
+      const s = String(val).trim();
+      if (/^1899-12-3[01]T/.test(s)) {
+        const d = new Date(s);
+        if (!isNaN(d.getTime())) {
+          const h = d.getHours(), m = d.getMinutes(), sec = d.getSeconds();
+          return sec > 0 ? (h + ':' + pad2(m) + ':' + pad2(sec)) : (h + ':' + pad2(m));
+        }
       }
-      const keyParam = apiKey ? ('?key=' + encodeURIComponent(apiKey)) : '';
-      const listUrl = 'https://generativelanguage.googleapis.com/v1beta/models' + keyParam;
+      return s;
+    }
+
+    function timeToMinutes(hhmm) {
+      const p = String(hhmm || '00:00').split(':').map(Number);
+      return (p[0] || 0) * 60 + (p[1] || 0);
+    }
+
+    function minutesToTime(mins) {
+      const clamped = Math.max(0, Math.min(1439, Math.round(mins)));
+      return pad2(Math.floor(clamped / 60)) + ':' + pad2(clamped % 60);
+    }
+
+    function parseDurationToSec(str) {
+      const clean = cleanTimeStr(str);
+      if (!clean) return 0;
+      const p = clean.split(':').map(Number);
+      if (p.length === 3) return (p[0] || 0) * 3600 + (p[1] || 0) * 60 + (p[2] || 0);
+      if (p.length === 2) return (p[0] || 0) * 60 + (p[1] || 0);
+      return 0;
+    }
+
+    function formatPaceFromSec(secPerKm) {
+      if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0) return '--:--';
+      const m = Math.floor(secPerKm / 60);
+      const s = Math.round(secPerKm % 60);
+      if (s === 60) return (m + 1) + ':00';
+      return m + ':' + pad2(s);
+    }
+
+    function estimateDurationMin(km, type) {
+      const d = Number(km) || 0;
+      if (d <= 0) return 40;
+      const pace = type === 'Intervali' ? 5.8 : type === 'Tempo' ? 6.0 : 6.5;
+      return Math.max(25, Math.round(d * pace + 10));
+    }
+
+    // Generate 15-week Half Marathon Plan (Jan 1, 2027 - Apr 17, 2027)
+    function generateDefault15WeekPlan() {
+      const startIso = '2027-01-01'; // Friday, Jan 1, 2027
+      const weeklySpecs = [
+        // Phase 1: Baza & Povratak (Weeks 1-4)
+        { w: 1, phase: 'Faza 1: Baza & Povratak', runs: [['Easy', 4, 'Zona 2 (135-148 bpm)', 'Lagano rastrčavanje za povratak u ritam.'], ['Easy', 5, 'Zona 2', 'Opušteno trčanje, fokus na laganu kadencu.'], ['Long Run', 7, 'Zona 2', 'Prvo duže lagano trčanje, bez žurbe.']] },
+        { w: 2, phase: 'Faza 1: Baza & Povratak', runs: [['Easy', 5, 'Zona 2', 'Stabilan aerobni ritam.'], ['Easy', 5, 'Zona 2 + 4x100m ubrzanja', 'Na kraju dodaj 4 kratka ubrzanja od 15 sekundi.'], ['Long Run', 8, 'Zona 2', 'Kontinuirano lagano trčanje.']] },
+        { w: 3, phase: 'Faza 1: Baza & Povratak', runs: [['Easy', 5, 'Zona 2', 'Održavanje niskog pulsa.'], ['Tempo', 6, '2km lagano + 2km Z3 + 2km lagano', 'Prvi uvod u kontrolisani tempo.'], ['Long Run', 9, 'Zona 2', 'Postepeno produžavanje distance.']] },
+        { w: 4, phase: 'Faza 1: Baza & Povratak (Deload)', runs: [['Easy', 4, 'Zona 2', 'Nedelja rasterećenja — veoma lagano.'], ['Easy', 5, 'Zona 2', 'Oporavak zglobova i tetiva.'], ['Long Run', 7, 'Zona 2', 'Kraći Long Run radi svežine.']] },
+        // Phase 2: Izgradnja volumena (Weeks 5-9)
+        { w: 5, phase: 'Faza 2: Izgradnja volumena', runs: [['Easy', 6, 'Zona 2', 'Mirno aerobno trčanje.'], ['Tempo', 7, '2km Z2 + 3km Z3 + 2km Z2', 'Stabilan tempo u Zoni 3.'], ['Long Run', 10, 'Zona 2', 'Povratak na 10 km u laganom ritmu!']] },
+        { w: 6, phase: 'Faza 2: Izgradnja volumena', runs: [['Easy', 6, 'Zona 2', 'Fokus na disanje i kadencu 170+ spm.'], ['Intervali', 7, '2km Z2 + 5x400m Z4 (200m hod) + 2km Z2', 'Razvoj brzine i ekonomičnosti.'], ['Long Run', 11, 'Zona 2', 'Novi lični rekord distance!']] },
+        { w: 7, phase: 'Faza 2: Izgradnja volumena', runs: [['Easy', 6, 'Zona 2', 'Lagani oporavak.'], ['Tempo', 8, '2km Z2 + 4km Z3 + 2km Z2', 'Učenje ravnomernog ritma.'], ['Long Run', 12, 'Zona 2', 'Ponesi vodu za poslednjih 4 km.']] },
+        { w: 8, phase: 'Faza 2: Izgradnja volumena (Deload)', runs: [['Easy', 5, 'Zona 2', 'Deload nedelja — punjenje baterija.'], ['Easy', 6, 'Zona 2', 'Bez pritiska na tempo.'], ['Long Run', 9, 'Zona 2', 'Opušteno trčanje.']] },
+        { w: 9, phase: 'Faza 2: Izgradnja volumena', runs: [['Easy', 6, 'Zona 2', 'Stabilan ritam.'], ['Intervali', 8, '2km Z2 + 4x800m Z4 (400m lagano) + 1.5km Z2', 'Jačanje aerobnog kapaciteta.'], ['Long Run', 14, 'Zona 2', 'Testiraj hidrataciju i gel/užinu.']] },
+        // Phase 3: Specifična izdržljivost (Weeks 10-13)
+        { w: 10, phase: 'Faza 3: Specifična izdržljivost', runs: [['Easy', 7, 'Zona 2', 'Aerobna baza.'], ['Tempo', 9, '2km Z2 + 5km ciljani HM tempo + 2km Z2', 'Osećaj tempa polumaratona.'], ['Long Run', 15, 'Zona 2', 'Mirno prvih 12 km, opušten finiš.']] },
+        { w: 11, phase: 'Faza 3: Specifična izdržljivost', runs: [['Easy', 7, 'Zona 2', 'Oporavak nogu.'], ['Intervali', 9, '2km Z2 + 5x1km Z4 (2 min lagano) + 1km Z2', 'Ključni trening brzinske izdržljivosti.'], ['Long Run', 16, 'Zona 2', 'Vežbaj unos tečnosti na svakih 5 km.']] },
+        { w: 12, phase: 'Faza 3: Specifična izdržljivost (Deload)', runs: [['Easy', 5, 'Zona 2', 'Lagano osveženje pred vrhunac.'], ['Tempo', 7, '2km Z2 + 3km HM tempo + 2km Z2', 'Kratak i oštar tempo.'], ['Long Run', 12, 'Zona 2', 'Održavanje svežine.']] },
+        { w: 13, phase: 'Faza 3: Specifična izdržljivost (Peak)', runs: [['Easy', 7, 'Zona 2', 'Mirno trčanje.'], ['Tempo', 9, '2km Z2 + 5km HM tempo + 2km Z2', 'Simulacija ritma trke.'], ['Long Run', 18, 'Zona 2 (poslednja 3km HM tempo)', 'Najduži trening priprema — spreman si za 21.1 km!']] },
+        // Phase 4: Taper & Trka (Weeks 14-15)
+        { w: 14, phase: 'Faza 4: Taper (Odmor pred trku)', runs: [['Easy', 6, 'Zona 2', 'Smanjujemo volumen, čuvamo noge.'], ['Tempo', 7, '2km Z2 + 3km HM tempo + 2km Z2', 'Održavanje osećaja za brzinu.'], ['Long Run', 12, 'Zona 2', 'Poslednji duži trening.']] },
+        { w: 15, phase: 'Faza 4: Nedelja Trke (17. april)', runs: [['Easy', 5, 'Zona 2', 'Veoma lagano, bez umaranja.'], ['Easy', 4, 'Zona 2 + 3x100m ubrzanja', 'Opuštanje nogu pred subotu.'], ['Trka', 21.1, 'Ciljani tempo polumaratona', 'DAN TRKE — Prvi Polumaraton! Uživaj u svakom kilometru!']] }
+      ];
+
+      const plan = [];
+      weeklySpecs.forEach((spec, idx) => {
+        const weekStart = addDaysIso(startIso, idx * 7);
+        const dayOffsets = idx === 14 ? [1, 3, 8] : [0, 2, 5]; // Week 15 race lands on 2027-04-17
+        spec.runs.forEach((r, rIdx) => {
+          const dateIso = (idx === 14 && rIdx === 2) ? RACE_DATE_ISO : addDaysIso(weekStart, dayOffsets[rIdx]);
+          plan.push({
+            id: 'w' + spec.w + '-' + (rIdx + 1),
+            week: spec.w,
+            phase: spec.phase,
+            date: dateIso,
+            startTime: '',
+            durationMin: estimateDurationMin(r[1], r[0]),
+            type: r[0],
+            distanceKm: r[1],
+            target: r[2],
+            notes: r[3],
+            status: 'Planirano',
+            calendarEventId: ''
+          });
+        });
+      });
+      return plan;
+    }
+
+    function defaultDemoLog() {
+      return [{
+        id: 'demo-run-1',
+        isDemo: true,
+        date: '2026-12-17',
+        planId: '',
+        type: 'Easy',
+        distance: 5.04,
+        duration: '31:47',
+        pace: '6:18',
+        avgHr: 155,
+        maxHr: 169,
+        cadence: 168,
+        aerobicTe: 3.2,
+        anaerobicTe: 0.4,
+        elevation: 18,
+        calories: 380,
+        rai: 39.5,
+        stride: 95,
+        power: 245,
+        splits: '1km: 6:24, 2km: 6:20, 3km: 6:18, 4km: 6:15, 5km: 6:12',
+        rpe: 5,
+        legs: 2,
+        notes: 'Demo trening iz Huawei Health-a — obriši jednim klikom kad kreneš sa unosom.'
+      }];
+    }
+
+    let state = {
+      profile: { maxHr: 190, restHr: 58, planPersonalized: false, calendarConfig: defaultCalendarConfig() },
+      settings: { sheetsUrl: '', secretPin: '', customApiKey: '', geminiModel: 'gemini-2.5-flash', autoSync: true },
+      plan: generateDefault15WeekPlan(),
+      logs: defaultDemoLog(),
+      calendar: { syncedAt: 0, ignoredWifeShifts: 0, busyBlocks: [], trainingEvents: [], isDemo: false },
+      chat: [],
+      updatedAt: 0
+    };
+
+    function normalizePlanItem(p) {
+      return {
+        ...p,
+        week: Number(p.week) || 1,
+        date: cleanDateIso(p.date),
+        startTime: cleanTimeStr(p.startTime || ''),
+        durationMin: Number(p.durationMin) || estimateDurationMin(p.distanceKm, p.type),
+        distanceKm: Number(p.distanceKm) || 0,
+        status: p.status || 'Planirano',
+        calendarEventId: p.calendarEventId || ''
+      };
+    }
+
+    function normalizeLogItem(l) {
+      return {
+        ...l,
+        date: cleanDateIso(l.date),
+        distance: Number(l.distance) || 0,
+        duration: cleanTimeStr(l.duration),
+        pace: cleanTimeStr(l.pace),
+        avgHr: l.avgHr ? Number(l.avgHr) : '',
+        maxHr: l.maxHr ? Number(l.maxHr) : '',
+        cadence: l.cadence ? Number(l.cadence) : '',
+        aerobicTe: l.aerobicTe ? Number(l.aerobicTe) : '',
+        rpe: Number(l.rpe) || 5,
+        legs: Number(l.legs) || 2
+      };
+    }
+
+    function sanitizeModelName(model) {
+      const m = String(model || '').trim();
+      if (!m || m.includes('gemini-2.0-flash') || m.includes('gemini-1.5') || m.includes('gemini-1.0')) {
+        return 'gemini-2.5-flash';
+      }
+      return m;
+    }
+
+    function loadState() {
       try {
-        const res = await fetch(listUrl, { method: 'GET' });
+        const raw = localStorage.getItem(LS_KEYS.state) || localStorage.getItem(LS_KEYS.legacyState);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed.profile) {
+            state.profile = { ...state.profile, ...parsed.profile, calendarConfig: { ...defaultCalendarConfig(), ...(parsed.profile.calendarConfig || {}) } };
+          }
+          if (parsed.settings) state.settings = { ...state.settings, ...parsed.settings };
+          if (Array.isArray(parsed.plan) && parsed.plan.length > 0) state.plan = parsed.plan.map(normalizePlanItem);
+          if (Array.isArray(parsed.logs)) state.logs = parsed.logs.map(normalizeLogItem);
+          if (parsed.calendar) state.calendar = { ...state.calendar, ...parsed.calendar };
+          if (Array.isArray(parsed.chat)) state.chat = parsed.chat;
+          if (parsed.updatedAt) state.updatedAt = Number(parsed.updatedAt) || 0;
+        }
+        // Read individual keys (preserve across updates)
+        const lsUrl = localStorage.getItem(LS_KEYS.url);
+        const lsKey = localStorage.getItem(LS_KEYS.apiKey);
+        const lsPin = localStorage.getItem(LS_KEYS.pin);
+        const lsModel = localStorage.getItem(LS_KEYS.model);
+        if (lsUrl) state.settings.sheetsUrl = lsUrl;
+        if (lsKey) state.settings.customApiKey = lsKey;
+        if (lsPin) state.settings.secretPin = lsPin;
+        state.settings.geminiModel = sanitizeModelName(lsModel || state.settings.geminiModel);
+        localStorage.setItem(LS_KEYS.model, state.settings.geminiModel);
+      } catch (e) {
+        console.warn('Greška pri učitavanju stanja:', e);
+      }
+    }
+
+    function saveState(triggerPush = false) {
+      if (triggerPush) state.updatedAt = Date.now();
+      try {
+        localStorage.setItem(LS_KEYS.state, JSON.stringify(state));
+        localStorage.setItem(LS_KEYS.url, state.settings.sheetsUrl || '');
+        localStorage.setItem(LS_KEYS.apiKey, state.settings.customApiKey || '');
+        localStorage.setItem(LS_KEYS.pin, state.settings.secretPin || '');
+        localStorage.setItem(LS_KEYS.model, sanitizeModelName(state.settings.geminiModel));
+      } catch (e) {
+        console.warn('Greška pri čuvanju lokalno:', e);
+      }
+      if (triggerPush && state.settings.sheetsUrl && state.settings.autoSync !== false) {
+        scheduleAutoPush();
+      }
+    }
+
+    function scheduleAutoPush() {
+      if (autoPushTimer) clearTimeout(autoPushTimer);
+      autoPushTimer = setTimeout(() => { syncWithSheets('push', true); }, 1200);
+    }
+
+    // =========================================================================
+    // 2. UI HELPERS (TOASTS, MODALS, CLIPBOARD, NAVIGATION)
+    // =========================================================================
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500/50 text-emerald-300',
+        error: 'bg-red-950/95 border-red-500/50 text-red-300',
+        warning: 'bg-amber-950/95 border-amber-500/50 text-amber-300',
+        info: 'bg-slate-900/95 border-blue-500/50 text-blue-200'
+      };
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto border rounded-xl px-4 py-3 text-xs font-medium shadow-xl backdrop-blur-md transition-all ' + (colors[type] || colors.info);
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 300); }, 4200);
+    }
+
+    function openModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    function toggleInputVisibility(id) {
+      const el = document.getElementById(id);
+      if (el) el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || 'Kopirano!', 'success');
+      } catch (_) {
+        showToast('Nije uspelo kopiranje.', 'error');
+      }
+      ta.remove();
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      ['dashboard', 'plan', 'calendar', 'log', 'coach', 'settings'].forEach(t => {
+        document.getElementById('tab-' + t)?.classList.toggle('hidden', t !== tab);
+      });
+      updateNavActiveState();
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'plan') renderPlan();
+      if (tab === 'calendar') renderCalendarTab();
+      if (tab === 'log') populateLogFormPlanSelect();
+      if (tab === 'coach') renderChat();
+      if (tab === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateNavActiveState() {
+      document.querySelectorAll('.nav-btn-desktop').forEach(btn => {
+        const isAct = btn.dataset.tab === activeTab;
+        btn.className = 'nav-btn-desktop w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition ' +
+          (isAct ? 'bg-emerald-500/15 text-emerald-400 border border-emerald-500/30' : 'text-slate-400 hover:text-white hover:bg-bg-elevated');
+      });
+      document.querySelectorAll('.nav-btn-mobile').forEach(btn => {
+        const isAct = btn.dataset.tab === activeTab;
+        btn.className = 'nav-btn-mobile flex flex-col items-center justify-center py-1 rounded-lg transition ' +
+          (isAct ? 'text-emerald-400' : 'text-slate-500');
+      });
+    }
+
+    // =========================================================================
+    // 3. BULLETPROOF GEMINI API CLIENT (gemini-2.5-flash + 404 FALLBACK + LISTMODELS)
+    // =========================================================================
+    const STATIC_MODEL_FALLBACKS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
+    let discoveredModelsCache = null;
+
+    function getActiveModel() {
+      return sanitizeModelName(state.settings.geminiModel);
+    }
+
+    function updateActiveModelUI(modelName) {
+      const active = sanitizeModelName(modelName || state.settings.geminiModel);
+      const info = document.getElementById('active-model-info');
+      if (info) info.textContent = 'Aktivni model: ' + active;
+    }
+
+    function isModelUnavailableErr(status, errText) {
+      if (status === 404) return true;
+      const t = String(errText || '').toLowerCase();
+      return t.includes('no longer available') || t.includes('not found') || t.includes('not supported');
+    }
+
+    async function discoverActiveGeminiModels(apiKey) {
+      if (Array.isArray(discoveredModelsCache) && discoveredModelsCache.length > 0) return discoveredModelsCache;
+      try {
+        const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(apiKey));
         if (!res.ok) return [];
         const data = await res.json();
         const models = Array.isArray(data.models) ? data.models : [];
-        const candidates = models
+        const filtered = models
           .filter(m => {
             const name = String(m.name || '').toLowerCase();
             const methods = Array.isArray(m.supportedGenerationMethods) ? m.supportedGenerationMethods : [];
-            const supportsGenerate = methods.length === 0 || methods.includes('generateContent');
-            const isExcludedUtility = name.includes('image') || name.includes('tts') || name.includes('live') || name.includes('embedding') || name.includes('veo') || name.includes('lyria');
-            const isRetired20 = name.includes('gemini-2.0-flash') || name.includes('gemini-1.0') || name.includes('gemini-1.5');
-            return supportsGenerate && !isExcludedUtility && !isRetired20 && name.includes('gemini');
+            const okMethod = methods.includes('generateContent');
+            const excluded = name.includes('embedding') || name.includes('imagen') || name.includes('veo') || name.includes('tts') || name.includes('aqa') || name.includes('2.0-flash') || name.includes('1.5') || name.includes('1.0');
+            return okMethod && !excluded && name.includes('gemini');
           })
           .map(m => String(m.name).replace(/^models\//, ''));
 
-        candidates.sort((a, b) => {
-          const score = (id) => {
-            if (id === 'gemini-3.8-flash') return 0;
-            if (id.startsWith('gemini-3.8')) return 1;
-            if (id === 'gemini-3.6-flash') return 2;
-            if (id === 'gemini-3.5-flash-lite') return 3;
-            if (id === 'gemini-2.5-flash-lite') return 4;
-            if (id.includes('flash')) return 5;
-            return 6;
-          };
-          return score(a) - score(b);
+        filtered.sort((a, b) => {
+          const rank = id => id === 'gemini-2.5-flash' ? 0 : id.includes('2.5-flash') ? 1 : id.includes('flash') ? 2 : id.includes('2.5-pro') ? 3 : 4;
+          return rank(a) - rank(b);
         });
-
-        cachedDiscoveredFlashModels = Array.from(new Set(candidates));
-        return cachedDiscoveredFlashModels;
+        discoveredModelsCache = Array.from(new Set(filtered));
+        return discoveredModelsCache;
       } catch (_) {
         return [];
       }
     }
 
-    async function callGeminiAPI(payload) {
+    async function callGemini(parts, options = {}) {
       const apiKey = (state.settings.customApiKey || '').trim();
-      const preferredModel = getPreferredGeminiModel();
-      const baseQueue = [preferredModel, 'gemini-3.8-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash-lite'];
+      if (!apiKey) {
+        throw new Error('Nije unet Gemini API ključ. Otvori tab Podeš. i unesi svoj AIza... ključ.');
+      }
 
-      const triedModels = new Set();
+      const primary = getActiveModel();
+      const queue = Array.from(new Set([primary, ...STATIC_MODEL_FALLBACKS]));
+      const tried = new Set();
+      let didDiscovery = false;
       let lastError = null;
-      let shouldDiscoverOnNotFound = true;
 
-      const queue = [...baseQueue];
+      const payload = {
+        contents: options.contents || [{ role: 'user', parts: Array.isArray(parts) ? parts : [{ text: String(parts) }] }]
+      };
+      if (options.systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: options.systemInstruction }] };
+      }
+      if (options.generationConfig) {
+        payload.generationConfig = options.generationConfig;
+      }
 
       while (queue.length > 0) {
         const model = queue.shift();
-        if (!model || triedModels.has(model) || model.includes('gemini-2.0-flash')) continue;
-        triedModels.add(model);
+        if (!model || tried.has(model) || model.includes('gemini-2.0-flash')) continue;
+        tried.add(model);
 
-        const apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        let model404 = false;
         let delay = 800;
-        let modelUnavailable = false;
 
         for (let attempt = 0; attempt < 3; attempt++) {
           try {
-            const response = await fetch(apiUrl, {
+            const res = await fetch(url, {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify(payload)
             });
-
-            if (!response.ok) {
-              const errBody = await response.text();
-              if (isModelNotFoundError(response.status, errBody)) {
-                modelUnavailable = true;
-                lastError = new Error('Model "' + model + '" nije dostupan (' + response.status + '): ' + errBody.slice(0, 140));
+            if (!res.ok) {
+              const errText = await res.text();
+              if (isModelUnavailableErr(res.status, errText)) {
+                model404 = true;
+                lastError = new Error('Model ' + model + ' nije dostupan (404).');
                 break;
               }
-              if (response.status === 429 || response.status >= 500) {
-                throw new Error('HTTP ' + response.status);
+              if (res.status === 429 || res.status >= 500) {
+                throw new Error('Privremena greška servera (' + res.status + ')');
               }
-              lastError = new Error('API greška (' + response.status + '): ' + errBody.slice(0, 140));
-              break;
+              throw new Error('API greška (' + res.status + '): ' + errText.slice(0, 160));
             }
+            const data = await res.json();
+            const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+            if (!text) throw new Error('Prazan odgovor od Gemini API-ja.');
 
-            const result = await response.json();
-            const text = result?.candidates?.[0]?.content?.parts?.[0]?.text;
-            if (!text) {
-              throw new Error('Prazan odgovor od Gemini API-ja.');
-            }
-            if (state && state.settings && state.settings.geminiModel !== model) {
+            if (state.settings.geminiModel !== model) {
               state.settings.geminiModel = model;
               saveState(false);
             }
-            updateActiveModelLabel(model);
-            return text;
+            updateActiveModelUI(model);
+            return { text, model };
           } catch (err) {
             lastError = err;
-            if (attempt < 2) {
+            if (attempt < 2 && String(err.message).includes('Privremena')) {
               await new Promise(r => setTimeout(r, delay));
               delay *= 2;
+            } else {
+              break;
             }
           }
         }
 
-        if (modelUnavailable && queue.length === 0 && shouldDiscoverOnNotFound) {
-          shouldDiscoverOnNotFound = false;
-          const discovered = await discoverAvailableModels(apiKey);
-          discovered.forEach(m => {
-            if (!triedModels.has(m) && !queue.includes(m)) {
-              queue.push(m);
-            }
-          });
+        if (model404 && queue.length === 0 && !didDiscovery) {
+          didDiscovery = true;
+          const found = await discoverActiveGeminiModels(apiKey);
+          found.forEach(m => { if (!tried.has(m)) queue.push(m); });
         }
       }
 
@@ -1447,7 +1621,764 @@ function writeSheet(ss, name, arr) {
     }
 
     // =========================================================================
-    // 10. AI COACH WITH CALENDAR SCHEDULING & <calendar_actions> PROTOCOL
+    // 4. DASHBOARD & CHARTS
+    // =========================================================================
+    function getCurrentPlanWeek() {
+      const todayIso = toIsoDate(new Date());
+      if (todayIso < '2027-01-01') return 1;
+      const start = new Date(2027, 0, 1);
+      const now = new Date();
+      const diffWeeks = Math.floor((now - start) / (7 * 86400000)) + 1;
+      return Math.max(1, Math.min(15, diffWeeks));
+    }
+
+    function renderDashboard() {
+      // Countdown
+      const raceDt = new Date(2027, 3, 17);
+      const today = new Date();
+      const daysLeft = Math.max(0, Math.ceil((raceDt - today) / 86400000));
+      document.getElementById('dash-countdown').textContent = daysLeft + ' dana';
+      const mini = document.getElementById('mobile-countdown-mini');
+      if (mini) mini.textContent = daysLeft + ' dana do 17.04.';
+
+      const badge = document.getElementById('plan-status-badge');
+      if (badge) badge.textContent = state.profile.planPersonalized ? 'Personalizovan plan (kalibrisan)' : 'Nacrt plana — čeka se Huawei export';
+
+      // KPIs
+      const currW = getCurrentPlanWeek();
+      const weekPlanKm = state.plan.filter(p => p.week === currW).reduce((s, p) => s + (Number(p.distanceKm) || 0), 0);
+      const weekDates = state.plan.filter(p => p.week === currW).map(p => p.date).sort();
+      const weekStart = weekDates[0] || '2027-01-01';
+      const weekEnd = addDaysIso(weekStart, 6);
+      const weekDoneKm = state.logs.filter(l => l.date >= weekStart && l.date <= weekEnd).reduce((s, l) => s + (Number(l.distance) || 0), 0);
+      const totalKm = state.logs.reduce((s, l) => s + (Number(l.distance) || 0), 0);
+
+      document.getElementById('kpi-week-label').textContent = 'Ned. ' + currW;
+      document.getElementById('kpi-weekly-km').textContent = (weekDoneKm > 0 ? weekDoneKm : totalKm).toFixed(1) + ' / ' + weekPlanKm.toFixed(1) + ' km';
+      const pct = weekPlanKm > 0 ? Math.min(100, Math.round(((weekDoneKm > 0 ? weekDoneKm : totalKm) / weekPlanKm) * 100)) : 0;
+      document.getElementById('kpi-weekly-bar').style.width = pct + '%';
+
+      const longest = state.logs.reduce((m, l) => Math.max(m, Number(l.distance) || 0), 0);
+      document.getElementById('kpi-longest').textContent = longest.toFixed(2) + ' km';
+      document.getElementById('kpi-longest-pct').textContent = Math.round((longest / 21.1) * 100) + '% distance trke';
+
+      let totalSec = 0, totalDistForPace = 0;
+      state.logs.forEach(l => {
+        const sec = parseDurationToSec(l.duration);
+        if (sec > 0 && l.distance > 0) { totalSec += sec; totalDistForPace += l.distance; }
+      });
+      document.getElementById('kpi-avg-pace').textContent = totalDistForPace > 0 ? formatPaceFromSec(totalSec / totalDistForPace) : '--:--';
+      document.getElementById('kpi-total-runs').textContent = state.logs.length + ' treninga u dnevniku';
+
+      const hrLogs = state.logs.filter(l => Number(l.avgHr) > 0);
+      const avgHr = hrLogs.length ? Math.round(hrLogs.reduce((s, l) => s + Number(l.avgHr), 0) / hrLogs.length) : 0;
+      const teLogs = state.logs.filter(l => Number(l.aerobicTe) > 0);
+      const avgTe = teLogs.length ? (teLogs.reduce((s, l) => s + Number(l.aerobicTe), 0) / teLogs.length).toFixed(1) : '--';
+      document.getElementById('kpi-avg-hr').textContent = avgHr ? (avgHr + ' bpm') : '-- bpm';
+      document.getElementById('kpi-avg-te').textContent = 'Aerobni TE: ' + avgTe;
+
+      // Next Scheduled Workout
+      const nextW = state.plan.find(p => p.status !== 'Urađeno' && p.status !== 'Preskočeno') || state.plan[0];
+      if (nextW) {
+        document.getElementById('next-workout-week').textContent = 'Nedelja ' + nextW.week + ' • ' + formatDateSR(nextW.date);
+        document.getElementById('next-workout-content').innerHTML = `
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">${nextW.type}</span>
+            <span class="text-xl font-extrabold text-white font-mono-num">${nextW.distanceKm} km</span>
+            ${nextW.startTime ? `<span class="text-xs font-mono-num text-blue-400">🕒 ${nextW.startTime}</span>` : ''}
+          </div>
+          <p class="text-xs text-emerald-400 font-medium">${nextW.target}</p>
+          <p class="text-xs text-slate-400">${nextW.notes}</p>
+        `;
+        document.getElementById('btn-log-next').onclick = () => {
+          switchTab('log');
+          document.getElementById('f-plan-link').value = nextW.id;
+          document.getElementById('f-date').value = nextW.date;
+          document.getElementById('f-type').value = nextW.type === 'Snaga' ? 'Easy' : nextW.type;
+          document.getElementById('f-distance').value = nextW.distanceKm;
+        };
+        document.getElementById('btn-cal-next').onclick = () => openEditPlanModal(nextW.id);
+      }
+
+      // Recent Logs
+      const hasDemo = state.logs.some(l => l.isDemo);
+      document.getElementById('btn-clear-demo').classList.toggle('hidden', !hasDemo);
+      const listEl = document.getElementById('recent-workouts-list');
+      const sortedLogs = [...state.logs].sort((a, b) => cleanDateIso(b.date).localeCompare(cleanDateIso(a.date))).slice(0, 6);
+      if (sortedLogs.length === 0) {
+        listEl.innerHTML = '<div class="text-xs text-slate-500 py-6 text-center">Još nema unetih treninga. Klikni "+ Unesi trening" da počneš!</div>';
+      } else {
+        listEl.innerHTML = sortedLogs.map(l => `
+          <div class="card-elevated p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-3 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-bg-base border border-bg-border flex flex-col items-center justify-center shrink-0">
+                <span class="text-sm font-bold text-white font-mono-num leading-none">${Number(l.distance).toFixed(2)}</span>
+                <span class="text-[9px] text-slate-400 mt-0.5">km</span>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="font-bold text-xs text-white">${l.type}</span>
+                  ${l.isDemo ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">DEMO</span>' : ''}
+                  <span class="text-[11px] text-slate-400 font-mono-num">${formatDateSR(l.date)}</span>
+                </div>
+                <div class="text-[11px] text-slate-300 font-mono-num mt-0.5 truncate">
+                  ${cleanTimeStr(l.pace) || '--:--'}/km • ${l.avgHr ? l.avgHr + ' bpm' : '-- bpm'} • ${l.cadence ? l.cadence + ' spm' : '-- spm'} • RPE ${l.rpe}/10
+                </div>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="analyzeSpecificWorkout('${l.id}')" class="text-[11px] bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-emerald-400 font-semibold px-2.5 py-1.5 rounded-lg transition">AI Analiza</button>
+              <button type="button" onclick="deleteLog('${l.id}')" title="Obriši" class="text-slate-500 hover:text-red-400 px-1.5 py-1 text-sm">&times;</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderCharts();
+    }
+
+    function renderCharts() {
+      if (typeof Chart === 'undefined') return;
+      const volCanvas = document.getElementById('chart-volume');
+      const effCanvas = document.getElementById('chart-efficiency');
+      if (!volCanvas || !effCanvas) return;
+
+      const labels = Array.from({ length: 15 }, (_, i) => 'N' + (i + 1));
+      const plannedKm = labels.map((_, i) => state.plan.filter(p => p.week === i + 1).reduce((s, p) => s + (Number(p.distanceKm) || 0), 0));
+      const doneKm = labels.map((_, i) => {
+        const wStart = addDaysIso('2027-01-01', i * 7);
+        const wEnd = addDaysIso(wStart, 6);
+        return state.logs.filter(l => l.date >= wStart && l.date <= wEnd).reduce((s, l) => s + (Number(l.distance) || 0), 0);
+      });
+
+      if (volumeChart) volumeChart.destroy();
+      volumeChart = new Chart(volCanvas, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Plan (km)', data: plannedKm, backgroundColor: '#334155', borderRadius: 4 },
+            { label: 'Istrčano (km)', data: doneKm, backgroundColor: '#10b981', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+            y: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { color: '#1e293b' } }
+          }
+        }
+      });
+
+      const effLogs = [...state.logs].sort((a, b) => cleanDateIso(a.date).localeCompare(cleanDateIso(b.date))).slice(-10);
+      const effLabels = effLogs.map(l => formatDateSR(l.date).slice(0, 6));
+      const paceMin = effLogs.map(l => {
+        const sec = parseDurationToSec(l.pace);
+        return sec > 0 ? +(sec / 60).toFixed(2) : null;
+      });
+      const hrData = effLogs.map(l => Number(l.avgHr) || null);
+
+      if (efficiencyChart) efficiencyChart.destroy();
+      efficiencyChart = new Chart(effCanvas, {
+        type: 'line',
+        data: {
+          labels: effLabels,
+          datasets: [
+            { label: 'Tempo (min/km)', data: paceMin, borderColor: '#3b82f6', backgroundColor: '#3b82f6', yAxisID: 'y', tension: 0.3 },
+            { label: 'Puls (bpm)', data: hrData, borderColor: '#ef4444', backgroundColor: '#ef4444', yAxisID: 'y1', tension: 0.3 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#94a3b8', font: { size: 10 } }, grid: { display: false } },
+            y: { position: 'left', reverse: true, ticks: { color: '#60a5fa', font: { size: 10 } }, grid: { color: '#1e293b' } },
+            y1: { position: 'right', ticks: { color: '#f87171', font: { size: 10 } }, grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    function clearDemoData() {
+      state.logs = state.logs.filter(l => !l.isDemo);
+      saveState(true);
+      renderDashboard();
+      showToast('Demo trening je obrisan.', 'info');
+    }
+
+    function deleteLog(id) {
+      state.logs = state.logs.filter(l => l.id !== id);
+      saveState(true);
+      renderDashboard();
+      showToast('Trening obrisan iz dnevnika.', 'info');
+    }
+
+    // =========================================================================
+    // 5. PLAN TAB (15 WEEKS)
+    // =========================================================================
+    function selectPlanWeek(w) {
+      selectedPlanWeek = w;
+      renderPlan();
+    }
+
+    function renderPlan() {
+      const sel = document.getElementById('week-selector');
+      sel.innerHTML = Array.from({ length: 15 }, (_, i) => {
+        const w = i + 1;
+        const active = w === selectedPlanWeek;
+        return `<button type="button" onclick="selectPlanWeek(${w})" class="shrink-0 px-3 py-1.5 rounded-lg text-xs font-bold font-mono-num transition ${active ? 'bg-emerald-500 text-slate-950' : 'bg-bg-elevated text-slate-400 hover:text-white border border-bg-border'}">N${w}</button>`;
+      }).join('');
+
+      const items = state.plan.filter(p => p.week === selectedPlanWeek);
+      const phase = items[0]?.phase || 'Faza 1';
+      const wStart = addDaysIso('2027-01-01', (selectedPlanWeek - 1) * 7);
+      const wEnd = addDaysIso(wStart, 6);
+      const planKm = items.reduce((s, p) => s + (Number(p.distanceKm) || 0), 0);
+      const doneKm = state.logs.filter(l => l.date >= wStart && l.date <= wEnd).reduce((s, l) => s + (Number(l.distance) || 0), 0);
+
+      document.getElementById('selected-week-title').textContent = 'Nedelja ' + selectedPlanWeek;
+      document.getElementById('selected-week-phase').textContent = phase;
+      document.getElementById('selected-week-dates').textContent = formatDateSR(wStart) + ' — ' + formatDateSR(wEnd);
+      document.getElementById('selected-week-km').textContent = doneKm.toFixed(1) + ' / ' + planKm.toFixed(1) + ' km';
+
+      const statusColors = {
+        'Planirano': 'bg-slate-800 text-slate-300 border-slate-700',
+        'Urađeno': 'bg-emerald-500/20 text-emerald-400 border-emerald-500/40',
+        'Preskočeno': 'bg-red-500/20 text-red-400 border-red-500/40',
+        'Izmenjeno': 'bg-amber-500/20 text-amber-400 border-amber-500/40'
+      };
+
+      document.getElementById('week-workouts-grid').innerHTML = items.map(p => `
+        <div class="card p-4 flex flex-col justify-between gap-3 hover:border-slate-600 transition">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded-md text-xs font-bold bg-emerald-500/15 text-emerald-400">${p.type}</span>
+                <span class="text-xs text-slate-400 font-mono-num">${formatDateSR(p.date)}</span>
+              </div>
+              <span class="text-[10px] px-2 py-0.5 rounded-full border font-semibold ${statusColors[p.status] || statusColors['Planirano']}">${p.status}</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span class="text-2xl font-extrabold text-white font-mono-num">${p.distanceKm} km</span>
+              ${p.startTime ? `<span class="text-xs font-mono-num text-blue-400">🕒 ${p.startTime} (${p.durationMin}m)</span>` : ''}
+              ${p.calendarEventId ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300">📅 U Kalendaru</span>' : ''}
+            </div>
+            <p class="text-xs text-emerald-400 mt-1 font-medium">${p.target}</p>
+            <p class="text-xs text-slate-400 mt-1">${p.notes}</p>
+          </div>
+          <div class="flex gap-2 pt-2 border-t border-bg-border">
+            <button type="button" onclick="openEditPlanModal('${p.id}')" class="flex-1 bg-bg-elevated hover:bg-slate-800 border border-bg-border text-xs text-white font-semibold py-2 rounded-lg transition">Uredi / Kalendar</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openEditPlanModal(id) {
+      const p = state.plan.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('edit-w-id').value = p.id;
+      document.getElementById('edit-w-date').value = p.date;
+      document.getElementById('edit-w-type').value = p.type;
+      document.getElementById('edit-w-time').value = p.startTime || '17:30';
+      document.getElementById('edit-w-dur').value = p.durationMin || estimateDurationMin(p.distanceKm, p.type);
+      document.getElementById('edit-w-dist').value = p.distanceKm;
+      document.getElementById('edit-w-status').value = p.status || 'Planirano';
+      document.getElementById('edit-w-target').value = p.target || '';
+      document.getElementById('edit-w-desc').value = p.notes || '';
+      document.getElementById('btn-delete-cal-event').classList.toggle('hidden', !p.calendarEventId);
+      openModal('modal-edit-workout');
+    }
+
+    async function saveEditedPlanWorkout(pushToCalendar) {
+      const id = document.getElementById('edit-w-id').value;
+      const p = state.plan.find(x => x.id === id);
+      if (!p) return;
+      p.date = document.getElementById('edit-w-date').value;
+      p.type = document.getElementById('edit-w-type').value;
+      p.startTime = document.getElementById('edit-w-time').value;
+      p.durationMin = parseInt(document.getElementById('edit-w-dur').value) || 45;
+      p.distanceKm = parseFloat(document.getElementById('edit-w-dist').value) || 0;
+      p.status = document.getElementById('edit-w-status').value;
+      p.target = document.getElementById('edit-w-target').value.trim();
+      p.notes = document.getElementById('edit-w-desc').value.trim();
+      closeModal('modal-edit-workout');
+
+      if (pushToCalendar) {
+        await executeCalendarActions([{
+          action: 'upsert',
+          planId: p.id,
+          calendarEventId: p.calendarEventId,
+          date: p.date,
+          startTime: p.startTime || '17:30',
+          durationMin: p.durationMin,
+          type: p.type,
+          distanceKm: p.distanceKm,
+          target: p.target
+        }]);
+      } else {
+        saveState(true);
+        if (activeTab === 'plan') renderPlan();
+        if (activeTab === 'dashboard') renderDashboard();
+        showToast('Trening ažuriran u planu.', 'success');
+      }
+    }
+
+    async function deleteCalEventFromModal() {
+      const id = document.getElementById('edit-w-id').value;
+      const p = state.plan.find(x => x.id === id);
+      if (!p || !p.calendarEventId) return;
+      closeModal('modal-edit-workout');
+      await executeCalendarActions([{ action: 'delete', planId: p.id, calendarEventId: p.calendarEventId }]);
+    }
+
+    function logFromEditModal() {
+      const id = document.getElementById('edit-w-id').value;
+      const p = state.plan.find(x => x.id === id);
+      closeModal('modal-edit-workout');
+      if (!p) return;
+      switchTab('log');
+      document.getElementById('f-plan-link').value = p.id;
+      document.getElementById('f-date').value = p.date;
+      document.getElementById('f-type').value = p.type === 'Snaga' ? 'Easy' : p.type;
+      document.getElementById('f-distance').value = p.distanceKm;
+    }
+
+    // =========================================================================
+    // 6. CALENDAR & SHIFTS TAB + FREE SLOT ENGINE
+    // =========================================================================
+    function computeFreeSlotsForDate(dateStr, minDurationMin = 45) {
+      const cfg = state.profile.calendarConfig || defaultCalendarConfig();
+      const earliest = timeToMinutes(cfg.earliestStart || '07:00');
+      const latestStart = timeToMinutes(cfg.latestStart || '19:30');
+      const buf = Number(cfg.bufferMin !== undefined ? cfg.bufferMin : 60);
+
+      const dayBusy = (state.calendar.busyBlocks || [])
+        .filter(b => cleanDateIso(b.date) === dateStr)
+        .map(b => [Math.max(0, timeToMinutes(b.start) - buf), Math.min(1440, timeToMinutes(b.end) + buf)])
+        .sort((a, b) => a[0] - b[0]);
+
+      const merged = [];
+      for (const iv of dayBusy) {
+        if (!merged.length || iv[0] > merged[merged.length - 1][1]) merged.push([...iv]);
+        else merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], iv[1]);
+      }
+
+      const free = [];
+      let cursor = earliest;
+      const dayLimit = latestStart + minDurationMin;
+      for (const [bs, be] of merged) {
+        if (bs > cursor) {
+          const endSlot = Math.min(bs, dayLimit);
+          const maxStart = Math.min(latestStart, endSlot - minDurationMin);
+          if (maxStart >= cursor) {
+            free.push({ start: minutesToTime(cursor), end: minutesToTime(endSlot), label: minutesToTime(cursor) + '–' + minutesToTime(endSlot) });
+          }
+        }
+        cursor = Math.max(cursor, be);
+      }
+      if (cursor <= latestStart) {
+        free.push({ start: minutesToTime(cursor), end: minutesToTime(latestStart), label: minutesToTime(cursor) + '–' + minutesToTime(latestStart) + ' (početak)' });
+      }
+      return free;
+    }
+
+    function renderCalendarTab() {
+      const cfg = state.profile.calendarConfig || defaultCalendarConfig();
+      document.getElementById('cal-shift-name-label').textContent = '"' + (cfg.shiftCalendarName || '♥️') + '"';
+      document.getElementById('cal-buffer-label').textContent = cfg.bufferMin;
+      document.getElementById('cal-latest-label').textContent = cfg.latestStart;
+
+      const blocks = state.calendar.busyBlocks || [];
+      const shiftsCount = blocks.filter(b => b.isShift).length;
+      const otherCount = blocks.filter(b => !b.isShift && !b.isNightRecovery).length;
+      const ignoredCount = state.calendar.ignoredWifeShifts || 0;
+
+      document.getElementById('calendar-summary-pills').innerHTML = `
+        <span class="px-2.5 py-1 rounded-lg bg-blue-500/15 border border-blue-500/30 text-blue-300 font-medium">💼 Smene: ${shiftsCount}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 font-medium">📌 Ostale obaveze: ${otherCount}</span>
+        <span class="px-2.5 py-1 rounded-lg bg-teal-500/10 border border-teal-500/25 text-teal-300 font-medium">🚫 Ignorisano smena supruge: ${ignoredCount}</span>
+      `;
+      document.getElementById('cal-last-sync-text').textContent = state.calendar.syncedAt
+        ? ('Osveženo: ' + new Date(state.calendar.syncedAt).toLocaleTimeString('sr-RS', { hour: '2-digit', minute: '2-digit' }) + (state.calendar.isDemo ? ' (Demo)' : ''))
+        : 'Nije sinhronizovano';
+
+      const grid = document.getElementById('calendar-agenda-grid');
+      const today = new Date();
+      let html = '';
+      for (let i = 0; i < 14; i++) {
+        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() + i);
+        const dateIso = toIsoDate(d);
+        const dayBusy = blocks.filter(b => cleanDateIso(b.date) === dateIso);
+        const dayTrain = (state.calendar.trainingEvents || []).filter(t => cleanDateIso(t.date) === dateIso);
+        const dayPlan = state.plan.filter(p => cleanDateIso(p.date) === dateIso);
+        const freeSlots = computeFreeSlotsForDate(dateIso, 45);
+
+        html += `
+          <div class="card p-4 space-y-2.5">
+            <div class="flex items-center justify-between border-b border-bg-border pb-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2 py-0.5 rounded bg-bg-elevated text-white">${DAY_NAMES_SR[d.getDay()]}</span>
+                <span class="text-sm font-bold text-white font-mono-num">${formatDateSR(dateIso)}</span>
+              </div>
+              <span class="text-[11px] ${freeSlots.length ? 'text-emerald-400' : 'text-amber-400'} font-medium">${freeSlots.length ? 'Slobodno za trčanje' : 'Zauzet dan'}</span>
+            </div>
+            <div class="space-y-1.5 text-xs">
+              ${dayBusy.map(b => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg ${b.isShift ? 'bg-blue-500/15 border border-blue-500/30 text-blue-200' : b.isNightRecovery ? 'bg-amber-500/10 border border-amber-500/25 text-amber-300' : 'bg-bg-elevated text-slate-300'}">
+                  <span class="truncate font-medium">${b.isShift ? '💼 ' : b.isNightRecovery ? '😴 ' : '📌 '}${b.title}</span>
+                  <span class="font-mono-num text-[11px] shrink-0 ml-2">${b.start}–${b.end}</span>
+                </div>
+              `).join('')}
+              ${dayTrain.map(t => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/35 text-emerald-300">
+                  <span class="truncate font-semibold">${t.title}</span>
+                  <span class="font-mono-num text-[11px] shrink-0 ml-2">${t.start}–${t.end}</span>
+                </div>
+              `).join('')}
+              ${dayPlan.map(p => `
+                <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-emerald-500/10 border border-dashed border-emerald-500/35 text-emerald-200">
+                  <span class="truncate">📋 Plan: ${p.type} ${p.distanceKm} km ${p.startTime ? '(' + p.startTime + ')' : ''}</span>
+                  <button type="button" onclick="openEditPlanModal('${p.id}')" class="text-[10px] bg-blue-500/20 text-blue-300 px-2 py-0.5 rounded ml-2 shrink-0">Zakaži</button>
+                </div>
+              `).join('')}
+              <div class="pt-1 text-[11px] text-slate-400">
+                <span class="text-slate-500">Slobodni termini:</span>
+                ${freeSlots.length ? freeSlots.map(s => `<span class="inline-block font-mono-num text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded mr-1 mt-1">${s.label}</span>`).join('') : '<span class="text-red-400 ml-1">Nema termina do ' + cfg.latestStart + '</span>'}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      grid.innerHTML = html;
+    }
+
+    function loadDemoCalendarShifts() {
+      const today = new Date();
+      const d0 = toIsoDate(today), d1 = addDaysIso(d0, 1), d2 = addDaysIso(d0, 2), d3 = addDaysIso(d0, 3), d4 = addDaysIso(d0, 4);
+      state.calendar = {
+        syncedAt: Date.now(),
+        isDemo: true,
+        ignoredWifeShifts: 3,
+        busyBlocks: [
+          { date: d0, start: '08:00', end: '16:00', title: 'Smena 8-16', calendar: '♥️', isShift: true, isNightShift: false, isNightRecovery: false },
+          { date: d1, start: '08:00', end: '16:00', title: 'Smena 8-16', calendar: '♥️', isShift: true, isNightShift: false, isNightRecovery: false },
+          { date: d1, start: '18:00', end: '20:00', title: 'Večera sa prijateljima', calendar: 'Glavni', isShift: false, isNightShift: false, isNightRecovery: false },
+          { date: d2, start: '22:00', end: '23:59', title: 'Noćna smena 22-6', calendar: '♥️', isShift: true, isNightShift: true, isNightRecovery: false },
+          { date: d3, start: '00:00', end: '06:00', title: 'Noćna smena 22-6 (kraj)', calendar: '♥️', isShift: true, isNightShift: true, isNightRecovery: false },
+          { date: d3, start: '06:00', end: '14:30', title: 'Odmor posle noćne (22-6)', calendar: '♥️', isShift: false, isNightShift: false, isNightRecovery: true },
+          { date: d4, start: '08:00', end: '16:00', title: 'Smena 8-16', calendar: '♥️', isShift: true, isNightShift: false, isNightRecovery: false }
+        ],
+        trainingEvents: []
+      };
+      saveState(false);
+      renderCalendarTab();
+      showToast('Učitane demo smene (8-16, noćna 22-6, ignorisane 3 smene supruge).', 'info');
+    }
+
+    async function aiScheduleNextWeek() {
+      switchTab('calendar');
+      const btn = document.getElementById('btn-ai-schedule-week');
+      if (btn) { btn.disabled = true; btn.textContent = '✨ AI računa slobodne termine...'; }
+      try {
+        const cfg = state.profile.calendarConfig || defaultCalendarConfig();
+        const calCtx = buildCalendarContextForAI();
+        const upcoming = state.plan.filter(p => p.status !== 'Urađeno' && p.status !== 'Preskočeno').slice(0, 4);
+        const prompt = 'Rasporedi ove predstojeće treninge u slobodne termine u narednih 14 dana, strogo poštujući:\n' +
+          '- Najraniji početak: ' + cfg.earliestStart + ', najkasniji početak: ' + cfg.latestStart + '\n' +
+          '- Obavezan luft ' + cfg.bufferMin + ' min pre/posle smena i obaveza\n' +
+          '- Ostavi bar 1 dan odmora između treninga gde je moguće.\n' +
+          'Treninzi: ' + JSON.stringify(upcoming.map(p => ({ planId: p.id, type: p.type, distanceKm: p.distanceKm, durationMin: p.durationMin, target: p.target }))) + '\n' +
+          'Kalendar i slobodni termini: ' + JSON.stringify(calCtx) + '\n' +
+          'Vrati JSON niz objekata sa poljima: action ("upsert"), planId, date ("YYYY-MM-DD"), startTime ("HH:MM"), durationMin (number), type, distanceKm, target, reason (kratko objašnjenje na srpskom).';
+
+        const schema = {
+          type: 'ARRAY',
+          items: {
+            type: 'OBJECT',
+            properties: {
+              action: { type: 'STRING' },
+              planId: { type: 'STRING' },
+              date: { type: 'STRING' },
+              startTime: { type: 'STRING' },
+              durationMin: { type: 'NUMBER' },
+              type: { type: 'STRING' },
+              distanceKm: { type: 'NUMBER' },
+              target: { type: 'STRING' },
+              reason: { type: 'STRING' }
+            },
+            required: ['action', 'planId', 'date', 'startTime', 'durationMin', 'reason']
+          }
+        };
+
+        const { text } = await callGemini(prompt, {
+          generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+        });
+        const actions = JSON.parse(text);
+        if (!Array.isArray(actions) || actions.length === 0) throw new Error('AI nije vratio termine.');
+        pendingAiSchedule = actions;
+
+        const list = document.getElementById('ai-schedule-preview-list');
+        list.innerHTML = actions.map(a => `
+          <div class="p-2.5 rounded-lg bg-bg-base border border-emerald-500/25">
+            <div class="font-bold text-white">📅 ${formatDateSR(a.date)} u ${a.startTime} (${a.durationMin} min) — ${a.type || 'Trening'} ${a.distanceKm || ''} km</div>
+            <div class="text-slate-400 mt-0.5">${a.reason}</div>
+          </div>
+        `).join('');
+        document.getElementById('ai-schedule-preview').classList.remove('hidden');
+        showToast('AI je predložio termine! Pregledaj ih i klikni Primeni.', 'success');
+      } catch (err) {
+        showToast('Greška pri AI raspoređivanju: ' + err.message, 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '✨ AI Rasporedi sledeću nedelju po smenama'; }
+      }
+    }
+
+    async function applyPendingAiSchedule() {
+      if (!pendingAiSchedule) return;
+      const ok = await executeCalendarActions(pendingAiSchedule);
+      if (ok) {
+        pendingAiSchedule = null;
+        document.getElementById('ai-schedule-preview').classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 7. LOG WORKOUT, HUAWEI SCREENSHOT AUTO-TILER & GPX PARSER
+    // =========================================================================
+    function updateRpeLabel(val) {
+      const labels = { 1: 'Veoma lako', 2: 'Lako', 3: 'Lagano', 4: 'Umereno lako', 5: 'Umereno', 6: 'Malo teže', 7: 'Teško', 8: 'Veoma teško', 9: 'Maksimalno', 10: 'Apsolutni maksimum' };
+      document.getElementById('rpe-label').textContent = val + ' — ' + (labels[val] || '');
+    }
+
+    function populateLogFormPlanSelect() {
+      const sel = document.getElementById('f-plan-link');
+      if (!sel) return;
+      const currentVal = sel.value;
+      sel.innerHTML = '<option value="">— Slobodan trening (van plana) —</option>' +
+        state.plan.filter(p => p.status !== 'Urađeno').slice(0, 15).map(p =>
+          `<option value="${p.id}">Ned. ${p.week} (${formatDateSR(p.date)}) — ${p.type} ${p.distanceKm} km</option>`
+        ).join('');
+      if (currentVal) sel.value = currentVal;
+      if (!document.getElementById('f-date').value) document.getElementById('f-date').value = toIsoDate(new Date());
+    }
+
+    function autoCalcPace() {
+      const dist = parseFloat(document.getElementById('f-distance').value);
+      const sec = parseDurationToSec(document.getElementById('f-duration').value);
+      if (dist > 0 && sec > 0) {
+        document.getElementById('f-pace').value = formatPaceFromSec(sec / dist);
+      }
+    }
+
+    function saveWorkoutInternal() {
+      const planId = document.getElementById('f-plan-link').value;
+      const entry = {
+        id: 'log-' + Date.now(),
+        isDemo: false,
+        date: document.getElementById('f-date').value || toIsoDate(new Date()),
+        planId,
+        type: document.getElementById('f-type').value,
+        distance: parseFloat(document.getElementById('f-distance').value) || 0,
+        duration: document.getElementById('f-duration').value.trim(),
+        pace: document.getElementById('f-pace').value.trim(),
+        calories: parseInt(document.getElementById('f-calories').value) || '',
+        elevation: parseInt(document.getElementById('f-elevation').value) || '',
+        avgHr: parseInt(document.getElementById('f-avg-hr').value) || '',
+        maxHr: parseInt(document.getElementById('f-max-hr').value) || '',
+        aerobicTe: parseFloat(document.getElementById('f-aerobic-te').value) || '',
+        anaerobicTe: parseFloat(document.getElementById('f-anaerobic-te').value) || '',
+        rai: parseFloat(document.getElementById('f-rai').value) || '',
+        cadence: parseInt(document.getElementById('f-cadence').value) || '',
+        stride: parseInt(document.getElementById('f-stride').value) || '',
+        power: parseInt(document.getElementById('f-power').value) || '',
+        splits: document.getElementById('f-splits').value.trim(),
+        rpe: parseInt(document.getElementById('f-rpe').value) || 5,
+        legs: parseInt(document.getElementById('f-legs').value) || 2,
+        notes: document.getElementById('f-notes').value.trim()
+      };
+      state.logs.push(entry);
+      if (planId) {
+        const p = state.plan.find(x => x.id === planId);
+        if (p) p.status = 'Urađeno';
+      }
+      saveState(true);
+      document.getElementById('workout-form').reset();
+      updateRpeLabel(5);
+      showToast('Trening sačuvan i sinhronizovan!', 'success');
+      return entry;
+    }
+
+    function saveAndAnalyze() {
+      const form = document.getElementById('workout-form');
+      if (!form.reportValidity()) return;
+      const entry = saveWorkoutInternal();
+      analyzeSpecificWorkout(entry.id);
+    }
+
+    // Huawei Screenshot Auto-Tiler + Gemini Vision
+    function sliceImageIfTall(file) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const maxW = 1080;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          const w = Math.round(img.width * scale);
+          const h = Math.round(img.height * scale);
+          const tileH = 1400;
+          const overlap = 180;
+          const tiles = [];
+
+          if (h <= tileH * 1.35) {
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            tiles.push(c.toDataURL('image/jpeg', 0.85).split(',')[1]);
+          } else {
+            let y = 0;
+            while (y < h && tiles.length < 6) {
+              const ch = Math.min(tileH, h - y);
+              const c = document.createElement('canvas');
+              c.width = w; c.height = ch;
+              c.getContext('2d').drawImage(img, 0, y / scale, img.width, ch / scale, 0, 0, w, ch);
+              tiles.push(c.toDataURL('image/jpeg', 0.82).split(',')[1]);
+              if (y + ch >= h) break;
+              y += (tileH - overlap);
+            }
+          }
+          resolve(tiles);
+        };
+        img.onerror = reject;
+        img.src = url;
+      });
+    }
+
+    async function handleScreenshotsUpload(fileList) {
+      const files = Array.from(fileList || []).slice(0, 4);
+      if (!files.length) return;
+      const statusEl = document.getElementById('scanner-status');
+      const spinner = document.getElementById('scanner-spinner');
+      const msg = document.getElementById('scanner-msg');
+      const badge = document.getElementById('scanner-tiles-badge');
+      statusEl.classList.remove('hidden');
+      spinner.classList.remove('hidden');
+      msg.textContent = 'Sečem i pripremam skrinšotove...';
+
+      try {
+        const allTiles = [];
+        for (const f of files) {
+          const t = await sliceImageIfTall(f);
+          allTiles.push(...t);
+        }
+        badge.textContent = allTiles.length + ' segm.';
+        msg.textContent = 'Gemini Vision čita Huawei Health metrike...';
+
+        const parts = [{
+          text: 'Izvuci sve podatke o trčanju sa ovih Huawei Health skrinšotova i vrati isključivo JSON objekat sa poljima: date (YYYY-MM-DD ili ""), distance (number km), duration (mm:ss ili hh:mm:ss), pace (m:ss), calories (number), elevation (number), avgHr (number), maxHr (number), aerobicTe (number), anaerobicTe (number), rai (number), cadence (number), stride (number cm), power (number W), splits (string).'
+        }];
+        allTiles.slice(0, 6).forEach(b64 => parts.push({ inlineData: { mimeType: 'image/jpeg', data: b64 } }));
+
+        const { text } = await callGemini(parts, {
+          generationConfig: { responseMimeType: 'application/json' }
+        });
+        const d = JSON.parse(text);
+        if (d.date) document.getElementById('f-date').value = cleanDateIso(d.date);
+        if (d.distance) document.getElementById('f-distance').value = d.distance;
+        if (d.duration) document.getElementById('f-duration').value = d.duration;
+        if (d.pace) document.getElementById('f-pace').value = d.pace;
+        if (d.calories) document.getElementById('f-calories').value = d.calories;
+        if (d.elevation) document.getElementById('f-elevation').value = d.elevation;
+        if (d.avgHr) document.getElementById('f-avg-hr').value = d.avgHr;
+        if (d.maxHr) document.getElementById('f-max-hr').value = d.maxHr;
+        if (d.aerobicTe) document.getElementById('f-aerobic-te').value = d.aerobicTe;
+        if (d.anaerobicTe) document.getElementById('f-anaerobic-te').value = d.anaerobicTe;
+        if (d.rai) document.getElementById('f-rai').value = d.rai;
+        if (d.cadence) document.getElementById('f-cadence').value = d.cadence;
+        if (d.stride) document.getElementById('f-stride').value = d.stride;
+        if (d.power) document.getElementById('f-power').value = d.power;
+        if (d.splits) document.getElementById('f-splits').value = d.splits;
+        autoCalcPace();
+
+        msg.textContent = '✅ Metrike uspešno učitane! Proveri i dodaj RPE.';
+        showToast('Huawei skrinšot uspešno skeniran!', 'success');
+      } catch (err) {
+        msg.textContent = '⚠️ Greška: ' + err.message;
+        showToast('Skener greška: ' + err.message, 'error');
+      } finally {
+        spinner.classList.add('hidden');
+      }
+    }
+
+    // Local .GPX Parser
+    function handleGpxUpload(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const xml = new DOMParser().parseFromString(e.target.result, 'text/xml');
+          const pts = Array.from(xml.getElementsByTagName('trkpt'));
+          if (pts.length < 2) throw new Error('GPX nema dovoljno tačaka.');
+          let distKm = 0, elevGain = 0, hrSum = 0, hrCnt = 0, maxHr = 0;
+          const R = 6371;
+          let prevLat = null, prevLon = null, prevEle = null, firstTime = null, lastTime = null;
+
+          pts.forEach(pt => {
+            const lat = parseFloat(pt.getAttribute('lat'));
+            const lon = parseFloat(pt.getAttribute('lon'));
+            if (prevLat !== null) {
+              const dLat = (lat - prevLat) * Math.PI / 180;
+              const dLon = (lon - prevLon) * Math.PI / 180;
+              const a = Math.sin(dLat / 2) ** 2 + Math.cos(prevLat * Math.PI / 180) * Math.cos(lat * Math.PI / 180) * Math.sin(dLon / 2) ** 2;
+              distKm += R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+            }
+            prevLat = lat; prevLon = lon;
+            const eleEl = pt.getElementsByTagName('ele')[0];
+            if (eleEl) {
+              const ele = parseFloat(eleEl.textContent);
+              if (prevEle !== null && ele > prevEle) elevGain += (ele - prevEle);
+              prevEle = ele;
+            }
+            const tEl = pt.getElementsByTagName('time')[0];
+            if (tEl) {
+              const dt = new Date(tEl.textContent);
+              if (!firstTime) firstTime = dt;
+              lastTime = dt;
+            }
+            const hrEl = pt.getElementsByTagName('hr')[0] || pt.getElementsByTagName('gpxtpx:hr')[0];
+            if (hrEl) {
+              const h = parseInt(hrEl.textContent);
+              if (h > 0) { hrSum += h; hrCnt++; if (h > maxHr) maxHr = h; }
+            }
+          });
+
+          document.getElementById('f-distance').value = distKm.toFixed(2);
+          document.getElementById('f-elevation').value = Math.round(elevGain);
+          if (firstTime) document.getElementById('f-date').value = toIsoDate(firstTime);
+          if (firstTime && lastTime) {
+            const sec = Math.max(1, Math.round((lastTime - firstTime) / 1000));
+            const h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60), s = sec % 60;
+            document.getElementById('f-duration').value = h > 0 ? (h + ':' + pad2(m) + ':' + pad2(s)) : (m + ':' + pad2(s));
+          }
+          if (hrCnt > 0) {
+            document.getElementById('f-avg-hr').value = Math.round(hrSum / hrCnt);
+            document.getElementById('f-max-hr').value = maxHr;
+          }
+          autoCalcPace();
+          document.getElementById('gpx-status').textContent = '✅ Učitano: ' + distKm.toFixed(2) + ' km';
+          showToast('GPX fajl uspešno učitan!', 'success');
+        } catch (err) {
+          document.getElementById('gpx-status').textContent = '⚠️ ' + err.message;
+          showToast('GPX greška: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 8. AI COACH CHAT (CLEAN MARKDOWN + ACTION CARDS)
     // =========================================================================
     function buildCalendarContextForAI() {
       const today = new Date();
@@ -1469,21 +2400,15 @@ function writeSheet(ss, name, arr) {
       const upcomingPlan = state.plan.filter(p => Number(p.week) >= currWeek && Number(p.week) <= currWeek + 2);
       const calContext = buildCalendarContextForAI();
 
-      return 'Ti si iskusan i stručan AI lični trener trčanja koji govori srpski jezik (latinica).\n' +
-        'Trkač se sprema za svoj PRVI POLUMARATON (21.1 km) 17. aprila 2027. (15-nedeljni plan od 1. januara 2027).\n\n' +
+      return 'Ti si iskusan AI lični trener trčanja koji govori srpski (latinica).\n' +
+        'Trkač sprema PRVI POLUMARATON (21.1 km) 17. aprila 2027. (15-nedeljni plan od 1. januara 2027).\n' +
         'PROFIL: Max HR ' + state.profile.maxHr + ' bpm, Rest HR ' + state.profile.restHr + ' bpm.\n' +
-        'PRAVILA KALENDARA:\n' +
-        '- Najraniji početak treninga: ' + cfg.earliestStart + '\n' +
-        '- Najkasniji početak treninga: ' + cfg.latestStart + ' (NIKADA ne zakazuj početak posle ' + cfg.latestStart + '!)\n' +
-        '- Obavezan luft: ' + cfg.bufferMin + ' minuta pre i posle svake smene i obaveze.\n' +
-        '- Zaseban kalendar za upis treninga: "' + cfg.trainingCalendarName + '".\n\n' +
-        'KALENDAR I SLOBODNI TERMINI (narednih 14 dana):\n' + JSON.stringify(calContext) + '\n\n' +
-        'PLAN TRENINGA (naredne 3 nedelje):\n' + JSON.stringify(upcomingPlan) + '\n\n' +
-        'POSLEDNJI TRENINZI:\n' + JSON.stringify(recentLogs) + '\n\n' +
-        'PROTOKOL ZA ZAKAZIVANJE I POMERANJE U KALENDARU:\n' +
-        'Kad god korisnik traži da rasporediš treninge prema smenama, pomeriš termin, promeniš datum/vreme ili otkažeš trening u planu/kalendaru, OBAVEZNO prvo napiši jasan odgovor na srpskom, a zatim na samom kraju odgovora dodaj mašinski blok tačno u ovom formatu:\n' +
-        '<calendar_actions>[{"action":"upsert","planId":"w1-1","date":"2027-01-01","startTime":"17:30","durationMin":45,"type":"Easy","distanceKm":4,"target":"Zona 2","reason":"Sat vremena posle smene 8-16, početak pre 19:30"}]</calendar_actions>\n' +
-        'Koristi stvarne planId vrednosti iz plana iznad. Za brisanje termina iz kalendara koristi "action":"delete".';
+        'PRAVILA KALENDARA: Najraniji početak ' + cfg.earliestStart + ', najkasniji početak ' + cfg.latestStart + ', luft ' + cfg.bufferMin + ' min pre/posle smena i obaveza. Zaseban kalendar: "' + cfg.trainingCalendarName + '".\n' +
+        'KALENDAR (14 dana): ' + JSON.stringify(calContext) + '\n' +
+        'PLAN (naredne 3 nedelje): ' + JSON.stringify(upcomingPlan) + '\n' +
+        'POSLEDNJI TRENINZI: ' + JSON.stringify(recentLogs) + '\n' +
+        'PROTOKOL ZA IZMENE: Kad korisnik traži da pomeriš trening, rasporediš termine po smenama ili izmeniš plan, napiši jasan odgovor na srpskom i na samom kraju dodaj:\n' +
+        '<calendar_actions>[{"action":"upsert","planId":"w1-1","date":"2027-01-01","startTime":"17:30","durationMin":45,"type":"Easy","distanceKm":4,"target":"Zona 2","reason":"Kratak razlog"}]</calendar_actions>';
     }
 
     function extractCalendarActions(rawText) {
@@ -1493,9 +2418,7 @@ function writeSheet(ss, name, arr) {
       try {
         const parsed = JSON.parse(match[1].trim());
         if (Array.isArray(parsed) && parsed.length > 0) return { cleanText, actions: parsed };
-      } catch (e) {
-        console.warn('Greška pri parsiranju calendar_actions:', e);
-      }
+      } catch (_) {}
       return { cleanText, actions: null };
     }
 
@@ -1503,6 +2426,7 @@ function writeSheet(ss, name, arr) {
       if (!text) return '';
       const safe = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const inlineFmt = (str) => str
+        .replace(/`([^`]+)`/g, '<code>$1</code>')
         .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
         .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>');
       const lines = safe.split(/\r?\n/);
@@ -1528,7 +2452,7 @@ function writeSheet(ss, name, arr) {
       if (state.chat.length === 0) {
         state.chat.push({
           role: 'model',
-          text: 'Zdravo! Ja sam tvoj AI trener za polumaraton 17. aprila 2027. Vidim tvoj plan, dnevnik i smene iz Google Kalendara. Možeš mi reći npr. **"Rasporedi mi treninge za sledeću nedelju prema smenama"** ili **"Pomeri trening u sredu za četvrtak ujutru"** i jednim klikom ćemo ažurirati i Plan i tvoj Google Kalendar!'
+          text: 'Zdravo! Ja sam tvoj AI trener za polumaraton **17. aprila 2027.** Vidim tvoj plan, dnevnik i smene iz Google Kalendara. Pitaj me bilo šta ili reci npr. **"Rasporedi mi treninge za sledeću nedelju prema smenama"**!'
         });
       }
       box.innerHTML = state.chat.map((m, idx) => {
@@ -1543,11 +2467,11 @@ function writeSheet(ss, name, arr) {
           }).join('');
           actionsCard = `
             <div class="mt-3 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/35 space-y-2">
-              <div class="text-xs font-bold text-emerald-400">⚡ Predložene izmene za Plan i Google Kalendar</div>
+              <div class="text-xs font-bold text-emerald-400">⚡ Predložene izmene za Plan i Kalendar</div>
               <div class="space-y-1.5">${rows}</div>
               ${m.actionsApplied
-                ? '<div class="text-xs font-semibold text-emerald-400 pt-1">✅ Primenjeno u Planu i Google Kalendaru</div>'
-                : `<button type="button" onclick="applyChatActions(${idx})" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 px-3 rounded-lg transition">✅ Primeni u Planu i Google Kalendaru</button>`}
+                ? '<div class="text-xs font-semibold text-emerald-400 pt-1">✅ Primenjeno u Planu i Kalendaru</div>'
+                : `<button type="button" onclick="applyChatActions(${idx})" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs py-2 px-3 rounded-lg transition">✅ Primeni izmene u Planu & Kalendaru</button>`}
             </div>
           `;
         }
@@ -1566,25 +2490,24 @@ function writeSheet(ss, name, arr) {
     async function sendCoachMessage(userText) {
       state.chat.push({ role: 'user', text: userText });
       renderChat();
-
       const box = document.getElementById('chat-messages');
       const loadingEl = document.createElement('div');
       loadingEl.className = 'flex justify-start';
-      loadingEl.innerHTML = '<div class="bg-bg-elevated border border-bg-border rounded-2xl px-4 py-3 text-xs text-emerald-400 animate-pulse-soft">Trener proverava smene, slobodne termine i plan...</div>';
+      loadingEl.innerHTML = '<div class="bg-bg-elevated border border-bg-border rounded-2xl px-4 py-3 text-xs text-emerald-400 animate-pulse-soft">Trener analizira tvoje podatke i kalendar...</div>';
       box.appendChild(loadingEl);
       box.scrollTop = box.scrollHeight;
 
       try {
         const history = state.chat.slice(-8).map(m => ({ role: m.role, parts: [{ text: m.text }] }));
-        const reply = await callGeminiAPI({
-          systemInstruction: { parts: [{ text: buildCoachSystemPrompt() }] },
+        const { text } = await callGemini(null, {
+          systemInstruction: buildCoachSystemPrompt(),
           contents: history
         });
-        const { cleanText, actions } = extractCalendarActions(reply);
-        state.chat.push({ role: 'model', text: cleanText, actions: actions, actionsApplied: false });
+        const { cleanText, actions } = extractCalendarActions(text);
+        state.chat.push({ role: 'model', text: cleanText, actions, actionsApplied: false });
         saveState(false);
       } catch (err) {
-        state.chat.push({ role: 'model', text: '⚠️ Greška pri komunikaciji sa AI trenerom: ' + err.message });
+        state.chat.push({ role: 'model', text: '⚠️ Greška: ' + err.message });
       } finally {
         loadingEl.remove();
         renderChat();
@@ -1603,37 +2526,29 @@ function writeSheet(ss, name, arr) {
     }
 
     function coachQuickAction(type) {
-      if (type === 'schedule') {
-        sendCoachMessage('Pogledaj moje smene i obaveze u narednih 7–14 dana i rasporedi predstojeće treninge iz plana u slobodne termine (poštujući 60 min lufta i najkasniji početak u 19:30). Predloži tačne datume i vremena i daj mi akciju da ih upišem u Google Kalendar.');
-      } else if (type === 'last') {
-        sendCoachMessage('Analiziraj moj poslednji uneti trening (puls, zone, tempo, kadencu, RPE i osećaj nogu) i reci mi šta da korigujem na sledećem trčanju.');
-      } else if (type === 'weekly') {
-        sendCoachMessage('Uradi nedeljnu reviziju mog napretka i predloži prilagođavanja za sledeću nedelju plana na osnovu zamora, pulsa i rasporeda smena.');
-      } else if (type === 'fatigue') {
-        sendCoachMessage('Proveri moj rizik od pretreniranosti uzimajući u obzir kilometražu, noćne smene, RPE, osećaj nogu i san.');
-      }
+      if (type === 'last') sendCoachMessage('Analiziraj moj poslednji uneti trening (puls, tempo, kadencu, RPE i osećaj nogu) i reci mi šta da korigujem na sledećem trčanju.');
+      else if (type === 'weekly') sendCoachMessage('Uradi nedeljnu reviziju mog napretka i predloži prilagođavanja za sledeću nedelju plana.');
+      else if (type === 'fatigue') sendCoachMessage('Proveri moj rizik od pretreniranosti uzimajući u obzir volumen, noćne smene, RPE i osećaj nogu.');
+      else if (type === 'schedule') sendCoachMessage('Pogledaj moje smene i obaveze u narednih 7–14 dana i rasporedi predstojeće treninge u slobodne termine (luft 60 min, najkasniji početak 19:30).');
     }
 
     function analyzeSpecificWorkout(id) {
       const w = state.logs.find(l => l.id === id);
       if (!w) return;
       switchTab('coach');
-      sendCoachMessage('Analiziraj moj trening od ' + formatDateSR(w.date) + ': ' + w.distance + ' km za ' + cleanTimeStr(w.duration) + ' (pace ' + cleanTimeStr(w.pace) + ', puls ' + (w.avgHr || '?') + ' bpm, RPE ' + w.rpe + '/10, noge ' + w.legs + '/5).');
+      sendCoachMessage('Analiziraj moj trening od ' + formatDateSR(w.date) + ': ' + w.distance + ' km za ' + cleanTimeStr(w.duration) + ' (pace ' + cleanTimeStr(w.pace) + '/km, puls ' + (w.avgHr || '?') + ' bpm, kadenca ' + (w.cadence || '?') + ' spm, RPE ' + w.rpe + '/10, noge ' + w.legs + '/5).');
     }
 
     function clearChat() { state.chat = []; saveState(false); renderChat(); }
 
     // =========================================================================
-    // 11. GOOGLE SHEETS + GOOGLE CALENDAR SYNC (WITH SECRET PIN)
+    // 9. GOOGLE SHEETS & GOOGLE CALENDAR SYNC
     // =========================================================================
-    function getHHMM() {
-      const d = new Date();
-      return pad2(d.getHours()) + ':' + pad2(d.getMinutes());
-    }
+    function getHHMM() { const d = new Date(); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
 
     function setSyncPill(status, text) {
-      const dotClasses = { idle: 'bg-slate-500', syncing: 'bg-amber-400 animate-pulse', ok: 'bg-emerald-400', error: 'bg-red-500' };
-      const cls = dotClasses[status] || dotClasses.idle;
+      const dots = { idle: 'bg-slate-500', syncing: 'bg-amber-400 animate-pulse', ok: 'bg-emerald-400', error: 'bg-red-500' };
+      const cls = dots[status] || dots.idle;
       ['sidebar-sync-dot', 'desktop-sync-dot', 'mobile-sync-dot'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.className = (id === 'mobile-sync-dot' ? 'w-1.5 h-1.5' : 'w-2 h-2') + ' rounded-full ' + cls;
@@ -1657,13 +2572,11 @@ function writeSheet(ss, name, arr) {
     }
 
     async function executeCalendarActions(actions) {
-      // Update local plan first
       const prepared = actions.map(act => {
         const item = state.plan.find(p => p.id === act.planId);
         if (item) {
-          if (act.action === 'delete') {
-            item.startTime = '';
-          } else {
+          if (act.action === 'delete') item.startTime = '';
+          else {
             if (act.date) item.date = cleanDateIso(act.date);
             if (act.startTime) item.startTime = act.startTime;
             if (act.durationMin) item.durationMin = Number(act.durationMin);
@@ -1681,8 +2594,7 @@ function writeSheet(ss, name, arr) {
           date: act.date || (item ? item.date : ''),
           startTime: act.startTime || (item ? item.startTime : '17:30'),
           durationMin: Number(act.durationMin) || (item ? item.durationMin : 45),
-          title,
-          description
+          title, description
         };
       });
 
@@ -1692,26 +2604,24 @@ function writeSheet(ss, name, arr) {
         if (activeTab === 'plan') renderPlan();
         if (activeTab === 'calendar') renderCalendarTab();
         if (activeTab === 'dashboard') renderDashboard();
-        showToast('Plan ažuriran lokalno. Poveži Google Apps Script URL za upis u Kalendar.', 'warning');
+        showToast('Plan ažuriran lokalno. Poveži Apps Script URL za upis u Kalendar.', 'warning');
         return true;
       }
 
       setSyncPill('syncing', 'Upisujem u Kalendar...');
       try {
-        const payload = {
-          pin: state.settings.secretPin || '',
-          plan: state.plan,
-          profile: state.profile,
-          calendarConfig: state.profile.calendarConfig,
-          calendarActions: prepared,
-          returnCalendar: true,
-          updatedAt: Date.now()
-        };
         const res = await fetch(url, {
-          method: 'POST',
-          redirect: 'follow',
+          method: 'POST', redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify(payload)
+          body: JSON.stringify({
+            pin: state.settings.secretPin || '',
+            plan: state.plan,
+            profile: state.profile,
+            calendarConfig: state.profile.calendarConfig,
+            calendarActions: prepared,
+            returnCalendar: true,
+            updatedAt: Date.now()
+          })
         });
         if (!res.ok) throw new Error('HTTP ' + res.status);
         const data = await res.json();
@@ -1720,22 +2630,18 @@ function writeSheet(ss, name, arr) {
         if (Array.isArray(data.calendarResults)) {
           data.calendarResults.forEach(r => {
             const item = state.plan.find(p => p.id === r.planId);
-            if (item && r.ok) {
-              item.calendarEventId = r.action === 'delete' ? '' : (r.calendarEventId || '');
-            }
+            if (item && r.ok) item.calendarEventId = r.action === 'delete' ? '' : (r.calendarEventId || '');
           });
         }
         if (data.calendar) state.calendar = { ...data.calendar, isDemo: false };
         state.updatedAt = data.updatedAt || Date.now();
         saveState(false);
-
-        // Save updated calendarEventIds back to Sheets silently
         scheduleAutoPush();
         if (activeTab === 'plan') renderPlan();
         if (activeTab === 'calendar') renderCalendarTab();
         if (activeTab === 'dashboard') renderDashboard();
         setSyncPill('ok', 'Sinhronizovano ' + getHHMM());
-        showToast('Plan i Google Kalendar "' + state.profile.calendarConfig.trainingCalendarName + '" su ažurirani!', 'success');
+        showToast('Plan i Google Kalendar su ažurirani!', 'success');
         return true;
       } catch (err) {
         setSyncPill('error', 'Greška sync-a');
@@ -1753,19 +2659,17 @@ function writeSheet(ss, name, arr) {
       setSyncPill('syncing', 'Sinhronizujem...');
       try {
         if (direction === 'push') {
-          const payload = {
-            pin: state.settings.secretPin || '',
-            plan: state.plan,
-            logs: state.logs,
-            profile: state.profile,
-            calendarConfig: state.profile.calendarConfig,
-            updatedAt: state.updatedAt || Date.now()
-          };
           const res = await fetch(url, {
-            method: 'POST',
-            redirect: 'follow',
+            method: 'POST', redirect: 'follow',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify({
+              pin: state.settings.secretPin || '',
+              plan: state.plan,
+              logs: state.logs,
+              profile: state.profile,
+              calendarConfig: state.profile.calendarConfig,
+              updatedAt: state.updatedAt || Date.now()
+            })
           });
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
@@ -1781,23 +2685,17 @@ function writeSheet(ss, name, arr) {
           if (data.status === 'error') throw new Error(data.error || 'Neispravan PIN.');
 
           if (data.calendar) state.calendar = { ...data.calendar, isDemo: false };
-
           const hasRemote = (Array.isArray(data.plan) && data.plan.length > 0) || (Array.isArray(data.logs) && data.logs.length > 0);
           if (hasRemote) {
             if (!silent || !state.updatedAt || !data.updatedAt || Number(data.updatedAt) >= Number(state.updatedAt)) {
               if (Array.isArray(data.plan) && data.plan.length > 0) state.plan = data.plan.map(normalizePlanItem);
               if (Array.isArray(data.logs)) state.logs = data.logs.map(normalizeLogItem);
               if (data.profile && data.profile.maxHr) {
-                state.profile = {
-                  ...state.profile,
-                  ...data.profile,
-                  calendarConfig: { ...state.profile.calendarConfig, ...(data.profile.calendarConfig || {}) }
-                };
+                state.profile = { ...state.profile, ...data.profile, calendarConfig: { ...state.profile.calendarConfig, ...(data.profile.calendarConfig || {}) } };
               }
               if (data.updatedAt) state.updatedAt = Number(data.updatedAt);
             }
           }
-
           saveState(false);
           if (activeTab === 'dashboard') renderDashboard();
           if (activeTab === 'plan') renderPlan();
@@ -1816,7 +2714,7 @@ function writeSheet(ss, name, arr) {
     function refreshCalendarOnly() { syncWithSheets('pull', false); }
 
     // =========================================================================
-    // 12. SETTINGS, HR ZONES, API KEY & BACKUP
+    // 10. SETTINGS, HR ZONES, API TEST & BACKUP
     // =========================================================================
     function renderHrZones() {
       const container = document.getElementById('hr-zones-display');
@@ -1838,7 +2736,6 @@ function writeSheet(ss, name, arr) {
       document.getElementById('s-secret-pin').value = state.settings.secretPin || '';
       document.getElementById('s-auto-sync').checked = state.settings.autoSync !== false;
       document.getElementById('s-api-key').value = state.settings.customApiKey || '';
-      updateActiveModelLabel(getPreferredGeminiModel());
       document.getElementById('s-max-hr').value = state.profile.maxHr;
       document.getElementById('s-rest-hr').value = state.profile.restHr;
 
@@ -1850,22 +2747,14 @@ function writeSheet(ss, name, arr) {
       document.getElementById('c-ignored').value = cfg.ignoredShifts || '10-18, 9-17';
       document.getElementById('c-ignore-turquoise').checked = cfg.ignoreTurquoise !== false;
 
-      const src = document.getElementById('appsScriptSource');
+      const src = document.getElementById('appsScriptTemplate');
       const pre = document.getElementById('apps-script-code');
       if (src && pre) pre.textContent = src.value;
 
       updateSyncIndicators();
-      updateApiKeyBadge();
+      updateApiKeyBadge(false);
+      updateActiveModelUI();
       renderHrZones();
-    }
-
-    function saveGeminiModelSelection() {
-      const sel = document.getElementById('s-gemini-model');
-      if (!sel) return;
-      state.settings.geminiModel = sel.value;
-      saveState(false);
-      updateActiveModelLabel(sel.value);
-      showToast('Izabran Gemini model: ' + sel.value, 'success');
     }
 
     function saveSettings() {
@@ -1873,8 +2762,6 @@ function writeSheet(ss, name, arr) {
       state.settings.secretPin = document.getElementById('s-secret-pin').value.trim();
       state.settings.autoSync = document.getElementById('s-auto-sync').checked;
       state.settings.customApiKey = document.getElementById('s-api-key').value.trim();
-      const sel = document.getElementById('s-gemini-model');
-      if (sel && sel.value) state.settings.geminiModel = sel.value;
       state.profile.maxHr = parseInt(document.getElementById('s-max-hr').value) || 190;
       state.profile.restHr = parseInt(document.getElementById('s-rest-hr').value) || 58;
       saveState(true);
@@ -1907,20 +2794,27 @@ function writeSheet(ss, name, arr) {
       saveState(false);
     }
 
-    function updateApiKeyBadge(testedOk = false) {
+    function updateApiKeyBadge(testedOk = false, modelName = '') {
       const badge = document.getElementById('api-key-badge');
       if (!badge) return;
       const hasKey = !!(state.settings.customApiKey && state.settings.customApiKey.trim());
-      if (testedOk) { badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold'; badge.textContent = 'Konekcija OK'; }
-      else if (hasKey) { badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-sky-500/20 text-sky-400 font-medium'; badge.textContent = 'Sačuvano'; }
-      else { badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300'; badge.textContent = 'Nije uneto'; }
+      if (testedOk) {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 font-semibold';
+        badge.textContent = 'Konekcija OK (' + (modelName || getActiveModel()) + ')';
+      } else if (hasKey) {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 font-medium';
+        badge.textContent = 'Sačuvano';
+      } else {
+        badge.className = 'text-[11px] px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-300';
+        badge.textContent = 'Nije uneto';
+      }
     }
 
     function saveApiKey(silent = false) {
       state.settings.customApiKey = document.getElementById('s-api-key').value.trim();
       saveState(false);
       updateApiKeyBadge(false);
-      if (!silent) showToast('Gemini API ključ sačuvan!', 'success');
+      if (!silent) showToast('Gemini API ključ je sačuvan!', 'success');
     }
 
     async function testGeminiApiKey() {
@@ -1928,9 +2822,9 @@ function writeSheet(ss, name, arr) {
       const btn = document.getElementById('btn-test-api');
       btn.disabled = true; btn.textContent = 'Testiram...';
       try {
-        await callGeminiAPI({ contents: [{ role: 'user', parts: [{ text: 'Odgovori samo sa: OK' }] }] });
-        updateApiKeyBadge(true);
-        showToast('Gemini API konekcija uspešna!', 'success');
+        const { model } = await callGemini('Odgovori samo sa: OK');
+        updateApiKeyBadge(true, model);
+        showToast('Konekcija OK (' + model + ')', 'success');
       } catch (err) {
         updateApiKeyBadge(false);
         showToast('API test neuspešan: ' + err.message, 'error');
@@ -1940,7 +2834,7 @@ function writeSheet(ss, name, arr) {
     }
 
     function copyAppsScript() {
-      const src = document.getElementById('appsScriptSource');
+      const src = document.getElementById('appsScriptTemplate');
       if (src) copyTextToClipboard(src.value, 'Apps Script kod je kopiran!');
     }
 
@@ -1948,7 +2842,7 @@ function writeSheet(ss, name, arr) {
       const text = document.getElementById('huawei-history-text').value.trim();
       if (!text) { showToast('Ubaci fajl ili nalepi sažetak ranijih treninga.', 'warning'); return; }
       const btn = document.getElementById('btn-gen-plan');
-      btn.disabled = true; btn.textContent = 'Rekalibrišem 15-nedeljni plan...';
+      btn.disabled = true; btn.textContent = 'Analiziram i generišem plan...';
       try {
         const prompt = 'Na osnovu ove istorije trčanja iz Huawei Health-a, prilagodi distanceKm, target i notes u 15-nedeljnom planu za prvi polumaraton 17. aprila 2027.\nIstorija: ' + text.slice(0, 6000) + '\nPlan: ' + JSON.stringify(state.plan.map(p => ({ id: p.id, week: p.week, date: p.date, type: p.type, distanceKm: p.distanceKm }))) + '\nVrati JSON niz sa poljima: id, distanceKm, target, notes.';
         const schema = {
@@ -1959,19 +2853,21 @@ function writeSheet(ss, name, arr) {
             required: ['id', 'distanceKm', 'target', 'notes']
           }
         };
-        const raw = await callGeminiAPI({ contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', responseSchema: schema } });
+        const { text: raw } = await callGemini(prompt, {
+          generationConfig: { responseMimeType: 'application/json', responseSchema: schema }
+        });
         JSON.parse(raw).forEach(u => {
           const item = state.plan.find(p => p.id === u.id);
           if (item) { item.distanceKm = u.distanceKm; item.target = u.target; item.notes = u.notes; item.durationMin = estimateDurationMin(u.distanceKm, item.type); }
         });
         state.profile.planPersonalized = true;
         saveState(true);
-        showToast('Personalizovani plan je spreman!', 'success');
+        showToast('Personalizovani 15-nedeljni plan je spreman!', 'success');
         switchTab('plan');
       } catch (err) {
         showToast('Greška: ' + err.message, 'error');
       } finally {
-        btn.disabled = false; btn.textContent = '⚡ Rekalibriši 15-nedeljni plan iz istorije';
+        btn.disabled = false; btn.textContent = '✨ Analiziraj istoriju i generiši personalizovani 15-nedeljni plan';
       }
     }
 
@@ -1979,7 +2875,7 @@ function writeSheet(ss, name, arr) {
       const recent = [...state.logs].sort((a, b) => cleanDateIso(b.date).localeCompare(cleanDateIso(a.date))).slice(0, 5);
       const report = '## Nedeljni izveštaj — Polumaraton 17.04.2027.\nMax HR: ' + state.profile.maxHr + ', Rest HR: ' + state.profile.restHr + '\n' +
         recent.map(l => '- ' + formatDateSR(l.date) + ' | ' + l.type + ' | ' + l.distance + ' km | ' + cleanTimeStr(l.duration) + ' (' + cleanTimeStr(l.pace) + '/km) | HR: ' + (l.avgHr || '?') + ' | RPE: ' + l.rpe + '/10').join('\n');
-      copyTextToClipboard(report, 'Izveštaj kopiran!');
+      copyTextToClipboard(report, 'Nedeljni izveštaj kopiran!');
     }
 
     function exportBackup() {
@@ -2000,24 +2896,25 @@ function writeSheet(ss, name, arr) {
           const parsed = JSON.parse(e.target.result);
           if (!parsed.plan || !parsed.logs) throw new Error('Neispravan format.');
           state = { ...state, ...parsed, plan: parsed.plan.map(normalizePlanItem), logs: parsed.logs.map(normalizeLogItem) };
+          state.settings.geminiModel = sanitizeModelName(state.settings.geminiModel);
           saveState(true);
           renderDashboard();
-          showToast('Bekap učitan!', 'success');
+          showToast('Bekap uspešno učitan!', 'success');
         } catch (err) { showToast('Greška: ' + err.message, 'error'); }
       };
       reader.readAsText(file);
     }
 
     // =========================================================================
-    // 13. INITIALIZATION
+    // 11. INITIALIZATION
     // =========================================================================
     document.addEventListener('DOMContentLoaded', () => {
       try {
         loadState();
-        initRpeButtons();
         updateNavActiveState();
         renderDashboard();
         updateSyncIndicators();
+        updateActiveModelUI();
 
         if (state.settings.sheetsUrl && state.settings.autoSync !== false) {
           syncWithSheets('pull', true);
@@ -2030,11 +2927,13 @@ function writeSheet(ss, name, arr) {
           }
         });
 
-        const wForm = document.getElementById('workout-form');
-        if (wForm) wForm.addEventListener('submit', (e) => { e.preventDefault(); saveWorkoutInternal(); switchTab('dashboard'); });
+        document.getElementById('workout-form')?.addEventListener('submit', (e) => {
+          e.preventDefault();
+          saveWorkoutInternal();
+          switchTab('dashboard');
+        });
 
-        const cForm = document.getElementById('chat-form');
-        if (cForm) cForm.addEventListener('submit', (e) => {
+        document.getElementById('chat-form')?.addEventListener('submit', (e) => {
           e.preventDefault();
           const input = document.getElementById('chat-input');
           const txt = input.value.trim();
@@ -2053,11 +2952,9 @@ function writeSheet(ss, name, arr) {
           fileInput.addEventListener('change', (e) => handleScreenshotsUpload(e.target.files));
         }
 
-        const gpxInput = document.getElementById('gpx-input');
-        if (gpxInput) gpxInput.addEventListener('change', (e) => handleGpxUpload(e.target.files[0]));
+        document.getElementById('gpx-input')?.addEventListener('change', (e) => handleGpxUpload(e.target.files[0]));
 
-        const histInput = document.getElementById('huawei-history-file');
-        if (histInput) histInput.addEventListener('change', (e) => {
+        document.getElementById('huawei-history-file')?.addEventListener('change', (e) => {
           const f = e.target.files[0];
           if (!f) return;
           document.getElementById('huawei-file-name').textContent = f.name;
